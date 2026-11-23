@@ -165,8 +165,8 @@ internal static class CraftingFill
     }
 
     /// <summary>
-    /// Storages do not change while the list rebuilds, so one read serves every recipe in it. With no item made
-    /// stackable, no table open or no bench, nothing is cut, so nothing is read and every check returns at once.
+    /// Storages do not change while the list rebuilds, so one read serves every recipe in it. Until the limit writer has
+    /// read the items, or with no table open or no bench, nothing is cut, so nothing is read and every check returns at once.
     /// </summary>
     private static CraftingShelves ShelvesFor(State_Web_ToolTable state, State_Data_Item itemState)
     {
@@ -175,7 +175,7 @@ internal static class CraftingFill
         Shelves.Start(state.Pointer, itemState.Pointer);
 
         // The bench holds one unit a slot only while the table's screen is open; with it closed nothing is cut and the game's check stands.
-        if (StackGuard.NewlyStackable.Count == 0 || Live() is not { } items || BenchOf(state) is not { } bench || !Stations.IsStation(items, bench)) return Shelves;
+        if (StackGuard.GameSingles.Count == 0 || Live() is not { } items || BenchOf(state) is not { } bench || !Stations.IsStation(items, bench)) return Shelves;
 
         if (itemState._OwnerCache_k__BackingField is not { } cache) return Shelves;
 
@@ -196,14 +196,14 @@ internal static class CraftingFill
     {
         if (owner == 0 || !OwnersRead.Add(owner)) return;
 
-        var newlyStackable = StackGuard.NewlyStackable;
+        var singles = StackGuard.GameSingles;
 
         foreach (var item in ReadHeld(cache, isRaw, owner))
         {
             // The cache can keep stale entries whose owner moved on; the game's moves would refuse those.
             if (item.OwnerId != owner) continue;
 
-            Shelves.Add(item.ConfigId, item.Count, isCut: owner != bench && newlyStackable.Contains(item.ConfigId) && StationRule.UnitsToSendBack(item.Count, true, item.HasOwnWeight) > 0);
+            Shelves.Add(item.ConfigId, item.Count, isCut: owner != bench && singles.Contains(item.ConfigId) && StationRule.UnitsToSendBack(item.Count, true, item.HasOwnWeight) > 0);
         }
 
         Shelves.EndOwner();
@@ -430,7 +430,7 @@ internal static class CraftingFill
     }
 
     private static bool IsCut(int count, int configId, bool hasOwnWeight) =>
-        StationRule.UnitsToSendBack(count, StackGuard.NewlyStackable.Contains(configId), hasOwnWeight) > 0;
+        StationRule.UnitsToSendBack(count, StackGuard.GameSingles.Contains(configId), hasOwnWeight) > 0;
 
     private static Dictionary<int, int> Needs(GameNeeds materialNeeded)
     {

@@ -24,16 +24,16 @@ internal static class SplitScene
     public static bool IsLive(ItemManager items) => LiveItems() is { } live && live.Pointer == items.Pointer;
 
     /// <summary>
-    /// Vanilla when the stack is no longer the one dragged, or carries its own weight, which the game never stacks.
+    /// Default when the stack is no longer the one dragged, or carries its own weight, which the game never stacks.
     /// Why a container could not be read goes to the log given.
     /// </summary>
     public static SplitPlan Plan(ItemManager items, ItemData source, SplitRequest request, int? chosenUnits, Action<string> log)
     {
-        if (source.OwnerId != request.SrcOwnerId || source.InstanceWeight != 0) return new SplitPlan.Vanilla();
+        if (source.OwnerId != request.SrcOwnerId || source.InstanceWeight != 0) return new SplitPlan.Default();
 
         var config = GameSingleton.Existing<ConfigManager>()?.Get_Config_Item(source.ItemConfigId);
 
-        if (config == null) return new SplitPlan.Vanilla();
+        if (config == null) return new SplitPlan.Default();
 
         var size = source.ItemSize;
 
@@ -64,6 +64,7 @@ internal static class SplitScene
         var inBag = items.GetItemDataList(request.DstOwnerId);
         var dragged = Facts(source);
         var isNewlyStackable = StackGuard.NewlyStackable.Contains(source.ItemConfigId);
+        var isGameSingle = StackGuard.GameSingles.Contains(source.ItemConfigId);
         var neverSpoils = StackGuard.NeverSpoils.Contains(source.ItemConfigId);
         var nowHours = StackGuard.NowHours();
         var stacks = new List<GridItem>();
@@ -90,7 +91,7 @@ internal static class SplitScene
 
         // Only while the station rule is in does the game's move put one unit in; without it a stack would go in whole.
         var takesOneUnit = StationGuard.IsInstalled
-            && StationRule.Entry(isStation, request.SrcOwnerId == request.DstOwnerId, source.ItemCount, isNewlyStackable, source.InstanceWeight != 0) == StationEntry.OneUnit;
+            && StationRule.Entry(isStation, request.SrcOwnerId == request.DstOwnerId, source.ItemCount, isGameSingle, source.InstanceWeight != 0) == StationEntry.OneUnit;
 
         return new BagGrid(size.x, size.y, stacks, hasOwnRules, isStation, takesOneUnit);
     }

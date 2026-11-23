@@ -47,7 +47,7 @@ public static class CraftingWarmUp
         }
 
         CheckShelves(needs);
-        StationRule.UnitsToSendBack(5, isNewlyStackable: true, hasOwnWeight: false);
+        StationRule.UnitsToSendBack(5, isGameSingle: true, hasOwnWeight: false);
 
         return taken;
     }

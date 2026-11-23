@@ -26,6 +26,12 @@ internal static class StackGuard
     internal static IReadOnlySet<int> NewlyStackable = new HashSet<int>();
 
     /// <summary>
+    /// Items the game never stacks. The bench's unit fill and the station rule handle their stacks whatever the limits
+    /// are now; set by the limit writer on each sweep.
+    /// </summary>
+    internal static IReadOnlySet<int> GameSingles = new HashSet<int>();
+
+    /// <summary>
     /// Items whose kind never spoils, in any category, which join a stack whatever their freshness and whether or not
     /// they were found on the map; set by the limit writer on each sweep.
     /// </summary>

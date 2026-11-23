@@ -349,15 +349,15 @@ internal static class StationGuard
 
     private static StationEntry EntryOf(ItemManager items, ItemData item, long fromOwnerId, long toOwnerId) =>
         StationRule.Entry(Stations.IsStation(items, toOwnerId), fromOwnerId == toOwnerId, item.ItemCount,
-            StackGuard.NewlyStackable.Contains(item.ItemConfigId), item.InstanceWeight != 0);
+            StackGuard.GameSingles.Contains(item.ItemConfigId), item.InstanceWeight != 0);
 
     /// <summary>
     /// Runs as every item enters or leaves a container, so it reads the item's fields directly (a property read is a
-    /// call into the game) and stops at the item kind, which rules out most items.
+    /// call into the game) and stops at the item kind or its count, which rule out most items.
     /// </summary>
     internal static int UnitsToSendBack(ItemData item)
     {
-        if (!StackGuard.NewlyStackable.Contains(item._ItemConfigId_k__BackingField)) return 0;
+        if (!StackGuard.GameSingles.Contains(item._ItemConfigId_k__BackingField)) return 0;
 
         return StationRule.UnitsToSendBack(item._ItemCount_k__BackingField, true, item._InstanceWeight_k__BackingField != 0);
     }

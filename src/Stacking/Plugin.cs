@@ -19,7 +19,7 @@ namespace Stacking;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.stacking";
-    private const string Version = "0.8.8";
+    private const string Version = "0.8.9";
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
     private const int MaxLoggedFailures = 3;
 
@@ -55,9 +55,9 @@ public sealed class Plugin : BasePlugin
         if (isCountingWholeStacks) Cooking.Apply(hooks, log.Write);
         else log.Write("cooking counts a stack as one ingredient: Cooking/CountWholeStacks is off");
 
-        // Only items this mod made stackable are kept out of stations, and none are made stackable without the guard.
+        // A stack left over after a limit was lowered is still a stack, so the station rule doesn't wait on the guard.
         // The units kept out must start a stack of their own, so the station rule needs NewStacks, splitting or not.
-        if (canGuardFreshness) KeepStacksOutOfStations(hooks, log);
+        KeepStacksOutOfStations(hooks, log);
 
         // Any stack can reach the shredder hopper, the game's stacks too, so this does not wait on the guard.
         ShredderStacks.Apply(hooks, log.Write, log.WriteFileOnly);

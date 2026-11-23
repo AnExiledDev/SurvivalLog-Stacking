@@ -24,19 +24,19 @@ public class SplittingTests
     [Fact]
     public void A_drag_without_a_modifier_is_left_to_the_game()
     {
-        Assert.IsType<SplitPlan.Vanilla>(Plan(SplitKind.None, Drag(10, 3, 3), Bag()));
+        Assert.IsType<SplitPlan.Default>(Plan(SplitKind.None, Drag(10, 3, 3), Bag()));
     }
 
     [Fact]
     public void A_single_item_has_nothing_to_split_so_it_moves_as_the_game_moves_it()
     {
-        Assert.IsType<SplitPlan.Vanilla>(Plan(SplitKind.Half, Drag(1, 3, 3), Bag()));
+        Assert.IsType<SplitPlan.Default>(Plan(SplitKind.Half, Drag(1, 3, 3), Bag()));
     }
 
     [Fact]
     public void Dropping_outside_any_bag_is_left_to_the_game()
     {
-        Assert.IsType<SplitPlan.Vanilla>(Plan(SplitKind.Half, Drag(10, 3, 3), bag: null));
+        Assert.IsType<SplitPlan.Default>(Plan(SplitKind.Half, Drag(10, 3, 3), bag: null));
     }
 
     [Fact]
@@ -162,7 +162,7 @@ public class SplittingTests
     {
         var bench = new BagGrid(6, 4, [], HasOwnRules: true);
 
-        Assert.IsType<SplitPlan.Vanilla>(Plan(SplitKind.None, Drag(10, 3, 3), bench));
+        Assert.IsType<SplitPlan.Default>(Plan(SplitKind.None, Drag(10, 3, 3), bench));
     }
 
     /// <summary>The game's move into a station is cut to one unit by the station rule, so a split there needs no plan of its own.</summary>
@@ -174,7 +174,7 @@ public class SplittingTests
     {
         var station = new BagGrid(6, 4, [], HasOwnRules: true, IsStation: true, TakesOneUnit: true);
 
-        Assert.IsType<SplitPlan.Vanilla>(Plan(kind, Drag(10, 3, 3), station));
+        Assert.IsType<SplitPlan.Default>(Plan(kind, Drag(10, 3, 3), station));
     }
 
     /// <summary>Without the station rule a stack would go in whole, so a station with its own rules still refuses a split, as in 0.2.0.</summary>
@@ -325,7 +325,7 @@ public class SplittingTests
     [Fact]
     public void A_plain_drop_on_a_free_spot_is_the_game_s_own_move()
     {
-        Assert.IsType<SplitPlan.Vanilla>(Plan(SplitKind.Join, Drag(10, 3, 3), Bag(Stack(7, 0, 0))));
+        Assert.IsType<SplitPlan.Default>(Plan(SplitKind.Join, Drag(10, 3, 3), Bag(Stack(7, 0, 0))));
     }
 
     [Theory]
@@ -335,19 +335,19 @@ public class SplittingTests
     {
         var bag = Bag(Stack(7, 3, 3, match: match));
 
-        Assert.IsType<SplitPlan.Vanilla>(Plan(SplitKind.Join, Drag(10, 3, 3), bag));
+        Assert.IsType<SplitPlan.Default>(Plan(SplitKind.Join, Drag(10, 3, 3), bag));
     }
 
     [Fact]
     public void A_plain_drop_on_a_full_stack_is_the_game_s_own_drop()
     {
-        Assert.IsType<SplitPlan.Vanilla>(Plan(SplitKind.Join, Drag(10, 3, 3), Bag(Stack(7, 3, 3, count: Limit))));
+        Assert.IsType<SplitPlan.Default>(Plan(SplitKind.Join, Drag(10, 3, 3), Bag(Stack(7, 3, 3, count: Limit))));
     }
 
     [Fact]
     public void A_plain_drop_onto_its_own_cells_moves_nothing_of_its_own()
     {
-        Assert.IsType<SplitPlan.Vanilla>(Plan(SplitKind.Join, Drag(10, 3, 3), Bag(Stack(Source, 3, 3, count: 10))));
+        Assert.IsType<SplitPlan.Default>(Plan(SplitKind.Join, Drag(10, 3, 3), Bag(Stack(Source, 3, 3, count: 10))));
     }
 
     [Fact]
@@ -355,9 +355,9 @@ public class SplittingTests
     {
         var onStack = Drag(10, 3, 3);
 
-        Assert.IsType<SplitPlan.Vanilla>(Plan(SplitKind.Join, onStack, new BagGrid(6, 4, [Stack(7, 3, 3)], IsStation: true)));
-        Assert.IsType<SplitPlan.Vanilla>(Plan(SplitKind.Join, onStack, new BagGrid(6, 4, [Stack(7, 3, 3)], HasOwnRules: true)));
-        Assert.IsType<SplitPlan.Vanilla>(Plan(SplitKind.Join, onStack, new BagGrid(6, 4, [Stack(7, 3, 3)], TakesOneUnit: true)));
+        Assert.IsType<SplitPlan.Default>(Plan(SplitKind.Join, onStack, new BagGrid(6, 4, [Stack(7, 3, 3)], IsStation: true)));
+        Assert.IsType<SplitPlan.Default>(Plan(SplitKind.Join, onStack, new BagGrid(6, 4, [Stack(7, 3, 3)], HasOwnRules: true)));
+        Assert.IsType<SplitPlan.Default>(Plan(SplitKind.Join, onStack, new BagGrid(6, 4, [Stack(7, 3, 3)], TakesOneUnit: true)));
     }
 
     [Theory]
@@ -546,7 +546,7 @@ public class RightClickSplitTests
     {
         var at = new Cell(1, 1);
 
-        Assert.IsType<SplitPlan.Vanilla>(Plan(SplitKind.None, at, 10, Bag(at, 10)));
+        Assert.IsType<SplitPlan.Default>(Plan(SplitKind.None, at, 10, Bag(at, 10)));
     }
 
     [Fact]
@@ -554,7 +554,7 @@ public class RightClickSplitTests
     {
         var at = new Cell(1, 1);
 
-        Assert.IsType<SplitPlan.Vanilla>(Plan(SplitKind.Half, at, 1, Bag(at, 1)));
+        Assert.IsType<SplitPlan.Default>(Plan(SplitKind.Half, at, 1, Bag(at, 1)));
     }
 
     [Fact]

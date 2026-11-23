@@ -23,18 +23,18 @@ public class ShredRuleTests
     [Fact]
     public void A_single_item_is_removed_as_the_game_removes_it()
     {
-        Assert.Equal(ShredRemoval.Vanilla, Removal(count: 1));
+        Assert.Equal(ShredRemoval.Default, Removal(count: 1));
     }
 
     [Fact]
     public void Removing_a_stack_outside_a_shred_is_the_game_s_own_removal()
     {
-        Assert.Equal(ShredRemoval.Vanilla, Removal(isSettlingShred: false));
+        Assert.Equal(ShredRemoval.Default, Removal(isSettlingShred: false));
     }
 
     [Fact]
     public void A_different_item_removed_during_a_shred_is_the_game_s_own_removal()
     {
-        Assert.Equal(ShredRemoval.Vanilla, Removal(removedItemId: Shredded + 1));
+        Assert.Equal(ShredRemoval.Default, Removal(removedItemId: Shredded + 1));
     }
 }

@@ -92,7 +92,7 @@ public abstract record SplitPlan
     }
 
     /// <summary>The game carries out the drag as it would without this mod.</summary>
-    public sealed record Vanilla : SplitPlan;
+    public sealed record Default : SplitPlan;
 
     public sealed record Refused(Refusal Reason) : SplitPlan;
 
@@ -129,14 +129,14 @@ public static class Splitting
     /// </summary>
     public static SplitPlan Plan(SplitKind kind, StackDrag drag, BagGrid? destination, int stackLimit, int unitsWeightAllows, int? chosenUnits = null)
     {
-        if (kind == SplitKind.None || destination == null) return new SplitPlan.Vanilla();
+        if (kind == SplitKind.None || destination == null) return new SplitPlan.Default();
 
         if (kind == SplitKind.Join) return PlanJoin(drag, destination, stackLimit, unitsWeightAllows);
 
-        if (drag.Count < 2) return new SplitPlan.Vanilla();
+        if (drag.Count < 2) return new SplitPlan.Default();
 
         // The game's move into a station is cut to one unit by the station rule, which is what every split kind asks for at most.
-        if (destination.TakesOneUnit) return new SplitPlan.Vanilla();
+        if (destination.TakesOneUnit) return new SplitPlan.Default();
 
         if (destination.IsStation || destination.HasOwnRules) return new SplitPlan.Refused(Refusal.OwnRules);
 
@@ -168,16 +168,16 @@ public static class Splitting
     /// </summary>
     private static SplitPlan PlanJoin(StackDrag drag, BagGrid destination, int stackLimit, int unitsWeightAllows)
     {
-        if (destination.IsStation || destination.HasOwnRules || destination.TakesOneUnit) return new SplitPlan.Vanilla();
+        if (destination.IsStation || destination.HasOwnRules || destination.TakesOneUnit) return new SplitPlan.Default();
 
         var dropCells = new Footprint(drag.DropAt.X, drag.DropAt.Y, drag.Width, drag.Height);
         var touched = destination.Items.Where(item => item.Cells.Overlaps(dropCells) || (drag.Cursor is { } cursor && item.Cells.Contains(cursor))).ToList();
 
-        if (Target(drag, touched) is not { Match: StackMatch.Same } target) return new SplitPlan.Vanilla();
+        if (Target(drag, touched) is not { Match: StackMatch.Same } target) return new SplitPlan.Default();
 
         var units = Math.Min(Math.Min(drag.Count, stackLimit - target.Count), unitsWeightAllows);
 
-        return units > 0 ? new SplitPlan.JoinStack(target.Id, units) : new SplitPlan.Vanilla();
+        return units > 0 ? new SplitPlan.JoinStack(target.Id, units) : new SplitPlan.Default();
     }
 
     /// <summary>
@@ -186,7 +186,7 @@ public static class Splitting
     /// </summary>
     public static SplitPlan PlanRightClick(SplitKind kind, StackDrag stack, BagGrid bag, int? chosenUnits = null)
     {
-        if (kind == SplitKind.None || stack.Count < 2) return new SplitPlan.Vanilla();
+        if (kind == SplitKind.None || stack.Count < 2) return new SplitPlan.Default();
 
         if (bag.IsStation || bag.HasOwnRules) return new SplitPlan.Refused(Refusal.OwnRules);
 

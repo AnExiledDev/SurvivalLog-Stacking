@@ -243,7 +243,7 @@ internal static class SplitHooks
             var items = SplitScene.LiveItems();
             var source = items?.GetItemData(request.ItemId);
 
-            if (items == null || source == null || SplitScene.Plan(items, source, request, chosenUnits: null, log: _ => { }) is SplitPlan.Vanilla) return true;
+            if (items == null || source == null || SplitScene.Plan(items, source, request, chosenUnits: null, log: _ => { }) is SplitPlan.Default) return true;
 
             Requests.Enqueue(request);
 

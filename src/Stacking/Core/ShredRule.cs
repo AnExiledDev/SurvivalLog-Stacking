@@ -4,7 +4,7 @@ namespace Stacking.Core;
 public enum ShredRemoval
 {
     /// <summary>The game's removal, unchanged.</summary>
-    Vanilla,
+    Default,
 
     /// <summary>One unit comes off the stack and the rest stays in the hopper for the next shred.</summary>
     OneUnit,
@@ -18,5 +18,5 @@ public enum ShredRemoval
 public static class ShredRule
 {
     public static ShredRemoval Removal(bool isSettlingShred, long removedItemId, long shreddedItemId, int count) =>
-        isSettlingShred && removedItemId == shreddedItemId && count > 1 ? ShredRemoval.OneUnit : ShredRemoval.Vanilla;
+        isSettlingShred && removedItemId == shreddedItemId && count > 1 ? ShredRemoval.OneUnit : ShredRemoval.Default;
 }

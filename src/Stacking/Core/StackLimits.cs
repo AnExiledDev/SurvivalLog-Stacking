@@ -37,6 +37,14 @@ public static class StackLimits
         gameRows.Where(row => row.Life <= 0).Select(row => row.Id).ToHashSet();
 
     /// <summary>
+    /// Items the game never stacks, since its own limit for them is 1. Any stack of them was made by this mod, one left
+    /// over after a limit was lowered included, so the bench's unit fill and the station rule handle all of them,
+    /// whatever the limits are now.
+    /// </summary>
+    public static IReadOnlySet<int> GameSingles(IEnumerable<ItemRow> gameRows) =>
+        gameRows.Where(row => row.StackLimit <= 1).Select(row => row.Id).ToHashSet();
+
+    /// <summary>
     /// Raises each item to its category's limit. An item the game never stacked is only raised when the freshness
     /// guard is in place, because the game's stack search ignores freshness and would merge old food into new.
     /// </summary>

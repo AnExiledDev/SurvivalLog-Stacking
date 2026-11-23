@@ -9,8 +9,8 @@ namespace Stacking.Tests;
 /// </summary>
 public class StationRuleTests
 {
-    private static StationEntry Entry(bool isIntoStation = true, bool isWithinOneBag = false, int count = 5, bool isNewlyStackable = true, bool hasOwnWeight = false) =>
-        StationRule.Entry(isIntoStation, isWithinOneBag, count, isNewlyStackable, hasOwnWeight);
+    private static StationEntry Entry(bool isIntoStation = true, bool isWithinOneBag = false, int count = 5, bool isGameSingle = true, bool hasOwnWeight = false) =>
+        StationRule.Entry(isIntoStation, isWithinOneBag, count, isGameSingle, hasOwnWeight);
 
     [Fact]
     public void A_stack_moved_into_a_station_puts_in_one_unit()
@@ -21,46 +21,46 @@ public class StationRuleTests
     [Fact]
     public void A_single_item_moves_into_a_station_as_the_game_moves_it()
     {
-        Assert.Equal(StationEntry.Vanilla, Entry(count: 1));
+        Assert.Equal(StationEntry.Default, Entry(count: 1));
     }
 
     [Fact]
     public void Rearranging_inside_a_station_is_the_game_s_own_move()
     {
-        Assert.Equal(StationEntry.Vanilla, Entry(isWithinOneBag: true));
+        Assert.Equal(StationEntry.Default, Entry(isWithinOneBag: true));
     }
 
     [Fact]
     public void An_item_the_game_already_stacks_goes_in_whole_as_the_game_s_stations_expect()
     {
-        Assert.Equal(StationEntry.Vanilla, Entry(isNewlyStackable: false));
+        Assert.Equal(StationEntry.Default, Entry(isGameSingle: false));
     }
 
     [Fact]
     public void An_item_carrying_its_own_weight_is_never_a_stack_so_it_moves_as_the_game_moves_it()
     {
-        Assert.Equal(StationEntry.Vanilla, Entry(hasOwnWeight: true));
+        Assert.Equal(StationEntry.Default, Entry(hasOwnWeight: true));
     }
 
     [Fact]
     public void A_stack_moved_anywhere_but_a_station_moves_whole()
     {
-        Assert.Equal(StationEntry.Vanilla, Entry(isIntoStation: false));
+        Assert.Equal(StationEntry.Default, Entry(isIntoStation: false));
     }
 
     [Fact]
     public void A_stack_a_whole_bag_move_left_in_a_station_sends_all_but_one_back()
     {
-        Assert.Equal(4, StationRule.UnitsToSendBack(5, isNewlyStackable: true, hasOwnWeight: false));
+        Assert.Equal(4, StationRule.UnitsToSendBack(5, isGameSingle: true, hasOwnWeight: false));
     }
 
     [Theory]
     [InlineData(1, true, false)]
     [InlineData(5, false, false)]
     [InlineData(5, true, true)]
-    public void A_whole_bag_move_leaves_singles_and_the_game_s_own_stacks_where_they_landed(int count, bool isNewlyStackable, bool hasOwnWeight)
+    public void A_whole_bag_move_leaves_singles_and_the_game_s_own_stacks_where_they_landed(int count, bool isGameSingle, bool hasOwnWeight)
     {
-        Assert.Equal(0, StationRule.UnitsToSendBack(count, isNewlyStackable, hasOwnWeight));
+        Assert.Equal(0, StationRule.UnitsToSendBack(count, isGameSingle, hasOwnWeight));
     }
 
     private static StationEntry ClickEntry(bool isIntoFeeder = true, bool isWithinOneBag = false, int count = 51, bool hasOwnWeight = false) =>
@@ -75,7 +75,7 @@ public class StationRuleTests
     [Fact]
     public void A_click_moving_a_stack_anywhere_but_a_feeding_container_moves_it_whole()
     {
-        Assert.Equal(StationEntry.Vanilla, ClickEntry(isIntoFeeder: false));
+        Assert.Equal(StationEntry.Default, ClickEntry(isIntoFeeder: false));
     }
 
     [Theory]
@@ -84,6 +84,6 @@ public class StationRuleTests
     [InlineData(5, false, true)]
     public void A_click_on_a_single_a_move_inside_the_feeder_or_a_weighed_item_is_the_game_s_own(int count, bool isWithinOneBag, bool hasOwnWeight)
     {
-        Assert.Equal(StationEntry.Vanilla, ClickEntry(isWithinOneBag: isWithinOneBag, count: count, hasOwnWeight: hasOwnWeight));
+        Assert.Equal(StationEntry.Default, ClickEntry(isWithinOneBag: isWithinOneBag, count: count, hasOwnWeight: hasOwnWeight));
     }
 }

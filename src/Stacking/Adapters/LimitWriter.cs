@@ -183,6 +183,7 @@ internal sealed class LimitWriter
 
         StackGuard.NewlyStackable = StackLimits.GuardedWhileWriting(StackGuard.NewlyStackable, plan.NewlyStackable);
         StackGuard.NeverSpoils = neverSpoils;
+        StackGuard.GameSingles = StackLimits.GameSingles(rows);
 
         yield return true;
 

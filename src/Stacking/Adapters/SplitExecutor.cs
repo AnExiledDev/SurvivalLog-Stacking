@@ -47,7 +47,7 @@ internal sealed class SplitExecutor
 
         switch (plan)
         {
-            case SplitPlan.Vanilla:
+            case SplitPlan.Default:
                 _log("the stack changed before the split, so nothing moved");
                 break;
             case SplitPlan.Refused refused:
