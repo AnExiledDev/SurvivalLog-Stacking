@@ -88,7 +88,7 @@ Every failure is written to `BepInEx\stacking.log`, including any item that coul
 
 ## Requirements
 
-- Survival Log 1.1.20719. It was built for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.1.21671. It was built for this version, so a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 - Don't use it with BaseButler. Both change stack limits and they will fight, so remove BaseButler before installing this.

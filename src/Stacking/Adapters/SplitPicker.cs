@@ -131,7 +131,7 @@ internal sealed class SplitPicker
 
         if (!Toasts.Show(new ToastRequest(Texts.Source.Pick(isChinese), text) { Kind = kind }).IsNone) return;
 
-        var now = Time.unscaledTime;
+        var now = SplitTicker.Now;
 
         if (_lastLoggedToast is { } last && last.Text == text && now - last.At < RepeatedToastLogSeconds) return;
 

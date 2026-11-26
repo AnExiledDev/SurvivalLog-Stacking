@@ -45,7 +45,7 @@ internal static class CookingSettle
         return true;
     }
 
-    private static void OpenSettle() => _settle = new Settle(Time.frameCount);
+    private static void OpenSettle() => _settle = new Settle(UnityFrame.Count());
 
     private static void CloseSettle() => _settle = null;
 
@@ -138,7 +138,7 @@ internal static class CookingSettle
     {
         var settle = _settle;
 
-        if (settle == null || settle.Frame == Time.frameCount) return settle;
+        if (settle == null || settle.Frame == UnityFrame.Count()) return settle;
 
         _settle = null;
 

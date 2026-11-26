@@ -100,7 +100,7 @@ internal static class TradeSplit
                 return true;
             }
 
-            _join = (new PendingJoin(request.ItemId, Time.unscaledTime), landing);
+            _join = (new PendingJoin(request.ItemId, SplitTicker.Now), landing);
             Ac_TradeUI_ClickItem.SendAction(request.ItemId.ToString(), TradeOffers.DroneGrid, true);
         }
         catch (Exception ex)
@@ -241,7 +241,7 @@ internal static class TradeSplit
 
         _recountSent = null;
 
-        return Time.unscaledTime - sent.SentAt <= TradeOffers.ShowWaitSeconds;
+        return SplitTicker.Now - sent.SentAt <= TradeOffers.ShowWaitSeconds;
     }
 
     /// <summary>An offered stack stays in its bag, so units split off it go into the bag too, and leave the offer smaller.</summary>
@@ -321,19 +321,19 @@ internal static class TradeSplit
 
     private static Action<long> OfferThen(long sourceId, OfferTarget target, Cell? sourceOfferedAt) => landedId =>
     {
-        _offer = new PendingOffer(landedId, sourceId, target, Time.unscaledTime);
+        _offer = new PendingOffer(landedId, sourceId, target, SplitTicker.Now);
 
-        if (sourceOfferedAt is { } at) Recounts.Add(new PendingTakeBack(landedId, sourceId, at, Time.unscaledTime));
+        if (sourceOfferedAt is { } at) Recounts.Add(new PendingTakeBack(landedId, sourceId, at, SplitTicker.Now));
     };
 
     private static Action<long>? RecountThen(long offeredId, Cell? offeredAt) =>
-        offeredAt is { } at ? landedId => Recounts.Add(new PendingTakeBack(landedId, offeredId, at, Time.unscaledTime)) : null;
+        offeredAt is { } at ? landedId => Recounts.Add(new PendingTakeBack(landedId, offeredId, at, SplitTicker.Now)) : null;
 
     /// <summary>After a join, the stack joined and the stack the units came from are each counted again when on offer.</summary>
     private static Action<long> RecountBoth(long joinedId, Cell? joinedAt, long draggedId, Cell? draggedAt) => landedId =>
     {
-        if (joinedAt is { } joined) Recounts.Add(new PendingTakeBack(landedId, joinedId, joined, Time.unscaledTime));
-        if (draggedAt is { } dragged) Recounts.Add(new PendingTakeBack(draggedId, draggedId, dragged, Time.unscaledTime));
+        if (joinedAt is { } joined) Recounts.Add(new PendingTakeBack(landedId, joinedId, joined, SplitTicker.Now));
+        if (draggedAt is { } dragged) Recounts.Add(new PendingTakeBack(draggedId, draggedId, dragged, SplitTicker.Now));
     };
 
     private static void Send(PendingOffer offer)

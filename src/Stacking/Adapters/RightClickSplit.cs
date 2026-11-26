@@ -85,7 +85,7 @@ internal static class RightClickSplit
             // Most frames nothing is owed, and then reading the game's frame count would be wasted.
             if (!_probes.IsOwed && Asked.Count == 0) return;
 
-            _probes = _probes.Expired(Time.frameCount, Clock.ElapsedMilliseconds);
+            _probes = _probes.Expired(UnityFrame.Count(), Clock.ElapsedMilliseconds);
 
             Forget();
         }
@@ -109,7 +109,7 @@ internal static class RightClickSplit
     {
         lock (Gate)
         {
-            _probes = _probes.Probed(Time.frameCount, Clock.ElapsedMilliseconds);
+            _probes = _probes.Probed(UnityFrame.Count(), Clock.ElapsedMilliseconds);
 
             Asked.Enqueue(kind);
         }

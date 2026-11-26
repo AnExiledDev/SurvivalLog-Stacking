@@ -37,7 +37,7 @@ internal static class CookingPlan
         {
             var extras = CookingCounts.Extras(ReadBench(state));
 
-            if (!extras.IsEmpty) _plan = new Plan(Time.frameCount, extras);
+            if (!extras.IsEmpty) _plan = new Plan(UnityFrame.Count(), extras);
         }
         catch (Exception ex)
         {
@@ -89,7 +89,7 @@ internal static class CookingPlan
     {
         var plan = _plan;
 
-        if (plan == null || plan.Frame == Time.frameCount) return plan;
+        if (plan == null || plan.Frame == UnityFrame.Count()) return plan;
 
         _plan = null;
 

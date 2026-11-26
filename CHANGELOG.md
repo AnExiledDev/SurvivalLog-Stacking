@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.10
+
+- Small speed up: the mod reads the time and the frame in a cheaper way.
+- Made for Survival Log 1.1.21671.
+
 ## 0.8.9
 
 - Fixed: the crafting table said you didn't have enough materials when they were in stacks left over from a higher stack limit. Lowering a limit, or setting it back to `0`, leaves those stacks as they are, and the crafting table and Crafting Hub couldn't use them. The mod now takes single items off them again.

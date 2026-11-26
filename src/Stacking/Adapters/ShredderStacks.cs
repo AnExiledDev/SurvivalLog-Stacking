@@ -40,7 +40,7 @@ internal static class ShredderStacks
 
         try
         {
-            if (__instance._shredderComp is { } shredder) _settle = new Settle(Time.frameCount, shredder.HeadItemId);
+            if (__instance._shredderComp is { } shredder) _settle = new Settle(UnityFrame.Count(), shredder.HeadItemId);
         }
         catch (Exception ex)
         {
@@ -58,7 +58,7 @@ internal static class ShredderStacks
         if (settle == null) return true;
 
         // Where Harmony takes no finalizer, a shred that throws leaves its settle open; a frame later it is known to be stale.
-        if (settle.Frame != Time.frameCount)
+        if (settle.Frame != UnityFrame.Count())
         {
             _settle = null;
 
