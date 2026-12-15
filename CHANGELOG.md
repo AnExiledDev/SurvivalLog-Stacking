@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.11
+
+- The crafting table's fill no longer takes single items off a stack you locked.
+- Made for Survival Log 1.1.22650.
+
 ## 0.8.10
 
 - Small speed up: the mod reads the time and the frame in a cheaper way.

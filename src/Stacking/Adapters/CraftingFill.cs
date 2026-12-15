@@ -227,7 +227,7 @@ internal static class CraftingFill
 
         foreach (var item in held.Values)
         {
-            if (item != null) HeldRead.Add(new RawItems.Item(item._LogicId_k__BackingField, item._OwnerId_k__BackingField, item._ItemCount_k__BackingField, item._ItemConfigId_k__BackingField, item._InstanceWeight_k__BackingField != 0));
+            if (item != null) HeldRead.Add(new RawItems.Item(item._LogicId_k__BackingField, item._OwnerId_k__BackingField, item._ItemCount_k__BackingField, item._ItemConfigId_k__BackingField, item._InstanceWeight_k__BackingField != 0, item._Locked_k__BackingField));
         }
 
         return HeldRead;
@@ -418,7 +418,8 @@ internal static class CraftingFill
             foreach (var item in ReadHeld(cache, isRaw, owner))
             {
                 // The cache can keep stale entries whose owner moved on; the game's moves would refuse those.
-                if (!needs.ContainsKey(item.ConfigId) || item.OwnerId != owner) continue;
+                // A locked stack is left alone, as the game's fill leaves it (SelectItemsForRecipeLinked).
+                if (!needs.ContainsKey(item.ConfigId) || item.OwnerId != owner || item.IsLocked) continue;
 
                 inOwner.Add(new PickCandidate(item.LogicId, owner, item.ConfigId, item.Count, IsCut: canCut && owner != bench && IsCut(item.Count, item.ConfigId, item.HasOwnWeight)));
             }

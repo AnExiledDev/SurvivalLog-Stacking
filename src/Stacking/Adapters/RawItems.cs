@@ -16,8 +16,8 @@ namespace Stacking.Adapters;
 /// </summary>
 internal sealed unsafe class RawItems
 {
-    /// <summary>One item as the cache holds it.</summary>
-    public readonly record struct Item(long LogicId, long OwnerId, int Count, int ConfigId, bool HasOwnWeight);
+    /// <summary>One item as the cache holds it. Locked is the player's lock, which the game's bulk moves and fills skip.</summary>
+    public readonly record struct Item(long LogicId, long OwnerId, int Count, int ConfigId, bool HasOwnWeight, bool IsLocked);
 
     private readonly Func<Action<string>> _log;
     private readonly Dictionary<long, IntPtr> _heldByOwner = new();
@@ -32,6 +32,7 @@ internal sealed unsafe class RawItems
     private int _itemCountAt;
     private int _itemConfigIdAt;
     private int _instanceWeightAt;
+    private int _lockedAt;
 
     /// <param name="log">The log as it is when a line is written.</param>
     public RawItems(Func<Action<string>> log)
@@ -89,7 +90,8 @@ internal sealed unsafe class RawItems
                 *(long*)(item + _ownerIdAt),
                 *(int*)(item + _itemCountAt),
                 *(int*)(item + _itemConfigIdAt),
-                *(int*)(item + _instanceWeightAt) != 0));
+                *(int*)(item + _instanceWeightAt) != 0,
+                *(byte*)(item + _lockedAt) != 0));
         }
 
         return true;
@@ -111,8 +113,9 @@ internal sealed unsafe class RawItems
             _itemCountAt = RawDictionary.FieldOffset(_itemClass, "<ItemCount>k__BackingField");
             _itemConfigIdAt = RawDictionary.FieldOffset(_itemClass, "<ItemConfigId>k__BackingField");
             _instanceWeightAt = RawDictionary.FieldOffset(_itemClass, "<InstanceWeight>k__BackingField");
+            _lockedAt = RawDictionary.FieldOffset(_itemClass, "<Locked>k__BackingField");
             _isDirect = _owners != null && _held != null && _itemClass != IntPtr.Zero
-                && _logicIdAt > 0 && _ownerIdAt > 0 && _itemCountAt > 0 && _itemConfigIdAt > 0 && _instanceWeightAt > 0;
+                && _logicIdAt > 0 && _ownerIdAt > 0 && _itemCountAt > 0 && _itemConfigIdAt > 0 && _instanceWeightAt > 0 && _lockedAt > 0;
         }
         catch (Exception ex)
         {
