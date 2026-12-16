@@ -21,7 +21,7 @@ internal static class Stations
         ownerId != 0
         && (ItemManager.IsCookingFurniture(ownerId)
             || items.IsCookingFurnitureBag(ownerId)
-            || ItemManager.IsHotPotWorkbench(ownerId)
+            || ItemManager.IsNoMergeCookingBench(ownerId)
             || Furniture.IsBrewBarrelOwner(ownerId)
             || CompressorConfig.IsTrayOwner(ownerId)
             || ShredderConfig.IsTrayOwner(ownerId)

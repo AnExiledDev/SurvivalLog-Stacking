@@ -97,7 +97,7 @@ internal static class SplitScene
     }
 
     private static StackFacts Facts(ItemData item) =>
-        new(item.ItemConfigId, item.Polluted, item.IsMapPreset, item.InstanceWeight != 0, StackGuard.Read(item));
+        new(item.ItemConfigId, item.Polluted, item.IsMapPreset, item.InstanceWeight != 0, StackGuard.Read(item), item.Soaked, item.AnimalState);
 
     /// <summary>The game's merge compares quality values twice, the shown values and when their effects end; so does this.</summary>
     private static bool IsSameQuality(ItemData a, ItemData b) =>
@@ -119,5 +119,5 @@ internal static class SplitScene
         || ItemManager.IsMaterialRackOwner(ownerId)
         || ItemManager.IsSyntheticBagOwner(ownerId)
         || ItemManager.GetRobotMoldCells(ownerId) is { Count: > 0 }
-        || ItemManager.IsHotPotWorkbench(ownerId);
+        || ItemManager.IsNoMergeCookingBench(ownerId);
 }

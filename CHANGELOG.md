@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.12
+
+- Waterlogged and dry items no longer share a stack.
+- The game now splits every stack over its limit when you load a save. The mod sets its limits before the save loads, so your stacks stay whole.
+- Removing the mod or lowering a limit now splits the bigger stacks the next time you load a save. What doesn't fit is dropped on the ground.
+- The shredder now takes one item off a stack per shred without the mod, so the mod leaves that to the game.
+- Made for Survival Log 1.2.24311.
+
 ## 0.8.11
 
 - The crafting table's fill no longer takes single items off a stack you locked.

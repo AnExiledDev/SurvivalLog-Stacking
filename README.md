@@ -20,7 +20,6 @@ In Survival Log most seeds and food take one bag slot each, so a few days of far
 - **Cooking counts every item**: without the mod, three strawberries in one stack make one smoothie, while three loose ones make three. With it, a stack of three counts as three. When the cooking finishes, it uses up every item the dishes needed and leaves an empty can or bottle for each one, as the game normally does. Appliances and dishes with portions still count as one.
 - **No stacks in cooking or crafting stations**: moving a stack into a station puts in one item, and the rest stays where it was. A second item takes a second slot, so two eggs take two slots, never one stack of two. With no free slot, nothing moves. This goes for drags, quick moves, the game's fill buttons and moves made by other mods, such as Storage Hub's organize and put-away. Moving a whole bag into a station puts one item from each stack there and sends the rest back to a free spot in the bag it came from.
 - **The crafting table counts every item in a stack**: a recipe that needs two glass can be made from a stack of eight. The fill button and batch crafting take single items off a stack onto the bench, one per slot, and the rest stays where it was.
-- **The shredder shreds every item in a stack**: without the mod, a stack in the shredder is shredded all at once and gives back what one item would. With it, the shredder takes one item off the stack per shred, gives that item's full yield, and goes on to the next until the stack is gone.
 - **One item at a time into the shredder, compressor and dye vat**: a quick-move click on a stack in a material rack or a storage tab of these windows puts one item in, and the rest stays where it was.
 - **Splitting by drag**: hold a key while you drop a stack in a bag or a storage to move only part of it. Shift moves half, Ctrl moves one, and Ctrl+Shift asks how many. Drop on a free spot to start a new stack, or on a stack of the same item to top it up as far as its limit allows. The new stack keeps the old one's freshness, uses and quality. This works in the bag, in storages, in vehicle trunks, and in the cooking, crafting table, brewing, compressor, dye, drone hub and shop windows.
 - **Joining stacks**: drop a stack on a stack of the same item with no key held, and as much as fits joins it. The rest stays where it was. Without the mod, the game only swaps the two. This also works in the merchant's trade window, in your bag and on the drone. An offer that gains or loses items is updated to the new amount, and a whole offered stack dropped onto another is taken off the offer first. Dropping a stack on food of a different freshness, on a full stack or on a different item works as it normally does.
@@ -47,11 +46,13 @@ Locked bags, category filters and take-out-only boxes still refuse a split the s
 | Ctrl | Splits one onto the nearest free spot | Sends every item of that kind to the other side, like it normally does |
 | Ctrl + Shift | Opens the how-many panel | Sends every item of that kind to the other side, like it normally does |
 
-Stacking doesn't add any data of its own to your save and doesn't edit game files. The stacks it makes and the moves it does are real, though. They change the items in your bags and storages, and those are saved with your game. You can remove the mod at any time. Stacks bigger than the game's limit stay as they are in your save, and new items follow the game's limits again.
+Stacking doesn't add any data of its own to your save and doesn't edit game files. The stacks it makes and the moves it does are real, though. They change the items in your bags and storages, and those are saved with your game. You can remove the mod at any time. The next time you load a save without it, the game splits every stack over the normal limit. It fills up other stacks of the same item, starts new stacks where there is room, and drops the rest on the ground. New items follow the game's limits again.
 
 ## How it works
 
 **Stack limits** are set per category, up to 999. A number at or below the game's limit keeps the game's limit, and `0`, the default, means "the game's limit". Items the game already stacks are raised to your number. Items the game never stacked are only raised when the freshness check is working, so old and new food can never merge.
+
+**Lowering a limit** leaves bigger stacks as they are until you load a save. Then the game splits them to the new limit, the same way it does when you remove the mod.
 
 **Stations** are the cooking furniture (benches, pots, juicers and the rest), hot pots, brew barrels, the compressor and shredder trays, and the bench of the crafting table on screen. Compost bins, material racks and robot molds are not stations.
 
@@ -69,7 +70,6 @@ Every failure is written to `BepInEx\stacking.log`, including any item that coul
 
 ## Known issues and limits
 
-- Dishes that already share a stack from an earlier version stay in that stack.
 - In the merchant's trade window a Ctrl-click does nothing. To offer every stack of a kind at once, click with the game's highlight key held, as without the mod.
 - Dropping a stack on the floor always moves the whole stack, whatever keys you hold. Shift+Q still drops one item, like it normally does.
 - Items that carry their own weight never stack in the game. A right-click never splits them, and a drag moves them as the game normally does.
@@ -88,7 +88,7 @@ Every failure is written to `BepInEx\stacking.log`, including any item that coul
 
 ## Requirements
 
-- Survival Log 1.1.22650. It was built for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.2.24311. It was built for this version, so a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 - Don't use it with BaseButler. Both change stack limits and they will fight, so remove BaseButler before installing this.
@@ -105,7 +105,7 @@ Every failure is written to `BepInEx\stacking.log`, including any item that coul
 
 ## Uninstall
 
-Delete `Stacking.dll` from the `BepInEx\plugins` folder. For a clean slate, also delete `BepInEx\config\com.dev.survivallog.stacking.cfg` and `BepInEx\stacking.log`. Stacks already bigger than the game's limit stay in your save as they are.
+Delete `Stacking.dll` from the `BepInEx\plugins` folder. For a clean slate, also delete `BepInEx\config\com.dev.survivallog.stacking.cfg` and `BepInEx\stacking.log`. The next time you load a save, the game splits every stack over the normal limit and drops what doesn't fit on the ground.
 
 ## Configuration
 

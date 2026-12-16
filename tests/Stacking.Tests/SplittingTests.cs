@@ -446,8 +446,8 @@ public class StackMatchTests
 {
     private const float Now = 120f;
 
-    private static StackFacts Facts(int configId = 42, bool polluted = false, bool mapPreset = false, bool ownWeight = false, int startTime = 100) =>
-        new(configId, polluted, mapPreset, ownWeight, new Freshness(startTime, 48, 0f, 1f, 1, 1));
+    private static StackFacts Facts(int configId = 42, bool polluted = false, bool mapPreset = false, bool ownWeight = false, int startTime = 100, bool soaked = false, int animalState = 0) =>
+        new(configId, polluted, mapPreset, ownWeight, new Freshness(startTime, 48, 0f, 1f, 1, 1), soaked, animalState);
 
     private static StackMatch Match(StackFacts other, bool isSameQuality = true, bool isNewlyStackable = false, bool neverSpoils = false, float? now = Now) =>
         Splitting.MatchOf(Facts(), other, isSameQuality, isNewlyStackable, neverSpoils, now);
@@ -474,6 +474,24 @@ public class StackMatchTests
     public void A_map_placed_unit_stays_apart_from_a_found_one_as_the_game_keeps_them()
     {
         Assert.Equal(StackMatch.OtherCondition, Match(Facts(mapPreset: true)));
+    }
+
+    [Fact]
+    public void Soaked_and_dry_units_stay_apart_as_the_game_keeps_them()
+    {
+        Assert.Equal(StackMatch.OtherCondition, Match(Facts(soaked: true)));
+    }
+
+    [Fact]
+    public void Animals_in_another_state_stay_apart_as_the_game_keeps_them()
+    {
+        Assert.Equal(StackMatch.OtherCondition, Match(Facts(animalState: 2)));
+    }
+
+    [Fact]
+    public void A_seed_that_never_spoils_still_keeps_apart_from_a_soaked_stack()
+    {
+        Assert.Equal(StackMatch.OtherCondition, Match(Facts(soaked: true, startTime: 10), isNewlyStackable: true, neverSpoils: true));
     }
 
     [Fact]

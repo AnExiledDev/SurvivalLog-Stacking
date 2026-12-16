@@ -19,7 +19,7 @@ namespace Stacking;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.stacking";
-    private const string Version = "0.8.11";
+    private const string Version = "0.8.12";
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
     private const int MaxLoggedFailures = 3;
 
@@ -59,9 +59,6 @@ public sealed class Plugin : BasePlugin
         // The units kept out must start a stack of their own, so the station rule needs NewStacks, splitting or not.
         KeepStacksOutOfStations(hooks, log);
 
-        // Any stack can reach the shredder hopper, the game's stacks too, so this does not wait on the guard.
-        ShredderStacks.Apply(hooks, log.Write, log.WriteFileOnly);
-
         StackTicker.Log = log.Write;
         var writer = new LimitWriter(canGuardFreshness, log.Write, log.WriteFileOnly);
 
@@ -74,6 +71,7 @@ public sealed class Plugin : BasePlugin
         }, limitEntries.Values.Append(globalEntry).ToArray<ConfigEntryBase>());
         StackTicker.Writer = writer;
         AddComponent<StackTicker>();
+        LoadLimits.Apply(hooks, log.Write);
 
         if (ItemDetailHooks.Apply(hooks)) log.Write("a Ctrl-click on an item opens no item details");
 

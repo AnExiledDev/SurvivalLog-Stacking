@@ -34,13 +34,12 @@ When you first install it, every stack limit stays at the game's limit. To raise
 [*][b]Ctrl + click[/b]: never opens the item details. In the bag it still uses the item at once, like it normally does.[/*]
 [/list]
 
-The mod doesn't add any data of its own to your save and doesn't edit game files, but the stacks and moves it makes are real items in your bags and storages. You can remove it at any time, and stacks already bigger than the game's limit stay as they are.
+The mod doesn't add any data of its own to your save and doesn't edit game files, but the stacks and moves it makes are real items in your bags and storages. You can remove it at any time. The next time you load a save without it, the game splits every stack over the normal limit and drops what doesn't fit on the ground.
 
 Works in English and Chinese.
 
 [size=5]Known issues[/size]
 [list]
-[*]Dishes that already share a stack from an earlier version stay in that stack.[/*]
 [*]In the merchant's trade window, a Ctrl-click does nothing. To offer every stack of a kind at once, click with the game's highlight key held.[/*]
 [*]Don't use it with BaseButler, since both change stack limits. Remove BaseButler first.[/*]
 [*]Dropping a stack on the floor always moves the whole stack, whatever keys you hold.[/*]
@@ -53,7 +52,7 @@ Works in English and Chinese.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.1.22650. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24311. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.20.0 or newer. Stacking does not load without it. It shows the mod's short messages as toasts, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting sizes the panel that asks how many to split. Stacking's UiScale setting can set a size for this mod alone.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -71,7 +70,7 @@ Works in English and Chinese.
 [/list]
 
 [size=5]Uninstall[/size]
-Delete [font=Courier New]Stacking.dll[/font] from the [font=Courier New]BepInEx\plugins[/font] folder. Stacks already bigger than the game's limit stay in your save as they are.
+Delete [font=Courier New]Stacking.dll[/font] from the [font=Courier New]BepInEx\plugins[/font] folder. The next time you load a save, the game splits every stack over the normal limit and drops what doesn't fit on the ground.
 
 [size=5]Configuration[/size]
 You can change the stack limit of any item category, or turn off the cooking count or splitting. Do it in game on the Mod Manager's Mods screen, where changes take effect at once, or edit [font=Courier New]BepInEx\config\com.dev.survivallog.stacking.cfg[/font] while the game is closed. The cfg file explains each setting in English and Chinese, and [url=https://github.com/AnExiledDev/SurvivalLog-Stacking/blob/main/CONFIG.md]CONFIG.md[/url] lists every setting. Cooking CountWholeStacks and Splitting Enabled take effect at the next game start.
@@ -116,13 +115,12 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Stacking]
 [*][b]Ctrl + 点击[/b]：从不打开物品详情。在背包里仍和游戏里一样直接使用物品。[/*]
 [/list]
 
-模组不会往存档里写入它自己的数据，也不会修改游戏文件，但它做出的堆叠和移动都是你背包和储物空间里的真实物品。你可以随时移除它，已经超过游戏上限的堆叠会保持原样。
+模组不会往存档里写入它自己的数据，也不会修改游戏文件，但它做出的堆叠和移动都是你背包和储物空间里的真实物品。你可以随时移除它。移除后下次读档时，游戏会拆分超过游戏上限的堆叠，放不下的物品会掉在地上。
 
 支持英文和中文。
 
 [size=5]已知问题[/size]
 [list]
-[*]以前版本里已经叠在一起的菜品会保持原样。[/*]
 [*]在商人的交易界面，Ctrl+点击没有作用。想一次交出同类的全部堆叠，请按住游戏的高亮键点击。[/*]
 [*]不要和 BaseButler 一起使用，两者都会修改堆叠上限。请先移除 BaseButler。[/*]
 [*]把一堆物品丢到地上时，无论按住什么键都会移动整堆。[/*]
@@ -134,7 +132,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Stacking]
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.1.22650。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24311。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.20.0 或更新版本。没有它本模组不会加载。它把本模组的简短提示显示为弹出通知，让在 Mod Manager 的「模组」界面改动的设置无需重启即可生效，它的界面大小设置还能调整询问拆分数量的面板的大小。Stacking 自己的 UiScale 设置可以单独调整本模组的大小。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]
@@ -152,7 +150,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Stacking]
 [/list]
 
 [size=5]卸载[/size]
-从 [font=Courier New]BepInEx\plugins[/font] 文件夹中删除 [font=Courier New]Stacking.dll[/font]。已经超过游戏上限的堆叠会原样留在存档里。
+从 [font=Courier New]BepInEx\plugins[/font] 文件夹中删除 [font=Courier New]Stacking.dll[/font]。下次读档时，游戏会拆分超过游戏上限的堆叠，放不下的物品会掉在地上。
 
 [size=5]配置[/size]
 如需修改各类别的堆叠上限，或关闭整堆计数和拆分，可以在游戏内 Mod Manager 的「模组」界面修改（改动立即生效），也可以在游戏关闭时编辑 [font=Courier New]BepInEx\config\com.dev.survivallog.stacking.cfg[/font]。配置文件中每项设置都有中文说明，完整说明见 [url=https://github.com/AnExiledDev/SurvivalLog-Stacking/blob/main/CONFIG.md]CONFIG.md[/url]（英文）。Cooking CountWholeStacks 和 Splitting Enabled 会在下次启动游戏时生效。

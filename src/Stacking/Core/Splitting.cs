@@ -38,7 +38,7 @@ public enum StackMatch
 }
 
 /// <summary>What decides whether two stacks of an item may become one: the game's stack rules, plus freshness.</summary>
-public readonly record struct StackFacts(int ConfigId, bool IsPolluted, bool IsMapPreset, bool HasOwnWeight, Freshness Freshness);
+public readonly record struct StackFacts(int ConfigId, bool IsPolluted, bool IsMapPreset, bool HasOwnWeight, Freshness Freshness, bool IsSoaked, int AnimalState);
 
 public sealed record GridItem(long Id, Footprint Cells, int Count, StackMatch Match);
 
@@ -222,8 +222,8 @@ public static class Splitting
     }
 
     /// <summary>
-    /// The game stacks one item only with the same pollution, map-preset flag and quality values, and never stacks an
-    /// item that carries its own weight. Items this mod made stackable must also match in freshness and uses, as the
+    /// The game stacks one item only with the same pollution, soaked and map-preset flags, animal state and quality
+    /// values, and never stacks an item that carries its own weight. Items this mod made stackable must also match in freshness and uses, as the
     /// stack guard demands of every other add, unless the item never spoils.
     /// </summary>
     public static StackMatch MatchOf(StackFacts dragged, StackFacts other, bool isSameQuality, bool isNewlyStackable, bool neverSpoils, float? nowHours)
@@ -231,7 +231,8 @@ public static class Splitting
         if (dragged.ConfigId != other.ConfigId) return StackMatch.OtherItem;
 
         var isSameCondition = !dragged.HasOwnWeight && !other.HasOwnWeight && isSameQuality
-            && dragged.IsPolluted == other.IsPolluted && dragged.IsMapPreset == other.IsMapPreset;
+            && dragged.IsPolluted == other.IsPolluted && dragged.IsMapPreset == other.IsMapPreset
+            && dragged.IsSoaked == other.IsSoaked && dragged.AnimalState == other.AnimalState;
 
         if (!isSameCondition) return StackMatch.OtherCondition;
 

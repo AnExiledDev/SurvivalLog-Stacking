@@ -127,6 +127,31 @@ internal sealed class LimitWriter
         }
     }
 
+    /// <summary>
+    /// Runs the whole write now, in this frame. The game reads the limits while a save loads and splits any stack above
+    /// them, so the write must be done by then, even when the player loads a save the moment the game starts.
+    /// </summary>
+    public void WriteNow()
+    {
+        if (IsWriting) Continue();
+        else Sweep();
+
+        if (_job is not { } job) return;
+
+        try
+        {
+            if (job.Advance(Never)) _job = null;
+        }
+        catch
+        {
+            _job = null;
+
+            throw;
+        }
+    }
+
+    private static readonly Func<bool> Never = () => false;
+
     private static bool TryTables([NotNullWhen(true)] out ConfigManager? config, [NotNullWhen(true)] out ItemTable? table)
     {
         config = GameSingleton.Existing<ConfigManager>();

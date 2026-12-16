@@ -125,13 +125,13 @@ internal static class StackGuard
         }
     }
 
-    private static void RefuseOtherFreshness(ItemManager __instance, long ownerId, int itemConfigId, ItemPredicate? extraPredicate, bool polluted, bool isMapPreset, ref ItemData? __result)
+    private static void RefuseOtherFreshness(ItemManager __instance, long ownerId, int itemConfigId, ItemPredicate? extraPredicate, bool polluted, bool isMapPreset, int animalState, bool soaked, ref ItemData? __result)
     {
         if (!NewlyStackable.Contains(itemConfigId)) return;
 
         RefuseMismatch(itemConfigId, extraPredicate, ref __result);
 
-        if (__result == null) __result = SearchOtherMapFlag(__instance, ownerId, itemConfigId, extraPredicate, polluted, isMapPreset);
+        if (__result == null) __result = SearchOtherMapFlag(__instance, ownerId, itemConfigId, extraPredicate, polluted, isMapPreset, animalState, soaked);
     }
 
     /// <summary>Only does anything once narrowing the search has failed; until then every find already matches.</summary>
@@ -155,7 +155,7 @@ internal static class StackGuard
     /// item that never spoils loses nothing by joining either, so when no stack matched, the search runs again for
     /// stacks with the other flag. Same check as the first search, already narrowed to matching uses.
     /// </summary>
-    private static ItemData? SearchOtherMapFlag(ItemManager items, long ownerId, int itemConfigId, ItemPredicate? extraPredicate, bool polluted, bool isMapPreset)
+    private static ItemData? SearchOtherMapFlag(ItemManager items, long ownerId, int itemConfigId, ItemPredicate? extraPredicate, bool polluted, bool isMapPreset, int animalState, bool soaked)
     {
         if (_isSearchingOtherMapFlag || !NeverSpoils.Contains(itemConfigId)) return null;
 
@@ -163,7 +163,7 @@ internal static class StackGuard
 
         try
         {
-            return items.FindStackableItem(ownerId, itemConfigId, extraPredicate, polluted, !isMapPreset);
+            return items.FindStackableItem(ownerId, itemConfigId, extraPredicate, polluted, !isMapPreset, animalState, soaked);
         }
         catch (Exception ex)
         {
@@ -212,7 +212,7 @@ internal static class StackGuard
     private static Freshness? Incoming(ItemPredicate? gameCheck)
     {
         var closure = gameCheck?.Target;
-        var moving = closure?.TryCast<ItemManager.__c__DisplayClass100_0>()?.item ?? closure?.TryCast<ItemManager.__c__DisplayClass93_0>()?.item;
+        var moving = closure?.TryCast<ItemManager.__c__DisplayClass104_0>()?.item ?? closure?.TryCast<ItemManager.__c__DisplayClass97_0>()?.item;
 
         return moving != null ? Read(moving) : _adding;
     }
