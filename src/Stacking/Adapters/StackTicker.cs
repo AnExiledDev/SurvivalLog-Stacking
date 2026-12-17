@@ -5,9 +5,9 @@ using UnityEngine;
 namespace Stacking.Adapters;
 
 /// <summary>
-/// Every frame, notes the modifier keys and carries out the station rule's moves. Until the item table carries the
-/// chosen limits, it tries every few real seconds, and while it writes them, writes a slice each frame; once they are
-/// written, it stops until the limits change.
+/// Every frame, notes the modifier keys, carries out the station rule's moves and merges stacks for a waiting
+/// Organize. Until the item table carries the chosen limits, it tries every few real seconds, and while it writes
+/// them, writes a slice each frame; once they are written, it stops until the limits change.
 /// </summary>
 public sealed class StackTicker : MonoBehaviour
 {
@@ -25,6 +25,7 @@ public sealed class StackTicker : MonoBehaviour
     private int _failures;
     private int _moveFailures;
     private int _keyFailures;
+    private int _organizeFailures;
 
     public StackTicker(IntPtr pointer) : base(pointer)
     {
@@ -34,6 +35,7 @@ public sealed class StackTicker : MonoBehaviour
     {
         SampleKeys();
         MoveIntoStations();
+        MergeForOrganize();
 
         if (Writer == null || Writer.IsWritten) return;
 
@@ -72,6 +74,20 @@ public sealed class StackTicker : MonoBehaviour
             _keyFailures++;
 
             if (_keyFailures <= MaxLoggedFailures) Log($"reading the modifier keys failed (logged {_keyFailures} of {MaxLoggedFailures}): {ex}");
+        }
+    }
+
+    private void MergeForOrganize()
+    {
+        try
+        {
+            OrganizeMerge.RunDue();
+        }
+        catch (Exception ex)
+        {
+            _organizeFailures++;
+
+            if (_organizeFailures <= MaxLoggedFailures) Log($"merging stacks for Organize failed (logged {_organizeFailures} of {MaxLoggedFailures}): {ex}");
         }
     }
 

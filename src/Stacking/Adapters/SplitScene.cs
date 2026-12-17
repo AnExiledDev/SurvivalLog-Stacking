@@ -96,11 +96,11 @@ internal static class SplitScene
         return new BagGrid(size.x, size.y, stacks, hasOwnRules, isStation, takesOneUnit);
     }
 
-    private static StackFacts Facts(ItemData item) =>
+    internal static StackFacts Facts(ItemData item) =>
         new(item.ItemConfigId, item.Polluted, item.IsMapPreset, item.InstanceWeight != 0, StackGuard.Read(item), item.Soaked, item.AnimalState);
 
     /// <summary>The game's merge compares quality values twice, the shown values and when their effects end; so does this.</summary>
-    private static bool IsSameQuality(ItemData a, ItemData b) =>
+    internal static bool IsSameQuality(ItemData a, ItemData b) =>
         ItemValueDisplayHelper.AreVdEqual(a.InstanceVD, b.InstanceVD) && ItemValueDisplayHelper.AreVdEqual(a.InstanceEffectEnd, b.InstanceEffectEnd);
 
     /// <summary>The game's move test: a bag with a carry limit refuses a move that would end above it.</summary>
@@ -113,7 +113,7 @@ internal static class SplitScene
     }
 
     /// <summary>Benches, compost, racks, crafting slots, robot molds and hot pots run their own code on every change.</summary>
-    private static bool HasOwnRules(ItemManager items, long ownerId) =>
+    internal static bool HasOwnRules(ItemManager items, long ownerId) =>
         items.IsCookingFurnitureBag(ownerId)
         || items.IsInCompostBin(ownerId)
         || ItemManager.IsMaterialRackOwner(ownerId)

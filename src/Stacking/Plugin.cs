@@ -19,7 +19,7 @@ namespace Stacking;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.stacking";
-    private const string Version = "0.8.13";
+    private const string Version = "0.8.14";
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
     private const int MaxLoggedFailures = 3;
 
@@ -52,6 +52,7 @@ public sealed class Plugin : BasePlugin
         var canGuardFreshness = StackGuard.Apply(hooks, log.Write, log.WriteFileOnly);
 
         BagAddFreshness.Apply(hooks, log.Write, log.WriteFileOnly);
+        OrganizeMerge.Apply(hooks, log.Write, log.WriteFileOnly);
 
         if (isCountingWholeStacks) Cooking.Apply(hooks, log.Write);
         else log.Write("cooking counts a stack as one ingredient: Cooking/CountWholeStacks is off");

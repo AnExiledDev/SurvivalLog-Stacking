@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.14
+
+- Auto Organize now merges stacks of the same item. After you raise a stack limit, press it and the small stacks left over from the old limit join up to the new one. Locked stacks are left alone, and items in different condition stay apart.
+
 ## 0.8.13
 
 - Made for Survival Log 1.2.24330.
