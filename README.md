@@ -54,7 +54,7 @@ Stacking doesn't add any data of its own to your save and doesn't edit game file
 
 **Lowering a limit** leaves bigger stacks as they are until you load a save. Then the game splits them to the new limit, the same way it does when you remove the mod.
 
-**Stations** are the cooking furniture (benches, pots, juicers and the rest), hot pots, brew barrels, the compressor and shredder trays, and the bench of the crafting table on screen. Compost bins, material racks and robot molds are not stations.
+**Stations** are the cooking furniture (benches, pots, juicers and the rest), hot pots, brew barrels, the bar counter, the compressor and shredder trays, and the bench of the crafting table on screen. Compost bins, material racks and robot molds are not stations.
 
 **When a part of the mod can't start**, that part works the way the game normally does instead of guessing:
 
@@ -150,7 +150,7 @@ dotnet build src/Stacking -c Release -p:GameDir="C:\path\to\Survival Log"
 
 `GameDir` is the game folder. The default in the project file is a local path you will almost certainly need to override. The output DLL is at `src\Stacking\bin\Release\Stacking.dll`.
 
-The unit tests cover the stack rules (stack limits, freshness, cooking counts, station moves, splitting and Ctrl-clicks) and need nothing from the game:
+The unit tests cover the stack rules (stack limits, freshness, cooking counts, station moves, bait and drink ingredient uses, splitting and Ctrl-clicks) and need nothing from the game:
 
 ```
 dotnet test tests/Stacking.Tests

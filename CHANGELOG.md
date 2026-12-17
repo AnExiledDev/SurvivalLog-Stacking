@@ -5,6 +5,10 @@
 - Made for Survival Log 1.2.24330.
 - New UninstallPrep setting under Uninstall. Turn it on before you remove the mod, then save and load that save, and the game splits your big stacks while you can still put the extra away.
 - The Pets and Feed stack size settings now name the items they hold and show the game's limit.
+- Fixed: when you baited traps from a stack, the rest of the stack never ran out after the first two baits. Each bait now uses up one item.
+- Fixed: after one drink at the bar counter, the rest of a stack of that ingredient stopped counting.
+- Moving a stack into the bar counter now puts in one item, like moving one into a cooking station. Each item gets its own slot, so the bar counts every one.
+- Loading a save now fixes bait stacks that never ran out and drink ingredient stacks the bar counter stopped counting.
 
 ## 0.8.12
 

@@ -74,6 +74,7 @@ public sealed class Plugin : BasePlugin
         StackTicker.Writer = writer;
         AddComponent<StackTicker>();
         LoadLimits.Apply(hooks, log.Write);
+        SingleUseStacks.Apply(hooks, log.Write);
 
         if (ItemDetailHooks.Apply(hooks)) log.Write("a Ctrl-click on an item opens no item details");
 

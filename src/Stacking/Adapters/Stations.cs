@@ -8,9 +8,10 @@ namespace Stacking.Adapters;
 
 /// <summary>
 /// Which containers are cooking or crafting stations, by the game's tests: its cooking furniture (benches, pots,
-/// juicers and the rest of the cooking table), hot pots, brew barrels, the compressor and shredder trays, and the
-/// bench of the crafting table open on screen. Compost bins, racks and robot molds are not stations; they keep their
-/// own rules.
+/// juicers and the rest of the cooking table), hot pots, brew barrels, the bar counter, the compressor and shredder
+/// trays, and the bench of the crafting table open on screen. Compost bins, racks and robot molds are not stations;
+/// they keep their own rules. The bar counter mixes a drink from the uses left on each item it holds, so a stack in
+/// it counts as one ingredient.
 /// </summary>
 internal static class Stations
 {
@@ -23,6 +24,7 @@ internal static class Stations
             || items.IsCookingFurnitureBag(ownerId)
             || ItemManager.IsNoMergeCookingBench(ownerId)
             || Furniture.IsBrewBarrelOwner(ownerId)
+            || Furniture.IsBartendOwner(ownerId)
             || CompressorConfig.IsTrayOwner(ownerId)
             || ShredderConfig.IsTrayOwner(ownerId)
             || IsOpenCraftingBench(ownerId));
