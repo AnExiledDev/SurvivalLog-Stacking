@@ -16,7 +16,7 @@ Each other setting is the most items of one item category that fit in one stack.
 | `ElectricalAppliances` | Electronics | 1 | `0` |  | Game Console |
 | `DailyNecessities` | Household | 1 | `0` | `10` | Cigarettes, Paper Crane, Paper Airplane |
 | `Tool` | Tools | 1 | `0` |  | Lockpick, Crowbar, Pliers |
-| `Pet` | Pets | none | `0` |  | The game has no items in this category. |
+| `Pet` | Pets | 1 to 10 | `0` |  | Pet Food, Dog Food, Cat Litter |
 | `Pack` | Packaging | 1 | `0` |  | Random Materials Pack (x8) |
 | `Material` | Materials | 1 | `0` | `99` | Wood Chips, Scrap Metal, Wire |
 | `Seed` | Seeds | 1 | `0` | `99` | Carrot Seeds, Potato Seeds, Tomato Seeds |
@@ -32,6 +32,7 @@ Each other setting is the most items of one item category that fit in one stack.
 | `Record` | Records | 1 | `0` |  | "The Long Night", "The Way Home" |
 | `Renovation` | Renovation Materials | 1 to 10 | `0` | `30` | Wallpaper and flooring (10 in the game). Dyes can be used again and again, so they keep the game's limit. |
 | `TaskItem` | Quest Items | 1 | `0` |  | Garage Key, Cold Storage Key |
+| `Feed` | Feed | 1 | `0` |  | Poultry Feed, Rabbit Grass Cake, Fish Feed |
 
 Each takes a whole number from 0 to 999. A bigger number counts as 999 and a negative one as 0. `0` keeps the game's limit, unless Global is set and covers that category. Any number at or below the game's limit keeps the game's limit too, because a setting can only raise a limit. Dishes a cooking recipe can make, and items with more than one use that runs out, always keep the game's limit. Reusable items you use directly, such as dyes, a comb or dumbbells, keep the game's limit too, because the game would take one from the stack each time you use one. Reusable materials such as wire and iron rods stack like any other.
 
@@ -58,3 +59,9 @@ Turning splitting off doesn't change the station rule, so a stack moved into a c
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `UiScale` | `0` | How big Stacking's own windows, panels and messages are drawn, in percent, from 75 to 200. At `0` they follow the UI size set in Exiled's Toolkit (its `UiScale`). |
+
+## Uninstall
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `UninstallPrep` | `false` | While it is on, every stack limit goes back to the game's limit, whatever the settings above say. Use it before you remove the mod: turn it on, save, then load that save. The game splits every stack over its limit into new stacks where there is room and drops the rest on the ground. Put those away, save, quit, then delete `Stacking.dll`. |

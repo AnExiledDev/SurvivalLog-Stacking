@@ -13,7 +13,7 @@ public class StackCategoriesTests
     [Fact]
     public void Every_item_category_of_the_game_has_its_own_config_entry()
     {
-        Assert.Equal(Enumerable.Range(1, 22), StackCategories.All.Select(category => category.Id).Order());
+        Assert.Equal(Enumerable.Range(1, 23), StackCategories.All.Select(category => category.Id).Order());
     }
 
     /// <summary>Furniture, story items, robot modules, tools, books, records and other one-offs get no suggested raise.</summary>
@@ -33,6 +33,22 @@ public class StackCategoriesTests
     public void Categories_of_one_off_items_get_no_suggested_raise(int id)
     {
         Assert.Equal(0, Category(id).Suggested);
+    }
+
+    /// <summary>Survival Log 1.2 added pet supplies (1 to 10 a stack) and animal feed (1 a stack).</summary>
+    [Fact]
+    public void Pets_and_feed_show_the_game_limits_of_survival_log_1_2()
+    {
+        Assert.Equal(new GameLimit(1, 10), Category(7).Game);
+        Assert.Equal(new GameLimit(1, 1), Category(23).Game);
+        Assert.Contains("Feed", Category(23).Holds);
+    }
+
+    /// <summary>Feed is new in 1.2, so Global must not start raising it for a player who already set Global.</summary>
+    [Fact]
+    public void Global_leaves_feed_alone()
+    {
+        Assert.DoesNotContain(23, StackCategories.GlobalCategories);
     }
 
     [Fact]

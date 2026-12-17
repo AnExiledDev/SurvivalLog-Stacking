@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.13
+
+- Made for Survival Log 1.2.24330.
+- New UninstallPrep setting under Uninstall. Turn it on before you remove the mod, then save and load that save, and the game splits your big stacks while you can still put the extra away.
+- The Pets and Feed stack size settings now name the items they hold and show the game's limit.
+
 ## 0.8.12
 
 - Waterlogged and dry items no longer share a stack.

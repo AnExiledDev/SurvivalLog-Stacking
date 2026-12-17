@@ -22,7 +22,7 @@ public static class StackCategories
 
     /// <summary>
     /// Every category of the game's ItemCategory, by its number. The game limits and example items were taken from the
-    /// item table of game version 1.1.18317. Furniture, story, quest and other one-off items get no suggestion;
+    /// item table of game version 1.1.18317, and for Pets and Feed from 1.2.24311. Furniture, story, quest and other one-off items get no suggestion;
     /// materials, seeds and everyday consumables get a suggested limit above the game's.
     /// </summary>
     public static readonly IReadOnlyList<StackCategory> All = new StackCategory[]
@@ -45,9 +45,9 @@ public static class StackCategories
         new(6, 0, One,
             "Stack size for Tools, such as Lockpick, Crowbar and Pliers.",
             "工具的堆叠数量，如开锁器、撬棍、工具钳。"),
-        new(7, 0, null,
-            "Stack size for Pets. The game has no items in this category.",
-            "宠物的堆叠数量。游戏中没有这一类物品。"),
+        new(7, 0, new GameLimit(1, 10),
+            "Stack size for Pets, such as Pet Food, Dog Food and Cat Litter.",
+            "宠物的堆叠数量，如宠物粮、狗粮、猫砂。"),
         new(8, 0, One,
             "Stack size for Packaging, such as the Random Materials Pack (x8).",
             "包裹的堆叠数量，如随机材料包X8。"),
@@ -93,6 +93,9 @@ public static class StackCategories
         new(22, 0, One,
             "Stack size for Quest Items, such as Garage Key and Cold Storage Key.",
             "任务道具的堆叠数量，如车库钥匙、冷库钥匙。"),
+        new(23, 0, One,
+            "Stack size for Feed, such as Poultry Feed, Rabbit Grass Cake and Fish Feed.",
+            "饲料的堆叠数量，如禽粮、兔草饼、鱼饲料。"),
     };
 
     /// <summary>

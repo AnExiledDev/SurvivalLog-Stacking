@@ -88,7 +88,7 @@ Every failure is written to `BepInEx\stacking.log`, including any item that coul
 
 ## Requirements
 
-- Survival Log 1.2.24311. It was built for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.2.24330. It was built for this version, so a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 - Don't use it with BaseButler. Both change stack limits and they will fight, so remove BaseButler before installing this.
@@ -105,7 +105,14 @@ Every failure is written to `BepInEx\stacking.log`, including any item that coul
 
 ## Uninstall
 
-Delete `Stacking.dll` from the `BepInEx\plugins` folder. For a clean slate, also delete `BepInEx\config\com.dev.survivallog.stacking.cfg` and `BepInEx\stacking.log`. The next time you load a save, the game splits every stack over the normal limit and drops what doesn't fit on the ground.
+Without the mod, the game splits every stack over the normal limit the next time you load a save. It starts new stacks where there is room and drops the rest on the ground. To see that happen and put the extra away while the mod is still in:
+
+1. Turn on `UninstallPrep` under `[Uninstall]` on the Mod Manager's Mods screen. Every stack limit goes back to the game's limit at once.
+2. Save, then load that save. The game splits the big stacks now.
+3. Put away whatever landed on the ground, then save and quit.
+4. Delete `Stacking.dll` from the `BepInEx\plugins` folder. For a clean slate, also delete `BepInEx\config\com.dev.survivallog.stacking.cfg` and `BepInEx\stacking.log`.
+
+You can also just delete the DLL. The split then happens the first time you load a save without the mod.
 
 ## Configuration
 
@@ -119,7 +126,7 @@ A config file you already have keeps its saved numbers, so an update never chang
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for a line starting `===== Stacking 0.8.9 started`. A line starting `stack limits:` lists the limits in use, for example `Food 20, Drug 10, DailyNecessities 10, Material 99, Seed 99, ...`, and shows up again each time you change one. The lines after it say which parts of the mod started. Any part that couldn't start is named there, along with what works the way the game normally does instead.
+Check `BepInEx\LogOutput.log` for a line starting `===== Stacking 0.8.13 started`. A line starting `stack limits:` lists the limits in use, for example `Food 20, Drug 10, DailyNecessities 10, Material 99, Seed 99, ...`, and shows up again each time you change one. The lines after it say which parts of the mod started. Any part that couldn't start is named there, along with what works the way the game normally does instead.
 
 The same lines, plus every split, every station move and every failure, are in `BepInEx\stacking.log`, which survives restarts. When that file passes 1 MB, it is renamed `stacking.log.1` and a new one starts.
 

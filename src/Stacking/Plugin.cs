@@ -19,7 +19,7 @@ namespace Stacking;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.stacking";
-    private const string Version = "0.8.12";
+    private const string Version = "0.8.13";
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
     private const int MaxLoggedFailures = 3;
 
@@ -31,6 +31,7 @@ public sealed class Plugin : BasePlugin
         // Bound before the categories so it shows first.
         var globalEntry = Config.Bind("StackLimits", "Global", StackLimits.KeepGame, StackCategories.GlobalDescription);
         var limitEntries = BindLimits();
+        var isUninstallPrep = Config.Bind("Uninstall", "UninstallPrep", false, UninstallPrep.Description);
 
         // A cook already counted one way has to finish the same way, so the cooking rule waits for the next start.
         ModUiSize.Bind(Config, "Stacking");
@@ -64,11 +65,12 @@ public sealed class Plugin : BasePlugin
 
         LiveSettings.Watch(() =>
         {
-            var wantedByCategory = StackCategories.Wanted(limitEntries.ToDictionary(pair => pair.Key, pair => pair.Value.Value), globalEntry.Value);
+            var wanted = StackCategories.Wanted(limitEntries.ToDictionary(pair => pair.Key, pair => pair.Value.Value), globalEntry.Value);
+            var wantedByCategory = UninstallPrep.Limits(wanted, isUninstallPrep.Value);
 
             writer.UseLimits(wantedByCategory);
-            log.Write($"stack limits: {Describe(wantedByCategory)}");
-        }, limitEntries.Values.Append(globalEntry).ToArray<ConfigEntryBase>());
+            log.Write(isUninstallPrep.Value ? "Uninstall/UninstallPrep is on, so every stack limit is the game's until it is turned off" : $"stack limits: {Describe(wantedByCategory)}");
+        }, limitEntries.Values.Append(globalEntry).Cast<ConfigEntryBase>().Append(isUninstallPrep).ToArray());
         StackTicker.Writer = writer;
         AddComponent<StackTicker>();
         LoadLimits.Apply(hooks, log.Write);
