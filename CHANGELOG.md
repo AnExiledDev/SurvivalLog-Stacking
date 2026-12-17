@@ -1,8 +1,15 @@
 # Changelog
 
+## 0.8.15
+
+- Made for Survival Log 1.2.24330.
+- New MergeStacks setting under Organize. Turn it off and Auto Organize only sorts, without joining stacks.
+- Auto Organize now waits one frame after joining stacks before it sorts, so the sort always sees the joined stacks.
+
 ## 0.8.14
 
 - Auto Organize now merges stacks of the same item. After you raise a stack limit, press it and the small stacks left over from the old limit join up to the new one. Locked stacks are left alone, and items in different condition stay apart.
+- Made for Survival Log 1.2.24330.
 
 ## 0.8.13
 

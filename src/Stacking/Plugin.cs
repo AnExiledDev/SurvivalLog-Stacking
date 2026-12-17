@@ -19,7 +19,7 @@ namespace Stacking;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.stacking";
-    private const string Version = "0.8.14";
+    private const string Version = "0.8.15";
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
     private const int MaxLoggedFailures = 3;
 
@@ -37,13 +37,18 @@ public sealed class Plugin : BasePlugin
         ModUiSize.Bind(Config, "Stacking");
 
         var isCountingWholeStacks = Config.Bind("Cooking", "CountWholeStacks", true, new ConfigDescription(
-            "On: a cooking bench counts every item in a stack as an ingredient, the same as loose items, and uses up every item the dishes needed when the cooking finishes. Off: a whole stack counts as one ingredient, as it does without the mod. Takes effect at the next game start.\n"
-            + "开启：烹饪家具把堆叠里的每一件都算作食材，和散放的物品一样，烹饪完成时扣除菜品用掉的数量。关闭：一整堆只算一份食材，和没装模组时一样。下次启动游戏时生效。", null, "ModManager.Restart")).Value;
+            "On: a cooking bench counts every item in a stack as an ingredient, the same as loose items, and uses up every item the dishes needed when the cooking finishes. Off: a whole stack counts as one ingredient, as it does without the mod. Takes effect at the next game start, so a cook already started finishes the same way it began.\n"
+            + "开启：烹饪家具把堆叠里的每一件都算作食材，和散放的物品一样，烹饪完成时扣除菜品用掉的数量。关闭：一整堆只算一份食材，和没装模组时一样。下次启动游戏时生效，这样已经开始的烹饪会按开始时的方式完成。", null, "ModManager.Restart")).Value;
 
         // Off means the game's drags and right-clicks, which only an unpatched game gives, so this waits for the next start.
         var isSplitting = Config.Bind("Splitting", "Enabled", true, new ConfigDescription(
-            "Hold Shift while you drop a stack to move half, Ctrl to move one, or Ctrl+Shift to choose how many. A right-click with the same keys splits the stack onto the nearest free spot in the same bag or storage. Off: drags and right-clicks work as they do without the mod. Takes effect at the next game start.\n"
-            + "拖拽放下堆叠时按住 Shift 移动一半，按住 Ctrl 移动 1 件，按住 Ctrl+Shift 选择移动数量。按住同样的键右键点击，会把堆叠拆分到同一背包或储物空间里最近的空位。关闭：拖拽和右键和没装模组时一样。下次启动游戏时生效。", null, "ModManager.Restart")).Value;
+            "Hold Shift while you drop a stack to move half, Ctrl to move one, or Ctrl+Shift to choose how many. A right-click with the same keys splits the stack onto the nearest free spot in the same bag or storage. Off: drags and right-clicks work as they do without the mod. Takes effect at the next game start, because drags and right-clicks only work exactly as they do without the mod when the game starts with splitting off.\n"
+            + "拖拽放下堆叠时按住 Shift 移动一半，按住 Ctrl 移动 1 件，按住 Ctrl+Shift 选择移动数量。按住同样的键右键点击，会把堆叠拆分到同一背包或储物空间里最近的空位。关闭：拖拽和右键和没装模组时一样。下次启动游戏时生效，因为只有在拆分关闭的状态下启动游戏，拖拽和右键才会和没装模组时完全一样。", null, "ModManager.Restart")).Value;
+
+        var isMergingOnOrganize = Config.Bind("Organize", "MergeStacks", true,
+            "On: Auto Organize in your bag or a storage first joins stacks of the same item up to the stack limit, then sorts. Off: Auto Organize only sorts, as it does without the mod.\n"
+            + "开启：在背包或储物空间点击「一键整理」时，先把同种物品的堆叠合并到堆叠上限，再排序。关闭：「一键整理」只排序，和没装模组时一样。");
+
         var log = new ModLog(Log, "stacking.log") { MaxFileBytes = MaxLogFileBytes };
         var hooks = new PatchKit(new Harmony(Guid), log.Write, MaxLoggedFailures);
 
@@ -52,7 +57,8 @@ public sealed class Plugin : BasePlugin
         var canGuardFreshness = StackGuard.Apply(hooks, log.Write, log.WriteFileOnly);
 
         BagAddFreshness.Apply(hooks, log.Write, log.WriteFileOnly);
-        OrganizeMerge.Apply(hooks, log.Write, log.WriteFileOnly);
+        OrganizeMerge.Apply(hooks, () => isMergingOnOrganize.Value, log.Write, log.WriteFileOnly);
+        LiveSettings.Watch(isMergingOnOrganize, isOn => log.Write(isOn ? "Organize merges stacks before it sorts" : "Organize only sorts: Organize/MergeStacks is off"));
 
         if (isCountingWholeStacks) Cooking.Apply(hooks, log.Write);
         else log.Write("cooking counts a stack as one ingredient: Cooking/CountWholeStacks is off");

@@ -11,25 +11,23 @@ namespace Stacking.Adapters;
 /// <summary>
 /// Makes the bag's Organize button merge stacks that were split while a limit was lower (<see cref="OrganizeMerges"/>).
 /// The game sorts inside its UI reducer, where changing items is unsafe, so when there is something to merge the hook
-/// holds that sort back, the ticker merges on the next frame, and then sends Organize again so the game sorts the
-/// merged bag. With nothing to merge, the game sorts at once as it always did. Static because Harmony patches are.
+/// holds that sort back, the ticker merges on the next frame, and sends Organize again on the frame after that so the
+/// game sorts the merged bag (<see cref="OrganizeTurns"/>). With nothing to merge, or with MergeStacks off, the game
+/// sorts at once as it always did. Static because Harmony patches are.
 /// </summary>
 internal static class OrganizeMerge
 {
-    private static readonly object Gate = new();
+    private static readonly OrganizeTurns Turns = new();
     private static PatchKit? _hooks;
+    private static Func<bool> _isMergeOn = () => false;
     private static Action<string> _log = _ => { };
     private static Action<string> _logFileOnly = _ => { };
 
-    /// <summary>The bag whose Organize was held back, and which side of the screen it is on.</summary>
-    private static (long OwnerId, string Side)? _due;
-
-    /// <summary>The bag whose Organize this mod sent again after merging; that one sorts without another look.</summary>
-    private static long? _resending;
-
-    public static void Apply(PatchKit hooks, Action<string> log, Action<string> logFileOnly)
+    /// <param name="isMergeOn">Read on every Organize press, so the setting applies live.</param>
+    public static void Apply(PatchKit hooks, Func<bool> isMergeOn, Action<string> log, Action<string> logFileOnly)
     {
         _hooks = hooks;
+        _isMergeOn = isMergeOn;
         _log = log;
         _logFileOnly = logFileOnly;
 
@@ -40,30 +38,22 @@ internal static class OrganizeMerge
     /// <summary>Called by the ticker on the main thread, every frame; does nothing unless an Organize is waiting.</summary>
     public static void RunDue()
     {
-        (long OwnerId, string Side)? due;
+        // The sort first, so a bag merged on this frame is sorted on the next one.
+        if (Turns.NextSort() is { } sort) Turns.Resend(sort, () => Ac_BackpackUI_Sort.SendAction(sort.Side));
 
-        lock (Gate)
-        {
-            due = _due;
-            _due = null;
-        }
-
-        if (due is not var (ownerId, side) || SplitScene.LiveItems() is not { } items) return;
+        if (Turns.NextMerge() is not { } turn || SplitScene.LiveItems() is not { } items) return;
 
         try
         {
-            Merge(items, ownerId);
-            items.SyncBothBags(ownerId, ownerId);
+            Merge(items, turn.OwnerId);
+            items.SyncBothBags(turn.OwnerId, turn.OwnerId);
         }
         catch (Exception ex)
         {
-            _log($"merging stacks for Organize in container {ownerId} failed, the bag is sorted as it is: {ex}");
+            _log($"merging stacks for Organize in container {turn.OwnerId} failed, the bag is sorted as it is: {ex}");
         }
 
-        // The player pressed Organize, so the bag is sorted whether or not the merge worked.
-        lock (Gate) _resending = ownerId;
-
-        Ac_BackpackUI_Sort.SendAction(side);
+        Turns.Merged(turn);
     }
 
     /// <summary>Only reads the bag; an exception here lets the game sort as it always did.</summary>
@@ -71,6 +61,8 @@ internal static class OrganizeMerge
     {
         try
         {
+            var isMergeOn = _isMergeOn();
+
             if (ac == null || state == null || SplitScene.LiveItems() is not { } items) return true;
 
             var side = ac.Side;
@@ -80,19 +72,7 @@ internal static class OrganizeMerge
 
             var ownerId = isSideB ? state.OwnerId_B : state.OwnerId_A;
 
-            lock (Gate)
-            {
-                if (_resending == ownerId)
-                {
-                    _resending = null;
-
-                    return true;
-                }
-            }
-
-            if (!CanMergeIn(items, ownerId) || Plan(items, ownerId).Count == 0) return true;
-
-            lock (Gate) _due = (ownerId, side);
+            if (Turns.SortsNow(new OrganizeTurn(ownerId, side), isMergeOn, () => CanMergeIn(items, ownerId) && Plan(items, ownerId).Count > 0)) return true;
         }
         catch (Exception ex)
         {

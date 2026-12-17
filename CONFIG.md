@@ -54,6 +54,14 @@ A cook that was started with this on and finishes after you turn it off finishes
 
 Turning splitting off doesn't change the station rule, so a stack moved into a cooking or crafting station still puts in one item. A Ctrl-click still doesn't open item details either, whether splitting is on or off.
 
+## Organize
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `MergeStacks` | `true` | Auto Organize in your bag or a storage first joins stacks of the same item up to the stack limit, then sorts. `false` makes Auto Organize only sort, as it does without the mod. |
+
+Storage Hub, if you have it, merges stacks when you organize too, and that follows the Storage Hub settings.
+
 ## Interface
 
 | Setting | Default | What it does |
