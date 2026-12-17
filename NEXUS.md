@@ -1,5 +1,5 @@
 Name: Stacking
-Summary: Bigger stacks without fresh food merging into rotting food. Set any item category's stack limit, up to 999. Limits start at the game's and each setting suggests a number. Split stacks with Shift, Ctrl or a panel that asks how many, offer part of a stack in trades, and cooking and crafting count every item in a stack, so three strawberries make three smoothies.
+Summary: Bigger stacks without fresh food merging into rotting food. Set a stack limit for any item category, up to 999. Each limit starts at the game's and suggests a number. Split stacks with Shift, Ctrl or a panel that asks how many, offer part of a stack in trades, and cooking and crafting count every item, so three strawberries make three smoothies.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/2-changes-stay.png[/img][/center]
