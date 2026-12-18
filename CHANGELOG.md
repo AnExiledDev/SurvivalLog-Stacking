@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.17
+
+- Fixed: splitting a stack into a new stack, or moving part of one into a station, still failed on 1.2.24510 in 0.8.16.
+
 ## 0.8.16
 
 - Made for Survival Log 1.2.24510.

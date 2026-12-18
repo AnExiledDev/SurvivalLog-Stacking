@@ -70,7 +70,8 @@ internal sealed class StackCopy
         NewStacks.Start(() => items.AddItem(ownerId, _configId, units, _startTime, _timeLeft, new Vector2Int(at.X, at.Y), _useTimes,
             skipBagPos: false, timeScale: _timeScale, instanceVD: Clone(_instanceVD), instanceEffectEnd: Clone(_instanceEffectEnd),
             maxUseTimes: _maxUseTimes, instanceBurnValue: _instanceBurnValue, polluted: _isPolluted, isMapPreset: _isMapPreset,
-            noPackage: _hasNoPackage, instanceWeight: 0, animalState: _animalState, soaked: _isSoaked));
+            noPackage: _hasNoPackage, instanceWeight: 0, animalState: _animalState, soaked: _isSoaked,
+            plannedLoadPos: new Il2CppSystem.Nullable<Vector2Int>()));
 
     /// <summary>
     /// The game sets a new stack's speed of decay from the bag it lands in. In a bag that keeps the same speed the
