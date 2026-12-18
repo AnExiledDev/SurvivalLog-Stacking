@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.16
+
+- Made for Survival Log 1.2.24510.
+- Fixed: on 1.2.24510, moving part of a stack into a station or splitting it into a new stack did nothing. The game update changed how items get added.
+
 ## 0.8.15
 
 - Made for Survival Log 1.2.24330.
