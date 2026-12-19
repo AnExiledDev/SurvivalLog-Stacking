@@ -1,15 +1,16 @@
 Title: Stacking (BepInEx mod)
 Preview: images/stacking-steam.png
-Required items: Exiled's Toolkit (3857695440). SteamCMD cannot set it; add it on the item page.
+Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/2-changes-stay.png?v=2[/img]
+[img]https://sldb.core-directive.com/media/steam/languages.png?v=1[/img]
 
 [h2]Before you subscribe[/h2]
 [list]
 [*]This is a BepInEx mod. Install BepInEx 6 first with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]this guide[/url]. The game's mod menu can't load it.[/*]
-[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.20.0 or later. [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] is optional, for changing settings in game.[/*]
+[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.20.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
 [*]Doesn't work with BaseButler, since both change stack limits. Remove BaseButler first.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*]Subscribing doesn't put it in the game, and unsubscribing doesn't take it out. The guide shows how.[/*]
@@ -42,7 +43,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\stacking.log.
 [h2]简体中文[/h2]
 [list]
 [*]这是一个 BepInEx 模组。请先按[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]这篇教程[/url]安装 BepInEx 6。游戏的模组菜单无法加载它。[/*]
-[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.20.0 或更高版本。[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 可选，用于在游戏内修改设置。[/*]
+[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.20.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
 [*]不能和 BaseButler 一起使用，两者都会修改堆叠上限。请先移除 BaseButler。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*]订阅不会把它装进游戏，取消订阅也不会移除它。教程里有做法。[/*]
