@@ -3,6 +3,8 @@ using System.Linq;
 
 namespace Stacking.Core;
 
+// text-rules: this file builds the config descriptions Plugin binds, which keep both languages.
+
 /// <summary>The lowest and highest stack limit the game's item table gives the items of one category.</summary>
 public readonly record struct GameLimit(int Lowest, int Highest)
 {
