@@ -16,6 +16,7 @@
     <Compile Include="..\..\src\Stacking\Core\*.cs" Link="Core\%(Filename)%(Extension)" />
     <Compile Include="$(ToolkitSrc)\Core\JsText.cs" Link="Toolkit\JsText.cs" />
     <Compile Include="$(ToolkitSrc)\Core\Phrase.cs" Link="Toolkit\Phrase.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\TextsCheck.cs" Link="Toolkit\TextsCheck.cs" />
   </ItemGroup>
 
   <!-- The page scripts, as the plugin ships them, run in Jint with the Toolkit's page API against fake root pages. -->
