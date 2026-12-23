@@ -35,4 +35,7 @@ public static class StationRule
     /// </summary>
     public static int UnitsToSendBack(int count, bool isGameSingle, bool hasOwnWeight) =>
         isGameSingle && !hasOwnWeight && count > 1 ? count - 1 : 0;
+
+    /// <summary>Whether the game can split a stack so a recipe gets part of it. Items it never stacks go in one unit at a time instead.</summary>
+    public static bool IsSplittable(int count, bool isGameSingle, bool hasOwnWeight) => !isGameSingle && !hasOwnWeight && count > 1;
 }

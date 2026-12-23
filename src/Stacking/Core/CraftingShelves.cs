@@ -5,18 +5,20 @@ namespace Stacking.Core;
 
 /// <summary>
 /// What a crafting table's bench and its linked storages hold, kept the way the recipe list's material check needs it:
-/// for each item, the counts of the items that go in whole, in fill order, and the units on stacks the station rule
-/// cuts. The list checks every recipe against the same storages, so they are read once per list rebuild and every
-/// recipe is answered from here without reading the game again or making anything new.
+/// for each item, the counts of the items that go in whole, in fill order, which of those the game can split, and
+/// the units on stacks the station rule cuts. The list checks every recipe against the same storages, so they are read
+/// once per list rebuild and every recipe is answered from here without reading the game again or making anything new.
 /// </summary>
 /// <remarks>
 /// Answers what <see cref="CraftingPick.Plan"/> answers over the same items, without making the plan: whole items are
-/// taken greedily per item in fill order, and the item is short only when the cut stacks hold fewer units than are
-/// left. Each item's need is met on its own, so the order of the needs makes no difference.
+/// taken greedily per item in fill order, and the item is short only when no stack the game can split was left out and
+/// the cut stacks hold fewer units than are left. Each item's need is met on its own, so the order of the needs makes no
+/// difference.
 /// </remarks>
 public sealed class CraftingShelves
 {
-    private static readonly IComparer<int> LargestFirst = Comparer<int>.Create((a, b) => b.CompareTo(a));
+    /// <summary>A tie keeps the order the items were read in, as the fill keeps it.</summary>
+    private static readonly IComparer<WholeItem> LargestFirst = Comparer<WholeItem>.Create((a, b) => a.Count != b.Count ? b.Count.CompareTo(a.Count) : a.Order.CompareTo(b.Order));
 
     private readonly Dictionary<int, Kind> _kinds = new();
     private readonly List<int> _cutConfigs = new();
@@ -65,7 +67,8 @@ public sealed class CraftingShelves
     /// <summary>One item in the container being read. Containers come in fill order, each one closed with <see cref="EndOwner"/>.</summary>
     /// <param name="count">Units it holds; the game counts an item with no count as one.</param>
     /// <param name="isCut">The station rule lets only one unit of it onto the bench at a time.</param>
-    public void Add(int configId, int count, bool isCut)
+    /// <param name="isSplittable">The game can split it, so part of it can go onto the bench.</param>
+    public void Add(int configId, int count, bool isCut, bool isSplittable)
     {
         if (!_kinds.TryGetValue(configId, out var kind))
         {
@@ -92,7 +95,7 @@ public sealed class CraftingShelves
             _inOwner.Add(kind);
         }
 
-        kind.Whole.Add(Math.Max(count, 1));
+        kind.Whole.Add(new WholeItem(Math.Max(count, 1), kind.Whole.Count, isSplittable));
     }
 
     /// <summary>Within a container the game takes the largest items first, so each item's counts from this container are put in that order.</summary>
@@ -137,22 +140,29 @@ public sealed class CraftingShelves
         return usesCut;
     }
 
-    /// <summary>Units still needed after every item that goes in whole and fits is taken, as the fill takes them.</summary>
-    private static int LeftAfterWhole(List<int> whole, int needed)
+    /// <summary>
+    /// Units cut stacks must still give after every item that goes in whole and fits is taken, as the fill takes them.
+    /// A stack left out that the game can split holds more than was needed, so it covers the rest.
+    /// </summary>
+    private static int LeftAfterWhole(List<WholeItem> whole, int needed)
     {
         var left = needed;
+        var hasSpare = false;
 
         for (var i = 0; i < whole.Count && left > 0; i++)
         {
-            if (whole[i] <= left) left -= whole[i];
+            if (whole[i].Count <= left) left -= whole[i].Count;
+            else hasSpare |= whole[i].IsSplittable;
         }
 
-        return left;
+        return hasSpare ? 0 : left;
     }
+
+    private readonly record struct WholeItem(int Count, int Order, bool IsSplittable);
 
     private sealed class Kind
     {
-        public readonly List<int> Whole = new();
+        public readonly List<WholeItem> Whole = new();
         public long CutUnits;
         public bool HasCut;
         public int OwnerStart = -1;

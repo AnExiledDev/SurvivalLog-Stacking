@@ -21,7 +21,7 @@ public class CraftingShelvesTests
     private static readonly nint Table = 100;
     private static readonly nint Items = 200;
 
-    private sealed record Held(long Owner, int ConfigId, int Count, bool IsCut);
+    private sealed record Held(long Owner, int ConfigId, int Count, bool IsCut, bool IsSplittable = false);
 
     private static List<KeyValuePair<int, int>> Needs(params (int ConfigId, int Units)[] needs) =>
         needs.Select(need => new KeyValuePair<int, int>(need.ConfigId, need.Units)).ToList();
@@ -35,7 +35,7 @@ public class CraftingShelvesTests
 
         foreach (var owner in held.GroupBy(item => item.Owner))
         {
-            foreach (var item in owner) shelves.Add(item.ConfigId, item.Count, item.IsCut);
+            foreach (var item in owner) shelves.Add(item.ConfigId, item.Count, item.IsCut, item.IsSplittable);
 
             shelves.EndOwner();
         }
@@ -51,7 +51,7 @@ public class CraftingShelvesTests
             .Select((item, index) => (Item: item, Index: index))
             .GroupBy(entry => entry.Item.Owner)
             .SelectMany(owner => owner.Where(entry => wanted.ContainsKey(entry.Item.ConfigId)).OrderByDescending(entry => entry.Item.Count))
-            .Select(entry => new PickCandidate(entry.Index, entry.Item.Owner, entry.Item.ConfigId, entry.Item.Count, entry.Item.IsCut))
+            .Select(entry => new PickCandidate(entry.Index, entry.Item.Owner, entry.Item.ConfigId, entry.Item.Count, entry.Item.IsCut, entry.Item.IsSplittable))
             .ToList();
 
         return candidates.Any(candidate => candidate.IsCut) && CraftingPick.Plan(wanted, candidates) is PickPlan.Filled;
@@ -72,6 +72,16 @@ public class CraftingShelvesTests
         var shelves = Shelve(new[] { new Held(Bag, Glass, 1, false), new Held(Bag, Glass, 1, false), new Held(Bag, Metal, 6, true) });
 
         Assert.False(shelves.CanFill(Needs((Glass, 2))));
+    }
+
+    /// <summary>The list must not call a recipe short when the fill can split a stack for it.</summary>
+    [Fact]
+    public void Part_of_a_stack_the_game_splits_counts_next_to_a_cut_stack()
+    {
+        var shelves = Shelve(new[] { new Held(Shelf, Glass, 10, false, IsSplittable: true), new Held(Shelf, Metal, 4, true) });
+
+        Assert.True(shelves.CanFill(Needs((Glass, 2), (Metal, 1))));
+        Assert.False(shelves.CanFill(Needs((Glass, 11), (Metal, 1))));
     }
 
     [Fact]
@@ -134,7 +144,7 @@ public class CraftingShelvesTests
         var shelves = Shelve(new[] { new Held(Bag, Glass, 8, true) });
 
         shelves.Start(Table, Items);
-        shelves.Add(Metal, 1, isCut: false);
+        shelves.Add(Metal, 1, isCut: false, isSplittable: false);
         shelves.EndOwner();
 
         Assert.False(shelves.HasAnyCut);
@@ -148,7 +158,7 @@ public class CraftingShelvesTests
         var shelves = Shelve(new[] { new Held(Bag, Glass, 3, true) });
 
         shelves.Start(Table, Items);
-        shelves.Add(Glass, 3, isCut: true);
+        shelves.Add(Glass, 3, isCut: true, isSplittable: false);
         shelves.EndOwner();
 
         Assert.True(shelves.CanFill(Needs((Glass, 3))));
@@ -213,7 +223,7 @@ public class CraftingShelvesTests
         for (var round = 0; round < 3000; round++)
         {
             var held = Enumerable.Range(0, random.Next(0, 9))
-                .Select(_ => new Held(owners[random.Next(owners.Length)], configs[random.Next(configs.Length)], random.Next(-1, 7), random.Next(3) == 0))
+                .Select(_ => RandomItem(random, owners[random.Next(owners.Length)], configs[random.Next(configs.Length)]))
                 .OrderBy(item => Array.IndexOf(owners, item.Owner))
                 .ToList();
             var needs = configs.Where(_ => random.Next(2) == 0).Select(configId => new KeyValuePair<int, int>(configId, random.Next(0, 9))).ToList();
@@ -221,5 +231,14 @@ public class CraftingShelvesTests
 
             Assert.True(PlanSays(held, needs) == shelves.CanFill(needs), $"round {round}: {string.Join(", ", held)} needing {string.Join(", ", needs)}");
         }
+    }
+
+    /// <summary>A cut stack, a stack the game splits, or an item that only goes in whole.</summary>
+    private static Held RandomItem(Random random, long owner, int configId)
+    {
+        var count = random.Next(-1, 7);
+        var kind = random.Next(3);
+
+        return new Held(owner, configId, count, IsCut: kind == 0, IsSplittable: kind == 1 && count > 1);
     }
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.18
+
+- Made for Survival Log 1.2.24806.
+- Fixed: clicking a recipe at the crafting table could fail to take materials from your storage. It happened when the recipe needed part of a stack the game makes, together with an item that only stacks because of this mod.
+- Fixed: the recipe list could count a locked stack as materials you can use. Crafting leaves locked stacks alone, so now the list does too.
+
 ## 0.8.17
 
 - Fixed: splitting a stack into a new stack, or moving part of one into a station, still failed on 1.2.24510 in 0.8.16.

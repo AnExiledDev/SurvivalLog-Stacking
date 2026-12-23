@@ -19,6 +19,9 @@ public class CraftingPickTests
 
     private static PickCandidate Whole(long id, long owner, int configId, int count = 1) => new(id, owner, configId, count, IsCut: false);
 
+    /// <summary>A stack of an item the game stacks itself, which the game can split when a recipe needs part of it.</summary>
+    private static PickCandidate Splittable(long id, long owner, int configId, int count) => new(id, owner, configId, count, IsCut: false, IsSplittable: true);
+
     private static PickPlan.Filled Filled(PickPlan plan) => Assert.IsType<PickPlan.Filled>(plan);
 
     [Fact]
@@ -67,8 +70,43 @@ public class CraftingPickTests
         Assert.Empty(plan.Units);
     }
 
+    /// <summary>
+    /// The player's report: a recipe needing glass the game stacks and metal it doesn't would not fill from storage,
+    /// because part of the glass stack was needed and only the metal gave single units.
+    /// </summary>
     [Fact]
-    public void A_stack_the_rule_does_not_cut_is_never_split_to_fit()
+    public void Part_of_a_stack_the_game_splits_fills_next_to_units_off_a_cut_stack()
+    {
+        var candidates = new[] { Splittable(10, Shelf, Glass, 10), Stack(20, Shelf, Metal, 4) };
+
+        var plan = Filled(CraftingPick.Plan(new Dictionary<int, int> { [Glass] = 2, [Metal] = 1 }, candidates));
+
+        Assert.Empty(plan.Whole);
+        Assert.Equal(new[] { new UnitTake(20, Shelf, 1) }, plan.Units);
+        Assert.Equal(new[] { new UnitTake(10, Shelf, 2) }, plan.Splits);
+    }
+
+    [Fact]
+    public void A_stack_is_split_only_for_what_whole_items_leave_over()
+    {
+        var candidates = new[] { Splittable(10, Bag, Glass, 9), Splittable(11, Bag, Glass, 3), Splittable(12, Shelf, Glass, 7) };
+
+        var plan = Filled(CraftingPick.Plan(new Dictionary<int, int> { [Glass] = 5 }, candidates));
+
+        Assert.Equal(new[] { new WholePick(11, Bag) }, plan.Whole);
+        Assert.Equal(new[] { new UnitTake(10, Bag, 2) }, plan.Splits);
+    }
+
+    [Fact]
+    public void A_stack_that_went_in_whole_is_not_split_as_well()
+    {
+        var plan = CraftingPick.Plan(new Dictionary<int, int> { [Glass] = 11 }, new[] { Splittable(10, Bag, Glass, 10) });
+
+        Assert.IsType<PickPlan.Short>(plan);
+    }
+
+    [Fact]
+    public void A_stack_nothing_can_split_leaves_the_recipe_short()
     {
         var plan = CraftingPick.Plan(new Dictionary<int, int> { [Glass] = 2 }, new[] { Whole(11, Bag, Glass, count: 5) });
 
@@ -150,16 +188,19 @@ public class CraftingPickTests
     [Fact]
     public void Only_the_plans_items_already_on_the_bench_stay_while_it_is_cleared()
     {
-        var kept = CraftingPick.KeptOnBench(new[] { new WholePick(30, Bench), new WholePick(11, Bag) }, Bench);
+        var kept = CraftingPick.KeptOnBench(new PickPlan.Filled(
+            new[] { new WholePick(30, Bench), new WholePick(11, Bag) },
+            new[] { new UnitTake(12, Bag, 1) },
+            new[] { new UnitTake(31, Bench, 2), new UnitTake(13, Bag, 1) }), Bench);
 
-        Assert.Equal(new long[] { 30 }, kept);
+        Assert.Equal(new long[] { 30, 31 }, kept.OrderBy(id => id));
     }
 
     [Fact]
-    public void The_pick_made_again_lists_the_units_then_the_whole_items_with_where_each_came_from()
+    public void The_pick_made_again_lists_units_whole_items_and_split_stacks_with_where_each_came_from()
     {
-        var picks = CraftingPick.Picks(new[] { new BenchUnit(40, Shelf) }, new[] { new WholePick(30, Bench), new WholePick(11, Bag) });
+        var picks = CraftingPick.Picks(new[] { new BenchUnit(40, Shelf) }, new[] { new WholePick(30, Bench), new WholePick(11, Bag) }, new[] { new UnitTake(12, Shelf, 2) });
 
-        Assert.Equal(new[] { (40L, Shelf), (30L, Bench), (11L, Bag) }, picks);
+        Assert.Equal(new[] { (40L, Shelf), (30L, Bench), (11L, Bag), (12L, Shelf) }, picks);
     }
 }

@@ -10,6 +10,7 @@ using GameCore.HotUpdate.ReduxUI;
 using Stacking.Core;
 using GameIds = Il2CppSystem.Collections.Generic.List<long>;
 using GameNeeds = Il2CppSystem.Collections.Generic.Dictionary<int, int>;
+using GameSplits = Il2CppSystem.Collections.Generic.Dictionary<long, int>;
 using GameSources = Il2CppSystem.Collections.Generic.Dictionary<long, long>;
 using OwnerCache = Il2CppSystem.Collections.Generic.Dictionary<long, Il2CppSystem.Collections.Generic.Dictionary<long, GameCore.HotUpdate.ReduxUI.Data_Item>>;
 
@@ -201,9 +202,16 @@ internal static class CraftingFill
         foreach (var item in ReadHeld(cache, isRaw, owner))
         {
             // The cache can keep stale entries whose owner moved on; the game's moves would refuse those.
-            if (item.OwnerId != owner) continue;
+            // A locked stack is left alone, as the fill leaves it.
+            if (item.OwnerId != owner || item.IsLocked) continue;
 
-            Shelves.Add(item.ConfigId, item.Count, isCut: owner != bench && singles.Contains(item.ConfigId) && StationRule.UnitsToSendBack(item.Count, true, item.HasOwnWeight) > 0);
+            var isSingle = singles.Contains(item.ConfigId);
+
+            Shelves.Add(
+                item.ConfigId,
+                item.Count,
+                isCut: owner != bench && isSingle && StationRule.UnitsToSendBack(item.Count, true, item.HasOwnWeight) > 0,
+                isSplittable: StationRule.IsSplittable(item.Count, isSingle, item.HasOwnWeight));
         }
 
         Shelves.EndOwner();
@@ -262,13 +270,13 @@ internal static class CraftingFill
     /// Every move redraws the table's recipe list, so the redraws are held and at most one goes out at the end; none
     /// when a pick is returned, since the game's fill redraws the list itself once it has moved its picks.
     /// </summary>
-    private static void TakeUnitsFromStacks(State_Web_ToolTable state, State_Data_Item itemState, GameNeeds materialNeeded, long leftOwnerId, ref GameIds? __result, ref GameSources? sourceOf)
+    private static void TakeUnitsFromStacks(State_Web_ToolTable state, State_Data_Item itemState, GameNeeds materialNeeded, long leftOwnerId, ref GameIds? __result, ref GameSources? sourceOf, ref GameSplits? partialTake)
     {
         ScreenRefresh.Hold();
 
         try
         {
-            FillWithUnits(state, itemState, materialNeeded, leftOwnerId, ref __result, ref sourceOf);
+            FillWithUnits(state, itemState, materialNeeded, leftOwnerId, ref __result, ref sourceOf, ref partialTake);
         }
         finally
         {
@@ -276,7 +284,7 @@ internal static class CraftingFill
         }
     }
 
-    private static void FillWithUnits(State_Web_ToolTable state, State_Data_Item itemState, GameNeeds materialNeeded, long leftOwnerId, ref GameIds? __result, ref GameSources? sourceOf)
+    private static void FillWithUnits(State_Web_ToolTable state, State_Data_Item itemState, GameNeeds materialNeeded, long leftOwnerId, ref GameIds? __result, ref GameSources? sourceOf, ref GameSplits? partialTake)
     {
         var landed = new List<BenchUnit>();
         ItemManager? items = null;
@@ -293,7 +301,7 @@ internal static class CraftingFill
 
             if (!CraftingPick.NeedsUnits(__result == null ? null : Managed(__result), candidates) || CraftingPick.Plan(needs, candidates) is not PickPlan.Filled plan) return;
 
-            if (plan.Units.Count > 0) ClearBench(state, itemState, benchId, leftOwnerId, plan.Whole);
+            if (plan.Units.Count > 0) ClearBench(state, itemState, benchId, leftOwnerId, plan);
 
             switch (TakeUnits(mover, live, benchId, plan.Units))
             {
@@ -303,8 +311,8 @@ internal static class CraftingFill
                     return;
                 case UnitsTaken.Landed taken:
                     landed.AddRange(taken.OnBench);
-                    _logFileOnly($"a recipe's fill took {taken.OnBench.Count} single units off stacks onto crafting bench {benchId}");
-                    Answer(state, taken.OnBench, plan.Whole.Concat(taken.Whole), ref __result, ref sourceOf);
+                    _logFileOnly($"a recipe's fill took {taken.OnBench.Count} single units off stacks onto crafting bench {benchId}, and the game splits {plan.Splits.Count} more stacks for it");
+                    Answer(state, taken.OnBench, plan.Whole.Concat(taken.Whole), plan.Splits, ref __result, ref sourceOf, ref partialTake);
 
                     return;
                 default:
@@ -327,11 +335,11 @@ internal static class CraftingFill
     /// items left from an earlier recipe would hold the cells the units need. They go home first, by the game's
     /// call; the bench items the plan uses stay.
     /// </summary>
-    private static void ClearBench(State_Web_ToolTable state, State_Data_Item itemState, long bench, long leftOwnerId, IEnumerable<WholePick> whole)
+    private static void ClearBench(State_Web_ToolTable state, State_Data_Item itemState, long bench, long leftOwnerId, PickPlan.Filled plan)
     {
         if (itemState._OwnerCache_k__BackingField is not { } cache) return;
 
-        var kept = CraftingPick.KeptOnBench(whole, bench);
+        var kept = CraftingPick.KeptOnBench(plan, bench);
         var othersRead = new List<long>();
 
         foreach (var item in ReadHeld(cache, Raw.TryOpen(cache), bench))
@@ -360,13 +368,13 @@ internal static class CraftingFill
     private static Func<long, long, bool> MoveOff(ItemManager items, long bench) => (unitId, toOwnerId) => items.TryQuickMoveItem(unitId, bench, toOwnerId, true, false);
 
     /// <summary>
-    /// The pick made again around the units. The game made the source map itself and reads it after this returns, so
-    /// everything is built first and the map and the result are set last, back to back, so a failure leaves both as
-    /// the game made them.
+    /// The pick made again around the units. A stack to split is listed by its own id, with the units needed in the split
+    /// map, as the game lists one it splits itself. The game made both maps and reads them after this returns, so
+    /// everything is built first and the maps and the result are set last, back to back.
     /// </summary>
-    private static void Answer(State_Web_ToolTable state, IReadOnlyList<BenchUnit> onBench, IEnumerable<WholePick> whole, ref GameIds? result, ref GameSources? sourceOf)
+    private static void Answer(State_Web_ToolTable state, IReadOnlyList<BenchUnit> onBench, IEnumerable<WholePick> whole, IReadOnlyList<UnitTake> splits, ref GameIds? result, ref GameSources? sourceOf, ref GameSplits? partialTake)
     {
-        var picks = CraftingPick.Picks(onBench, whole);
+        var picks = CraftingPick.Picks(onBench, whole, splits);
         var ids = new GameIds();
         var sources = new GameSources();
 
@@ -389,6 +397,12 @@ internal static class CraftingFill
 
             foreach (var (id, ownerId) in picks) sourceOf.Add(id, ownerId);
         }
+
+        // Entries the game made for its own pick would split stacks this pick leaves alone.
+        partialTake ??= new GameSplits();
+        partialTake.Clear();
+
+        foreach (var split in splits) partialTake.Add(split.StackId, split.Units);
 
         result = ids;
     }
@@ -421,7 +435,8 @@ internal static class CraftingFill
                 // A locked stack is left alone, as the game's fill leaves it (SelectItemsForRecipeLinked).
                 if (!needs.ContainsKey(item.ConfigId) || item.OwnerId != owner || item.IsLocked) continue;
 
-                inOwner.Add(new PickCandidate(item.LogicId, owner, item.ConfigId, item.Count, IsCut: canCut && owner != bench && IsCut(item.Count, item.ConfigId, item.HasOwnWeight)));
+                inOwner.Add(new PickCandidate(item.LogicId, owner, item.ConfigId, item.Count, IsCut: canCut && owner != bench && IsCut(item.Count, item.ConfigId, item.HasOwnWeight),
+                    IsSplittable: StationRule.IsSplittable(item.Count, StackGuard.GameSingles.Contains(item.ConfigId), item.HasOwnWeight)));
             }
 
             held.Add(inOwner);

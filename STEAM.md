@@ -15,7 +15,7 @@ Description (Steam BBCode):
 [*]Doesn't work with BaseButler, since both change stack limits. Remove BaseButler first.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*]Subscribing doesn't put it in the game, and unsubscribing doesn't take it out. The guide shows how.[/*]
-[*]Made for Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [/list]
 
 Most seeds and food take one bag slot each, so storage fills up fast. Stacking raises the stack limit per item category without letting a fresh meal merge into a rotting one, and lets you split stacks with a key held. Every limit starts at the game's limit until you raise it. Each setting suggests a number, such as 99 for materials and seeds.
@@ -49,7 +49,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\stacking.log.
 [*]不能和 BaseButler 一起使用，两者都会修改堆叠上限。请先移除 BaseButler。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*]订阅不会把它装进游戏，取消订阅也不会移除它。教程里有做法。[/*]
-[*]适用于 Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 大多数种子和食物每件都占一格，储物空间很快就满了。Stacking 按物品类别提高堆叠上限，新鲜的饭菜不会和快坏的混在一起，还能按住按键拆分堆叠。在你提高之前，每个上限都保持游戏原值。每项设置都有建议值，例如材料和种子 99。

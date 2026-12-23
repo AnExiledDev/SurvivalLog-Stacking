@@ -86,4 +86,12 @@ public class StationRuleTests
     {
         Assert.Equal(StationEntry.Default, ClickEntry(isWithinOneBag: isWithinOneBag, count: count, hasOwnWeight: hasOwnWeight));
     }
+
+    [Theory]
+    [InlineData(5, false, false, true)]
+    [InlineData(1, false, false, false)]
+    [InlineData(5, true, false, false)]
+    [InlineData(5, false, true, false)]
+    public void Only_a_stack_of_an_item_the_game_stacks_can_be_split_for_a_recipe(int count, bool isGameSingle, bool hasOwnWeight, bool expected) =>
+        Assert.Equal(expected, StationRule.IsSplittable(count, isGameSingle, hasOwnWeight));
 }

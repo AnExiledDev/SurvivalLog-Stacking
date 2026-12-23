@@ -14,14 +14,14 @@ public static class CraftingWarmUp
     private const long Bench = 1;
     private const long Storage = 2;
 
-    /// <summary>One fill that takes three units off a stack, putting them back, and one recipe list check; what the fill took is returned for tests.</summary>
+    /// <summary>One fill that takes three units off a stack, putting them back, with another stack left for the game to split, and one recipe list check; what the fill took is returned for tests.</summary>
     public static UnitsTaken Run()
     {
-        var needs = new Dictionary<int, int> { [10] = 3, [11] = 1 };
+        var needs = new Dictionary<int, int> { [10] = 3, [11] = 1, [13] = 2 };
         var held = new List<List<PickCandidate>>
         {
             new() { new PickCandidate(100, Bench, 11, 1, IsCut: false) },
-            new() { new PickCandidate(101, Storage, 10, 5, IsCut: true), new PickCandidate(102, Storage, 12, 1, IsCut: false) },
+            new() { new PickCandidate(101, Storage, 10, 5, IsCut: true), new PickCandidate(102, Storage, 12, 1, IsCut: false), new PickCandidate(103, Storage, 13, 5, IsCut: false, IsSplittable: true) },
         };
         var candidates = CraftingPick.Candidates(held, needs);
 
@@ -30,9 +30,9 @@ public static class CraftingWarmUp
 
         if (CraftingPick.Plan(needs, candidates) is not PickPlan.Filled plan) throw new InvalidOperationException("the made-up fill must fill");
 
-        CraftingPick.KeptOnBench(plan.Whole, Bench);
+        CraftingPick.KeptOnBench(plan, Bench);
 
-        var store = new MadeUpStore().With(100, Bench, 1).With(101, Storage, 5).With(102, Storage, 1);
+        var store = new MadeUpStore().With(100, Bench, 1).With(101, Storage, 5).With(102, Storage, 1).With(103, Storage, 5);
         var taken = CraftingUnits.Take(
             store.Find,
             plan.Units,
@@ -42,7 +42,7 @@ public static class CraftingWarmUp
 
         if (taken is UnitsTaken.Landed landed)
         {
-            CraftingPick.Picks(landed.OnBench, plan.Whole.Concat(landed.Whole));
+            CraftingPick.Picks(landed.OnBench, plan.Whole.Concat(landed.Whole), plan.Splits);
             CraftingUnits.PutBack(store.Find, Bench, landed.OnBench, store.MoveBack, "the made-up fill is undone");
         }
 
@@ -57,10 +57,11 @@ public static class CraftingWarmUp
         var shelves = new CraftingShelves();
 
         shelves.Start((nint)Bench, (nint)Storage);
-        shelves.Add(11, 1, isCut: false);
+        shelves.Add(11, 1, isCut: false, isSplittable: false);
         shelves.EndOwner();
-        shelves.Add(10, 5, isCut: true);
-        shelves.Add(12, 1, isCut: false);
+        shelves.Add(10, 5, isCut: true, isSplittable: false);
+        shelves.Add(12, 1, isCut: false, isSplittable: false);
+        shelves.Add(13, 5, isCut: false, isSplittable: true);
         shelves.EndOwner();
         shelves.CanFill(needs.ToList());
         shelves.IsCut(10);
