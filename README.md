@@ -119,7 +119,7 @@ You can also just delete the DLL. The split then happens the first time you load
 
 Settings live in `BepInEx\config\com.dev.survivallog.stacking.cfg`, created the first time the game starts with the mod. Change them in game on the Mod Manager's Mods screen, where they take effect at once, or edit the file while the game is closed. Cooking CountWholeStacks and Splitting Enabled take effect at the next game start. Each setting in the cfg file is explained in English and Simplified Chinese. See [CONFIG.md](CONFIG.md) for every setting.
 
-The split panel and the messages a split shows follow the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.44.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+The split panel and the messages a split shows follow the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 A config file you already have keeps its saved numbers, so an update never changes your limits. To go back to the game's limits, delete its `[StackLimits]` section (or the whole file) while the game is closed.
 

@@ -36,6 +36,7 @@
   <ItemGroup>
     <EmbeddedResource Include="picker.js" LogicalName="Stacking.picker.js" />
     <EmbeddedResource Include="drops.js" LogicalName="Stacking.drops.js" />
+    <EmbeddedResource Include="translations\*.json" LogicalName="Stacking.translations.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- What the Mod Manager's Mods screen shows about this mod. -->
