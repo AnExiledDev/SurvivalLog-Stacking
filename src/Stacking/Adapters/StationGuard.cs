@@ -305,9 +305,7 @@ internal static class StationGuard
 
         try
         {
-            var isBeingCrafted = GameSingleton.Existing<BattleLogicWorld>()?._ToolTableManager?.IsItemBeingMade(stack.InstanceId) == true;
-
-            if (StationRule.StartsOwnSlot(isBeingCrafted, StackGuard.NewlyStackable.Contains(itemConfigId), () => Stations.IsStation(__instance, ownerId) || Furniture.IsCompressorBinOwner(ownerId))) __result = null;
+            if (StationRule.StartsOwnSlot(Stations.IsBeingCrafted(stack.InstanceId), StackGuard.NewlyStackable.Contains(itemConfigId), () => Stations.IsStation(__instance, ownerId) || Furniture.IsCompressorBinOwner(ownerId))) __result = null;
         }
         catch (Exception ex)
         {

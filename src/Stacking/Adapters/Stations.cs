@@ -36,6 +36,13 @@ internal static class Stations
             || Furniture.IsDyeVatOwner(ownerId));
 
     /// <summary>
+    /// True for an item a running craft was started with. The craft ends by using up that whole stack, so nothing may
+    /// be added to it or taken from it until then.
+    /// </summary>
+    public static bool IsBeingCrafted(long itemId) =>
+        GameSingleton.Existing<BattleLogicWorld>()?._ToolTableManager?.IsItemBeingMade(itemId) == true;
+
+    /// <summary>
     /// The bench of the crafting table whose window is open. The game puts materials there one at a time and keeps its
     /// own list of what lies on it, so a drop there is never split or joined by this mod.
     /// </summary>

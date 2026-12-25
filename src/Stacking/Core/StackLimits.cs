@@ -58,8 +58,9 @@ public static class StackLimits
     /// Raises each item to its category's limit. An item the game never stacked is only raised when the freshness
     /// guard is in place, because the game's stack search ignores freshness and would merge old food into new.
     /// <paramref name="leftovers"/> are the items the loaded game still holds a stack of, whatever their limit is now.
+    /// <paramref name="compostProducts"/> are the fertilizers a compost bin makes, whatever spoils in it.
     /// </summary>
-    public static StackPlan Plan(IReadOnlyCollection<ItemRow> gameRows, IReadOnlyDictionary<int, int> wantedByCategory, bool canGuardFreshness, IReadOnlySet<int>? leftovers = null)
+    public static StackPlan Plan(IReadOnlyCollection<ItemRow> gameRows, IReadOnlyDictionary<int, int> wantedByCategory, bool canGuardFreshness, IReadOnlySet<int>? leftovers = null, IReadOnlyList<int>? compostProducts = null)
     {
         var limits = new Dictionary<int, int>();
         var newlyStackable = new HashSet<int>();
@@ -85,7 +86,7 @@ public static class StackLimits
         if (canGuardFreshness)
         {
             KeepLeftoversUsable(gameRows, limits, noJoins, leftovers ?? new HashSet<int>());
-            KeepRottenStacksUsable(gameRows, limits, noJoins);
+            KeepRottenStacksUsable(gameRows, limits, noJoins, compostProducts ?? Array.Empty<int>());
         }
 
         return new StackPlan(limits, newlyStackable, noJoins);
@@ -111,7 +112,7 @@ public static class StackLimits
     /// a limit of 1 gets the highest limit of anything that rots into it, so that stack is used by the unit and stays
     /// whole when the save loads. Runs until nothing changes, since what something rots into can rot again.
     /// </summary>
-    private static void KeepRottenStacksUsable(IReadOnlyCollection<ItemRow> gameRows, Dictionary<int, int> limits, HashSet<int> noJoins)
+    private static void KeepRottenStacksUsable(IReadOnlyCollection<ItemRow> gameRows, Dictionary<int, int> limits, HashSet<int> noJoins, IReadOnlyList<int> compostProducts)
     {
         var singles = GameSingles(gameRows).Where(id => !limits.ContainsKey(id) || noJoins.Contains(id)).ToHashSet();
         bool hasChanged;
@@ -124,7 +125,7 @@ public static class StackLimits
             {
                 if (!limits.TryGetValue(row.Id, out var limit)) continue;
 
-                foreach (var product in RotsInto(row).Where(singles.Contains))
+                foreach (var product in SpoilsInto(row, compostProducts).Where(singles.Contains))
                 {
                     if (limits.TryGetValue(product, out var current) && current >= limit) continue;
 
@@ -136,6 +137,31 @@ public static class StackLimits
         }
         while (hasChanged);
     }
+
+    /// <summary>What a spoiled item can become: its own product, or in a compost bin any of the bin's fertilizers.</summary>
+    private static IEnumerable<int> SpoilsInto(ItemRow row, IReadOnlyList<int> compostProducts) =>
+        RotsInto(row).Count == 0 ? Array.Empty<int>() : RotsInto(row).Concat(compostProducts);
+
+    /// <summary>
+    /// The fertilizers a compost bin makes, one per bin level, from the game's setting ("15501;15502;15503"). The game
+    /// uses its built-in list when the setting is missing or has something in it that is not a number, and so does this.
+    /// </summary>
+    public static IReadOnlyList<int> CompostProducts(string? setting)
+    {
+        if (string.IsNullOrEmpty(setting)) return DefaultCompostProducts;
+
+        var parts = setting.Split(';');
+        var ids = new int[parts.Length];
+
+        for (var i = 0; i < parts.Length; i++)
+        {
+            if (!int.TryParse(parts[i], out ids[i])) return DefaultCompostProducts;
+        }
+
+        return ids;
+    }
+
+    private static readonly int[] DefaultCompostProducts = { 15501, 15502, 15503 };
 
     private static IReadOnlyList<int> RotsInto(ItemRow row) => row.RotsInto ?? Array.Empty<int>();
 

@@ -100,7 +100,7 @@ internal sealed class LimitWriter
         }
 
         _jobStamp = stamp;
-        _job = new SlicedJob(Steps(table, recipes, stamp));
+        _job = new SlicedJob(Steps(config, table, recipes, stamp));
         Continue();
     }
 
@@ -221,7 +221,7 @@ internal sealed class LimitWriter
     /// The full write, one item a step: the dishes the recipes make, every item's row, the plan, then each limit. The
     /// guard learns of every item about to be raised before the first limit is written.
     /// </summary>
-    private IEnumerable<bool> Steps(ItemTable table, RecipeTable recipes, TableStamp stamp)
+    private IEnumerable<bool> Steps(ConfigManager config, ItemTable table, RecipeTable recipes, TableStamp stamp)
     {
         var outputs = new List<RecipeOutputs>(recipes.Count);
 
@@ -248,7 +248,9 @@ internal sealed class LimitWriter
             yield return true;
         }
 
-        var plan = StackLimits.Plan(rows, _wantedByCategory, _canGuardFreshness, _isLoading ? new HashSet<int>() : HeldStacks(SplitScene.LiveItems()));
+        var leftovers = _isLoading ? new HashSet<int>() : HeldStacks(SplitScene.LiveItems());
+        var compostProducts = StackLimits.CompostProducts(config.TryGet_Config_GlobalSetting("Compost_TierProducts")?.Params3);
+        var plan = StackLimits.Plan(rows, _wantedByCategory, _canGuardFreshness, leftovers, compostProducts);
 
         _hasLeftovers = plan.NoJoins.Count > 0;
 

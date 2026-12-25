@@ -115,9 +115,11 @@ internal static class OrganizeMerge
     }
 
     /// <summary>The same test a drag onto another stack uses: the game's stacking rules, and for items this mod made
-    /// stackable, freshness and uses too.</summary>
+    /// stackable, freshness and uses too. A stack in a running craft stays as it is.</summary>
     private static bool CanJoin(ItemData into, ItemData from, float? nowHours)
     {
+        if (Stations.IsBeingCrafted(into.InstanceId) || Stations.IsBeingCrafted(from.InstanceId)) return false;
+
         var configId = from.ItemConfigId;
         var isSameQuality = SplitScene.IsSameQuality(from, into);
 

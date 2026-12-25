@@ -43,6 +43,13 @@ internal sealed class SplitExecutor
             return;
         }
 
+        if (Stations.IsBeingCrafted(source.InstanceId))
+        {
+            _log("the stack is being used in a craft, so nothing moved");
+
+            return;
+        }
+
         var plan = SplitScene.Plan(items, source, request, chosenUnits, _log);
 
         switch (plan)
@@ -290,6 +297,13 @@ internal sealed class SplitExecutor
         if (target == null)
         {
             _log("the stack to top up was gone, so nothing moved");
+
+            return;
+        }
+
+        if (Stations.IsBeingCrafted(target.InstanceId))
+        {
+            _log("the stack to top up is being used in a craft, so nothing moved");
 
             return;
         }
