@@ -2,7 +2,7 @@
 
 Raise stack limits without fresh food merging into old food, split stacks with a key held, and have cooking count every item in a stack.
 
-In Survival Log most seeds and food take one bag slot each, so a few days of farming fill every storage you own. Stacking lets you raise the stack limit for each item category, up to 999, without letting a fresh meal merge into a rotting one. When you first install it, every limit stays at the game's limit, so nothing stacks higher until you set a limit for a category. Each setting suggests a number, such as 99 for materials and seeds. The juicer, the cooking bench and the crafting table count every item in a stack, a stack never sits whole inside a cooking or crafting station, and holding Shift, Ctrl or Ctrl+Shift while you drag or right-click a stack splits it.
+In Survival Log most seeds and food take one bag slot each, so a few days of farming fill every storage you own. Stacking lets you raise the stack limit for each item category, up to 999, without letting a fresh meal merge into a rotting one. When you first install it, every limit stays at the game's limit, so nothing stacks higher until you set a limit for a category. Each setting suggests a number, such as 99 for materials and seeds. The juicer, the cooking bench and the crafting table count every item in a stack. Holding Shift, Ctrl or Ctrl+Shift while you drag or right-click a stack splits it.
 
 ## Features
 
@@ -19,7 +19,7 @@ In Survival Log most seeds and food take one bag slot each, so a few days of far
 - **Dishes and items with uses keep their limit**: dishes from cooking recipes, tools whose uses run out and anything similar stay at the game's limit. Dishes never stack because each dish holds its own number of servings, and the game takes one serving at a time from it. Reusable items you use directly, such as dyes and the comb, keep their limit too, because the game would take one from the stack each time you use it. Reusable materials such as wire do stack.
 - **Cooking counts every item**: without the mod, three strawberries in one stack make one smoothie, while three loose ones make three. With it, a stack of three counts as three. When the cooking finishes, it uses up every item the dishes needed and leaves an empty can or bottle for each one, as the game normally does. Appliances and dishes with portions still count as one.
 - **No stacks in cooking stations**: moving a stack into a station puts in one item, and the rest stays where it was. A second item takes a second slot, so two eggs take two slots, never one stack of two. With no free slot, nothing moves. This goes for drags, quick moves, the game's fill buttons and moves made by other mods, such as Storage Hub's organize and put-away. Moving a whole bag into a station puts one item from each stack there and sends the rest back to a free spot in the bag it came from.
-- **Crafting works with bigger stacks**: the game counts every item in a stack at the crafting table and takes only what the recipe needs, so a recipe that needs two glass can be made from a stack of eight. A click puts one item on the bench. Shift+click or a drag moves the whole stack.
+- **Crafting works with bigger stacks**: the game counts every item in a stack at the crafting table and takes only what the recipe needs, so a recipe that needs two glass can be made from a stack of eight. A right-click, a Shift+click or a drag puts one item on the bench, whatever other keys you hold.
 - **Using one item uses one item**: putting a robot module in a robot, a game cart in the TV or an item in the compressor takes one from the stack, and you keep the rest.
 - **One item at a time into the shredder, compressor and dye vat**: a quick-move click on a stack in a material rack or a storage tab of these windows puts one item in, and the rest stays where it was.
 - **Splitting by drag**: hold a key while you drop a stack in a bag or a storage to move only part of it. Shift moves half, Ctrl moves one, and Ctrl+Shift asks how many. Drop on a free spot to start a new stack, or on a stack of the same item to top it up as far as its limit allows. The new stack keeps the old one's freshness, uses and quality. This works in the bag, in storages, in vehicle trunks, and in the cooking, crafting table, brewing, compressor, dye, drone hub and shop windows.
@@ -39,7 +39,7 @@ Locked bags, category filters and take-out-only boxes still refuse a split the s
 | Shift | Half the stack, rounded down |
 | Ctrl | One item |
 | Ctrl + Shift | A panel asks how many |
-| Nothing | The whole stack, like it normally does. On a stack of the same item, as much as fits joins it |
+| Nothing | The whole stack, like it normally does. On a stack of the same item, as much as fits joins it. At the crafting table, one item goes on the bench |
 
 | Right-click | Backpack open alone | Backpack beside a storage, trunk or second bag |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ Stacking doesn't add any data of its own to your save and doesn't edit game file
 
 **Stack limits** are set per category, up to 999. A number at or below the game's limit keeps the game's limit, and `0`, the default, means "the game's limit". Items the game already stacks are raised to your number. Items the game never stacked are only raised when the freshness check is working, so old and new food can never merge.
 
-**Lowering a limit** leaves bigger stacks as they are until you load a save. Then the game splits them to the new limit, the same way it does when you remove the mod.
+**Lowering a limit** leaves bigger stacks as they are until you load a save. Then the game splits them to the new limit, the same way it does when you remove the mod. A stack it leaves whole still works, and each use takes one item from it, but nothing more joins it.
 
 **Stations** are the cooking furniture (benches, pots, juicers and the rest), hot pots, brew barrels, the bar counter, and the compressor and shredder trays. The crafting table, compost bins, material racks and robot molds are not stations.
 
@@ -75,14 +75,13 @@ Every failure is written to `BepInEx\stacking.log`, including any item that coul
 - Dropping a stack on the floor always moves the whole stack, whatever keys you hold. Shift+Q still drops one item, like it normally does.
 - Items that carry their own weight never stack in the game. A right-click never splits them, and a drag moves them as the game normally does.
 - Compost bins and robot molds react to every change in them, so a split into or out of one is refused. A material rack allows a split out of it or inside it, but refuses a split into it from somewhere else. Split the stack in your bag first, then drag the part you want.
-- What a cooking or crafting station holds is never split by a right-click.
+- What a cooking station or the crafting table's bench holds is never split by a right-click.
 - Items the game already stacks still stack in a station as far as the game allows. The station rule only covers items this mod made stackable. A Shift or Ctrl drag of those items into a station is refused instead of split, so drag them with no key held to move them normally.
-- Stacks put in a station by version 0.2.0 stay there whole, and still cook in full.
 - Dropping a stack on an item inside a station puts one item in a free slot the game picks, not in that item's slot, and the item that was there stays. Dropping a station item on a stack outside does nothing.
 - With the backpack open alone, a Shift or Ctrl right-click uses the game's drop key to find the item under the mouse. That never drops anything. But if you press the drop key yourself within about half a second of a right-click on an empty cell (longer at a low frame rate), that one press may do nothing, so press it again. The first Shift or Ctrl right-click after one on an empty cell may also do nothing. Click again.
 - Holding Ctrl changes how the bag looks. That is the game's Ctrl highlight and has no effect on the split.
 - The game treats a very short drag (a few pixels) as a click, so holding Shift or Ctrl on it does the game's quick transfer or quick use instead of a split. On an item with no quick use, a short Ctrl drag does nothing.
-- A plain drop into a cooking or crafting station, a compost bin, a material rack or a robot mold never joins stacks. It moves the stack as the game normally does.
+- A plain drop into a cooking station, a compost bin, a material rack or a robot mold never joins stacks. A cooking station takes one item, and the others move the stack as the game normally does.
 - A cook started with whole stacks counted and finished after you turn `CountWholeStacks` off, or after you remove the mod, finishes the way the game normally does. That one cook takes only one item from each stack, so its extra dishes come free.
 - The game keeps freshness to the hour, so two items up to an hour apart in freshness can share a stack.
 - Carry weight is not part of this mod. Keep SurvivalLog CapacityMod installed if you use it for carry weight, furniture weight and batteries.

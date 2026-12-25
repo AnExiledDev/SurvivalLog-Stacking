@@ -119,9 +119,12 @@ internal sealed class StationMover
         }
     }
 
-    /// <summary>One unit off a stack into any container, by the game's quick move, as a station takes it; see UnitMoves.</summary>
+    /// <summary>
+    /// One unit off a stack into any container, by the game's quick move, as a station takes it; see UnitMoves. An
+    /// item with its own weight is left to the caller: the rest of the stack would lose that weight.
+    /// </summary>
     public bool? MoveOneNow(ItemManager items, long itemId, long fromOwnerId, long toOwnerId) =>
-        TakeOneNow(items, new StationWork.TakeOne(itemId, fromOwnerId, toOwnerId, StationPath.Quick, default, IsSilent: true, AvoidsMold: false), oneUnitTarget: toOwnerId);
+        items.GetItemData(itemId) is { InstanceWeight: not 0 } ? null : TakeOneNow(items, new StationWork.TakeOne(itemId, fromOwnerId, toOwnerId, StationPath.Quick, default, IsSilent: true, AvoidsMold: false), oneUnitTarget: toOwnerId);
 
     private StationReport TakeOne(ItemManager items, StationWork.TakeOne move, long? oneUnitTarget = null)
     {

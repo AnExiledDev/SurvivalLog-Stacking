@@ -83,7 +83,7 @@ internal static class TradeSplit
         {
             if (SplitHooks.PlanNow(request) is not SplitPlan.JoinStack join)
             {
-                SplitHooks.RunsOriginal(request);
+                SplitHooks.RunsOriginal(request with { OnLanded = RecountChosen(request.ItemId) });
 
                 return true;
             }
@@ -335,6 +335,19 @@ internal static class TradeSplit
     {
         if (joinedAt is { } joined) Recounts.Add(new PendingTakeBack(landedId, joinedId, joined, SplitTicker.Now));
         if (draggedAt is { } dragged) Recounts.Add(new PendingTakeBack(draggedId, draggedId, dragged, SplitTicker.Now));
+    };
+
+    /// <summary>
+    /// The player picks the number after the drop, so the offers are read once the units have landed. A stack that
+    /// was poured whole is gone, so there is nothing left of it to count.
+    /// </summary>
+    private static Action<long> RecountChosen(long draggedId) => landedId =>
+    {
+        if (OpenTrade() is not { } trade) return;
+
+        var draggedAt = SplitScene.LiveItems()?.GetItemData(draggedId) == null ? null : TradeOffers.OfferedAt(trade.GiveJson, draggedId);
+
+        RecountBoth(landedId, TradeOffers.OfferedAt(trade.GiveJson, landedId), draggedId, draggedAt)(landedId);
     };
 
     private static void Send(PendingOffer offer)

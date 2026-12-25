@@ -52,6 +52,9 @@ internal sealed class DropWatch
 
         if (items == null || dragged == null || target == null || dragged.ItemCount < Splitting.SmallestStack(drop.Kind) || dragged.InstanceWeight != 0) return;
 
+        // The game has already put one on the bench for this drop, or refused it.
+        if (Stations.IsOpenCraftingBench(target.OwnerId)) return;
+
         if (DropPlace.Refuses(PlaceOf(items, dragged.OwnerId), PlaceOf(items, target.OwnerId), dragged.OwnerId == target.OwnerId)) return;
 
         var at = new Cell(target.BagPos.x, target.BagPos.y);

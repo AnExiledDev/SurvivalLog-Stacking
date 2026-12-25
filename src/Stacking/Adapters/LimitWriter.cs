@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
 using GameCore.HotUpdate;
+using GameCore.HotUpdate.Battle.Logic;
 using Stacking.Core;
 using ItemTable = Il2CppSystem.Collections.Generic.Dictionary<int, GameCore.HotUpdate.Config_Item>;
 using RecipeTable = Il2CppSystem.Collections.Generic.Dictionary<int, GameCore.HotUpdate.Config_CookingRecipe>;
@@ -161,6 +162,19 @@ internal sealed class LimitWriter
         }
     }
 
+    /// <summary>
+    /// A stack the load left above a limit of 1 needs the same help as one left over when a limit is lowered, so the
+    /// next sweep writes the limits again with the loaded stacks in view.
+    /// </summary>
+    public void CheckAfterLoad(ItemManager items)
+    {
+        if (!IsWritten || !TryTables(out var config, out _)) return;
+
+        if (!StackLimits.HasLeftovers(HeldStacks(items), StackGuard.GameSingles, id => config.Get_Config_Item(id)?._StackLimit_k__BackingField ?? 0)) return;
+
+        _lastStamp = null;
+    }
+
     private void WriteNow()
     {
         if (IsWriting) Continue();
@@ -228,7 +242,7 @@ internal sealed class LimitWriter
             yield return true;
         }
 
-        var plan = StackLimits.Plan(rows, _wantedByCategory, _canGuardFreshness, _isLoading ? new HashSet<int>() : HeldStacks());
+        var plan = StackLimits.Plan(rows, _wantedByCategory, _canGuardFreshness, _isLoading ? new HashSet<int>() : HeldStacks(SplitScene.LiveItems()));
 
         _hasLeftovers = plan.NoJoins.Count > 0;
 
@@ -293,11 +307,11 @@ internal sealed class LimitWriter
     }
 
     /// <summary>The items the loaded game holds a stack of. None before a save is loaded.</summary>
-    private static IReadOnlySet<int> HeldStacks()
+    private static IReadOnlySet<int> HeldStacks(ItemManager? items)
     {
         var held = new HashSet<int>();
 
-        if (SplitScene.LiveItems()?.Cache is not { } cache) return held;
+        if (items?.Cache is not { } cache) return held;
 
         foreach (var item in cache.Values)
         {
@@ -328,7 +342,7 @@ internal sealed class LimitWriter
     {
         if (_hasApplied)
         {
-            if (written > 0) _log($"the game reloaded its item table, {written} stack limits written again");
+            if (written > 0) _log($"{written} stack limits written again, for a reloaded item table or for stacks above their limit");
 
             return;
         }

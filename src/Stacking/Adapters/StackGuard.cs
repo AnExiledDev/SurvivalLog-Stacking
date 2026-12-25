@@ -75,7 +75,7 @@ internal static class StackGuard
         }
 
         // Without these an add's freshness is unknown, and unknown always starts a new stack: safe, just less stacking.
-        Patch(hooks, "adding to a bag", nameof(ItemManager.TryAddItemToBag), null, nameof(RememberAdd), nameof(ForgetAdd));
+        hooks.PatchScope(typeof(StackGuard), typeof(ItemManager), nameof(ItemManager.TryAddItemToBag), "adding to a bag", nameof(RememberAdd), nameof(ForgetAdd));
         PatchAddItem(hooks, "adding an item", hasUses: true, nameof(RememberAdd));
         PatchAddItem(hooks, "adding a plain item", hasUses: false, nameof(RememberPlainAdd));
         log("items that are newly stackable only join stacks of the same freshness and uses");
@@ -97,7 +97,7 @@ internal static class StackGuard
             .ToArray();
 
         hooks.Patch(overloads.Length == 1 ? overloads[0] : null, $"{nameof(ItemManager)}.{nameof(ItemManager.AddItem)}", typeof(StackGuard),
-            prefix: prefix, postfix: nameof(ForgetAdd), consequence: what);
+            prefix: prefix, finalizer: nameof(ForgetAdd), consequence: what);
     }
 
     private static void RememberAdd(int startTime, int timeLeft, int useTimes, float timeScale, int maxUseTimes, out Freshness? __state)
@@ -112,6 +112,7 @@ internal static class StackGuard
         _adding = new Freshness(startTime, timeLeft, 0f, 1f, 0, 0);
     }
 
+    /// <summary>A finalizer, so an add that throws doesn't leave its freshness behind for the next one.</summary>
     private static void ForgetAdd(Freshness? __state) => _adding = __state;
 
     private static void OnlyMatchingFreshness(int itemConfigId, ref ItemPredicate? extraPredicate)

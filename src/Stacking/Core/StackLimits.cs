@@ -41,6 +41,13 @@ public static class StackLimits
         gameRows.Where(row => row.Life <= 0).Select(row => row.Id).ToHashSet();
 
     /// <summary>
+    /// Whether a held stack is of an item whose limit is 1 now. Eating or using one of those takes nothing off the
+    /// stack, so the limits must be written again with that stack in view.
+    /// </summary>
+    public static bool HasLeftovers(IEnumerable<int> heldStacks, IReadOnlySet<int> gameSingles, Func<int, int> limitOf) =>
+        heldStacks.Any(id => gameSingles.Contains(id) && limitOf(id) == 1);
+
+    /// <summary>
     /// Items the game never stacks, since its own limit for them is 1. Any stack of them was made by this mod, one left
     /// over after a limit was lowered included, so the station rule handles all of them, whatever the limits are now.
     /// </summary>

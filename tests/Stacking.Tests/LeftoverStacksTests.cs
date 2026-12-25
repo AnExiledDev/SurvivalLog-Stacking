@@ -109,4 +109,18 @@ public class LeftoverStacksTests
 
         Assert.Empty(plan.Limits);
     }
+
+    [Theory]
+    [InlineData(1, true)]
+    [InlineData(50, false)]
+    public void A_loaded_stack_needs_the_limits_written_again_only_when_its_limit_is_1(int limit, bool isLeftover)
+    {
+        Assert.Equal(isLeftover, StackLimits.HasLeftovers([Bread], new HashSet<int> { Bread }, _ => limit));
+    }
+
+    [Fact]
+    public void A_loaded_stack_of_an_item_the_game_stacks_itself_is_no_leftover()
+    {
+        Assert.False(StackLimits.HasLeftovers([Bread], new HashSet<int>(), _ => 1));
+    }
 }

@@ -18,7 +18,7 @@ public static class ItemClicks
     /// <summary>
     /// Whether a click in a station view splits the stack instead of doing what the view does with it. As in the bag,
     /// only a right-click with Shift or Ctrl splits, and only a stack in the player's own bag: a left click with Shift
-    /// is the crafting table's quick move, and what the station or a storage tab holds is the view's to handle.
+    /// puts one material on the crafting table's bench, and what the station or a storage tab holds is the view's to handle.
     /// </summary>
     public static bool SplitsInView(ViewClick click, SplitKind heldKeys, bool isInPlayersBag) =>
         click.IsRightClick && heldKeys != SplitKind.None && isInPlayersBag;

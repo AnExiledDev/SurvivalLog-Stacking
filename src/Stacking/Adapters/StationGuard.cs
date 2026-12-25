@@ -66,7 +66,7 @@ internal static class StationGuard
     public static bool IsInstalled { get; private set; }
 
     /// <summary>
-    /// False when no move into a station could be caught, so stacks go in whole, as in 0.2.0. Needs NewStacks: the
+    /// False when no move into a station could be caught, so stacks go in whole. Needs NewStacks: the
     /// units kept out of a station must start a stack of their own, never top up another.
     /// </summary>
     public static bool Apply(PatchKit hooks, StationMover mover, Action<string> log, Action<string> logFileOnly)
@@ -294,14 +294,17 @@ internal static class StationGuard
         }
     }
 
-    /// <summary>A unit added to a station starts its own slot, so two eggs put in one at a time take two slots.</summary>
+    /// <summary>
+    /// A unit added to a station starts its own slot, so two eggs put in one at a time take two slots. The compressor
+    /// bin is held to it too: the compressor counts each slot as one item.
+    /// </summary>
     private static void NoStackInStation(ItemManager __instance, long ownerId, int itemConfigId, ref ItemData? __result)
     {
         if (__result == null || !StackGuard.NewlyStackable.Contains(itemConfigId)) return;
 
         try
         {
-            if (Stations.IsStation(__instance, ownerId)) __result = null;
+            if (Stations.IsStation(__instance, ownerId) || Furniture.IsCompressorBinOwner(ownerId)) __result = null;
         }
         catch (Exception ex)
         {

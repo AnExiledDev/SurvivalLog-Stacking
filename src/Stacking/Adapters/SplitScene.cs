@@ -93,7 +93,7 @@ internal static class SplitScene
         var takesOneUnit = StationGuard.IsInstalled
             && StationRule.Entry(isStation, request.SrcOwnerId == request.DstOwnerId, source.ItemCount, isGameSingle, source.InstanceWeight != 0) == StationEntry.OneUnit;
 
-        return new BagGrid(size.x, size.y, stacks, hasOwnRules, isStation, takesOneUnit);
+        return new BagGrid(size.x, size.y, stacks, hasOwnRules, isStation || Stations.IsOpenCraftingBench(request.DstOwnerId), takesOneUnit);
     }
 
     internal static StackFacts Facts(ItemData item) =>

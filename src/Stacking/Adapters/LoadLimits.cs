@@ -17,7 +17,7 @@ internal static class LoadLimits
     {
         _log = log;
 
-        return hooks.Patch(typeof(LoadLimits), typeof(ItemManager), nameof(ItemManager.LoadItemsFromSave), prefix: nameof(WriteFirst),
+        return hooks.Patch(typeof(LoadLimits), typeof(ItemManager), nameof(ItemManager.LoadItemsFromSave), prefix: nameof(WriteFirst), postfix: nameof(CheckLeftovers),
             consequence: "a save loaded in the first seconds after the game starts can have its stacks split to the game's limits");
     }
 
@@ -30,6 +30,19 @@ internal static class LoadLimits
         catch (Exception ex)
         {
             _log("writing stack limits before the save loaded failed, so stacks above the game's limits may be split: " + ex);
+        }
+    }
+
+    /// <summary>The game doesn't split stacks on every load, so some can come back above their limit.</summary>
+    private static void CheckLeftovers(ItemManager __instance)
+    {
+        try
+        {
+            StackTicker.Writer?.CheckAfterLoad(__instance);
+        }
+        catch (Exception ex)
+        {
+            _log("looking for stacks above their limit in the loaded save failed: " + ex);
         }
     }
 }

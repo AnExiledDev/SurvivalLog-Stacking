@@ -84,6 +84,7 @@ public sealed class Plugin : BasePlugin
         SingleUseStacks.Apply(hooks, log.Write);
         OneUnitUse.Apply(hooks);
         CutMeat.Apply(hooks);
+        BatchCrafting.Apply(hooks);
 
         if (ItemDetailHooks.Apply(hooks)) log.Write("a Ctrl-click on an item opens no item details");
 
