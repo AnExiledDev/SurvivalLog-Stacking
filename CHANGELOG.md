@@ -12,7 +12,7 @@
 - Fixed: after you lowered a limit back to 1 during a game, a stack left over from before could be eaten for free.
 - Fixed: a carcass on the ground couldn't be cut up while Food stacked above 1.
 - Fixed: when a rotten stack turned into a pile of fertilizer over the limit, the pile could be used for free. Now each use takes one.
-- Fixed: a stack of food composted in an upgraded bin could make a pile of fertilizer over its limit, and loading the save could drop part of it on the ground.
+- Fixed: a stack of food composted in an upgraded bin could make a pile of fertilizer over its limit, and loading the save could drop part of it on the ground. This is fixed while `Fertilizer` and `Global` are 0. If your fertilizer limit is lower than your food limit, a big pile is still split when you load.
 - Fixed: putting the same item in the compressor twice made one stack, and the compressor counted it as one item.
 - Fixed: a Ctrl+Shift drop onto an offered stack in the trade window didn't update the offer.
 - Fixed: when one item from a locked stack goes into a station, the rest stays locked.

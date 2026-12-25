@@ -47,6 +47,7 @@ Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanes
 [*]Dropping a stack on the floor always moves the whole stack, whatever keys you hold.[/*]
 [*]Compost bins and robot molds refuse a split, and a material rack refuses a split into it from somewhere else. Split in your bag first, then drag the part you want.[/*]
 [*]Two items up to an hour apart in freshness can share a stack.[/*]
+[*]If you set a fertilizer limit lower than your food limit, fertilizer from a big stack of rotten food is split the next time you load, and what doesn't fit drops on the ground.[/*]
 [/list]
 
 [center][img]https://sldb.core-directive.com/img/mods-banner.jpg[/img]
@@ -130,6 +131,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Stacking]
 [*]把一堆物品丢到地上时，无论按住什么键都会移动整堆。[/*]
 [*]堆肥箱和机器人模具不接受拆分，材料架不接受从别处拆分进来。请先在背包里拆分，再把需要的部分拖过去。[/*]
 [*]新鲜程度相差不到一小时的两件物品可能叠在同一堆。[/*]
+[*]如果肥料的上限设得比食物低，整堆食物腐坏变成的肥料会在下次读档时拆开，放不下的会掉在地上。[/*]
 [/list]
 
 [url=https://www.nexusmods.com/survivallog/mods/73]获取 Mod Manager[/url]，在游戏里设置所有模组。[url=https://sldb.core-directive.com/zh/]打开 Survival Log 维基[/url]，物品、配方、地图一查就有。

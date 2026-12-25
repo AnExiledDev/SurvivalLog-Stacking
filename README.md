@@ -72,6 +72,7 @@ Every failure is written to `BepInEx\stacking.log`, including any item that coul
 ## Known issues and limits
 
 - In the merchant's trade window a Ctrl-click does nothing. To offer every stack of a kind at once, click with the game's highlight key held, as without the mod.
+- A stack of food that rots turns into one pile of fertilizer. With `Fertilizer` and `Global` at 0, that pile can be bigger than the normal limit, and it doesn't join other piles. If you set a fertilizer limit lower than your food limit, a bigger pile is split the next time you load the save, and what doesn't fit drops on the ground.
 - Dropping a stack on the floor always moves the whole stack, whatever keys you hold. Shift+Q still drops one item, like it normally does.
 - Items that carry their own weight never stack in the game. A right-click never splits them, and a drag moves them as the game normally does.
 - Compost bins and robot molds react to every change in them, so a split into or out of one is refused. A material rack allows a split out of it or inside it, but refuses a split into it from somewhere else. Split the stack in your bag first, then drag the part you want.
