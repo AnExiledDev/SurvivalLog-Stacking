@@ -2,8 +2,8 @@ namespace Stacking.Core;
 
 /// <summary>
 /// A screen refresh held back while a run of moves is made. The game redraws an open station screen once per item
-/// added or moved, and the crafting table's redraw checks every recipe, so a fill that moves eight units redrew the
-/// recipe list eight times in one frame. While held, each refresh is only noted, and one goes out when the run ends.
+/// added or moved, and the crafting table's redraw checks every recipe, so eight moves in one frame redrew the recipe
+/// list eight times. While held, each refresh is only noted, and one goes out when the run ends.
 /// Holds nest; only the outermost end sends. Main thread only, and nothing is made.
 /// </summary>
 public sealed class HeldRefresh
@@ -29,11 +29,8 @@ public sealed class HeldRefresh
         return false;
     }
 
-    /// <summary>
-    /// Ends one hold. True when the outermost hold ends with a refresh asked, so the caller sends one now. With
-    /// <paramref name="isSentNext"/> the game sends the same refresh itself right after, so none is sent here.
-    /// </summary>
-    public bool Release(bool isSentNext = false)
+    /// <summary>Ends one hold. True when the outermost hold ends with a refresh asked, so the caller sends one now.</summary>
+    public bool Release()
     {
         if (_depth == 0 || --_depth > 0) return false;
 
@@ -41,6 +38,6 @@ public sealed class HeldRefresh
 
         _isAsked = false;
 
-        return isAsked && !isSentNext;
+        return isAsked;
     }
 }

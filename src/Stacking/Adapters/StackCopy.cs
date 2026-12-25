@@ -30,6 +30,7 @@ internal sealed class StackCopy
     private readonly bool _hasNoPackage;
     private readonly int _animalState;
     private readonly bool _isSoaked;
+    private readonly bool _isLocked;
 
     private StackCopy(ItemData item)
     {
@@ -51,6 +52,7 @@ internal sealed class StackCopy
         _hasNoPackage = item.NoPackage;
         _animalState = item.AnimalState;
         _isSoaked = item.Soaked;
+        _isLocked = item.Locked;
     }
 
     public static StackCopy Of(ItemData item) => new(item);
@@ -84,6 +86,9 @@ internal sealed class StackCopy
         created.OriginalTimeLeft = _originalTimeLeft;
         created.TimeLeftFrac = _timeLeftFrac;
     }
+
+    /// <summary>The game's add starts a stack unlocked. The rest of a locked stack stays locked when one unit goes into a station.</summary>
+    public void CopyLockTo(ItemData created) => created.Locked = _isLocked;
 
     /// <summary>Each stack gets its own copy, or a change to one stack's values would show on the other.</summary>
     private static Il2CppStructArray<float>? Clone(Il2CppStructArray<float>? values)

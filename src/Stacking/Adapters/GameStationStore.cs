@@ -65,7 +65,13 @@ internal sealed class GameStationStore : IStationStore
 
     public IReadOnlyDictionary<long, int> CountsOnGround() => GroundDrops.Counts();
 
-    public void CopyFreshness(long stackId) => _stack.CopyFreshnessTo(Existing(stackId));
+    public void CopyFreshness(long stackId)
+    {
+        var stack = Existing(stackId);
+
+        _stack.CopyFreshnessTo(stack);
+        _stack.CopyLockTo(stack);
+    }
 
     /// <summary>A stack on the ground is collected with its drop; the game's item removal alone would leave the drop behind (see GroundDrops).</summary>
     public void Remove(long itemId) => GroundDrops.RemoveStack(_items, itemId);

@@ -55,7 +55,7 @@ internal static class SplitScene
 
         var drag = new StackDrag(source.InstanceId, source.ItemCount, size.x, size.y, request.DropAt, request.Cursor);
 
-        return Splitting.Plan(request.Kind, drag, Grid(items, source, request), config.StackLimit, UnitsWeightAllows(items, request, config.weight), chosenUnits);
+        return Splitting.Plan(request.Kind, drag, Grid(items, source, request), StackGuard.JoinLimit(source.ItemConfigId, config.StackLimit), UnitsWeightAllows(items, request, config.weight), chosenUnits);
     }
 
     private static BagGrid Grid(ItemManager items, ItemData source, SplitRequest request)

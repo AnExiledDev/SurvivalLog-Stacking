@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using ExiledToolkit.Game;
+using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
 using Stacking.Core;
 using UnityEngine;
@@ -33,7 +34,7 @@ internal abstract record StationWork
 }
 
 /// <summary>
-/// Keeps stacks out of cooking and crafting stations at the game's move points, so a move made by the player, by
+/// Keeps stacks out of cooking stations at the game's move points, so a move made by the player, by
 /// the game's fill buttons or by another mod is held to the rule alike: a move of one item into a station is stopped
 /// and replayed with one unit, a whole-bag move is put right after it, and a station never tops up a stack. Any other
 /// move that lands a stack in a station is caught where every move ends, as the item enters the station's list, and
@@ -81,7 +82,7 @@ internal static class StationGuard
             PatchClickScope(hooks),
             Patch(hooks, "dragging an item in a cooking view", nameof(ItemManager.OnCookingDragMove), prefix: nameof(OneUnitOnCookingDrag)),
             Patch(hooks, "quick-moving an item in a cooking view", nameof(ItemManager.OnCookingQuickMove), prefix: nameof(OneUnitOnCookingQuick)),
-            Patch(hooks, "swapping two items", nameof(ItemManager.OnSwapItem), prefix: nameof(OneUnitOnSwap)),
+            Patch(hooks, "swapping two items", nameof(ItemManager.ExecuteSwap), prefix: nameof(OneUnitOnSwap)),
             Patch(hooks, "moving a whole bag", nameof(ItemManager.ExecuteMoveBag), prefix: nameof(RememberStacksMoving), postfix: nameof(SendStacksBack)),
             Patch(hooks, "topping up a stack", nameof(ItemManager.FindStackableItem), postfix: nameof(NoStackInStation)),
             Patch(hooks, "noting an item leaving a container", nameof(ItemManager.RemoveItemFromOwnerCache), prefix: nameof(NoteLeaving)),
@@ -90,13 +91,13 @@ internal static class StationGuard
 
         if (!hooked.Any(isHooked => isHooked))
         {
-            log("stacks can go into cooking and crafting stations whole this session: no move into one could be caught");
+            log("stacks can go into cooking stations whole this session: no move into one could be caught");
 
             return false;
         }
 
         if (!hooked.All(isHooked => isHooked)) log("some moves into a station could not be caught and still put a whole stack in: see the lines above");
-        else log("a stack moved into a cooking or crafting station puts in one unit, and a station never holds a stack");
+        else log("a stack moved into a cooking station puts in one unit, and a station never holds a stack");
 
         IsInstalled = true;
 
@@ -120,7 +121,7 @@ internal static class StationGuard
 
     /// <summary>
     /// OnQuickMoveItem opens sub rsp,48h; mov qword [rsp+30h],0; mov byte [rsp+28h],0, 18 bytes before its only call,
-    /// so it has no relative jump or call in its first 14 bytes (Dobby rule). rva 0x26db9b0.
+    /// so it has no relative jump or call in its first 14 bytes (Dobby rule). rva 0x3678eb0.
     /// </summary>
     private static bool PatchClickScope(PatchKit hooks) =>
         hooks.PatchScope(typeof(StationGuard), typeof(ItemManager), "OnQuickMoveItem", "a click moving an item across", nameof(OpenClick), nameof(CloseClick),
@@ -158,10 +159,13 @@ internal static class StationGuard
     /// <summary>
     /// A drop on an item in another bag trades the two places. A stack dropped on a station item goes in as one
     /// quick-moved unit, and the station item stays; a station item dropped on a stack outside would bring the stack
-    /// in whole, so that drop does nothing.
+    /// in whole, so that drop does nothing. The page is told Merge for the first, which it takes as done, and Reject for
+    /// the second, which puts the item back. OnSwapItem itself is one jump to ExecuteSwap, so it cannot be hooked.
     /// </summary>
-    private static bool OneUnitOnSwap(ItemManager __instance, long dragId, long targetId)
+    private static bool OneUnitOnSwap(ItemManager __instance, long dragId, long targetId, bool __runOriginal, ref SmartDropKind __result)
     {
+        if (!__runOriginal) return false;
+
         try
         {
             if (!SplitScene.IsLive(__instance)) return true;
@@ -176,6 +180,7 @@ internal static class StationGuard
             if (EntryOf(__instance, dragged, draggedFrom, targetFrom) == StationEntry.OneUnit)
             {
                 Work.Enqueue(new StationWork.TakeOne(dragId, draggedFrom, targetFrom, StationPath.Quick, default, IsSilent: false, AvoidsMold: false));
+                __result = SmartDropKind.Merge;
 
                 return false;
             }
@@ -183,6 +188,7 @@ internal static class StationGuard
             if (EntryOf(__instance, target, targetFrom, draggedFrom) != StationEntry.OneUnit) return true;
 
             _logFileOnly($"a station item was not traded for a stack of {target.ItemCount} (item {target.ItemConfigId}), which would have gone into the station whole");
+            __result = SmartDropKind.Reject;
 
             return false;
         }

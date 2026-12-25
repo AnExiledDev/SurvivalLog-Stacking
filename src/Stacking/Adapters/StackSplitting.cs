@@ -108,7 +108,7 @@ internal static class StackSplitting
                 _picker?.Reloaded();
                 break;
             case PickerAnswer.Onto onto:
-                DropWatch.DroppedOnto(onto);
+                DropWatch.Reported(onto, now);
                 break;
             case PickerAnswer.DropsMissing:
                 _drops?.Missing();

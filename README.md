@@ -1,6 +1,6 @@
 # Stacking
 
-Raise stack limits without fresh food merging into old food, split stacks with a key held, and have cooking and crafting count every item in a stack.
+Raise stack limits without fresh food merging into old food, split stacks with a key held, and have cooking count every item in a stack.
 
 In Survival Log most seeds and food take one bag slot each, so a few days of farming fill every storage you own. Stacking lets you raise the stack limit for each item category, up to 999, without letting a fresh meal merge into a rotting one. When you first install it, every limit stays at the game's limit, so nothing stacks higher until you set a limit for a category. Each setting suggests a number, such as 99 for materials and seeds. The juicer, the cooking bench and the crafting table count every item in a stack, a stack never sits whole inside a cooking or crafting station, and holding Shift, Ctrl or Ctrl+Shift while you drag or right-click a stack splits it.
 
@@ -18,8 +18,9 @@ In Survival Log most seeds and food take one bag slot each, so a few days of far
 - **Items that never spoil stack together**: seeds, fuel, materials and anything else without a shelf life join a stack of their own kind no matter when you picked them up, or whether you found them on the map. Only their uses have to match.
 - **Dishes and items with uses keep their limit**: dishes from cooking recipes, tools whose uses run out and anything similar stay at the game's limit. Dishes never stack because each dish holds its own number of servings, and the game takes one serving at a time from it. Reusable items you use directly, such as dyes and the comb, keep their limit too, because the game would take one from the stack each time you use it. Reusable materials such as wire do stack.
 - **Cooking counts every item**: without the mod, three strawberries in one stack make one smoothie, while three loose ones make three. With it, a stack of three counts as three. When the cooking finishes, it uses up every item the dishes needed and leaves an empty can or bottle for each one, as the game normally does. Appliances and dishes with portions still count as one.
-- **No stacks in cooking or crafting stations**: moving a stack into a station puts in one item, and the rest stays where it was. A second item takes a second slot, so two eggs take two slots, never one stack of two. With no free slot, nothing moves. This goes for drags, quick moves, the game's fill buttons and moves made by other mods, such as Storage Hub's organize and put-away. Moving a whole bag into a station puts one item from each stack there and sends the rest back to a free spot in the bag it came from.
-- **The crafting table counts every item in a stack**: a recipe that needs two glass can be made from a stack of eight. The fill button and batch crafting take single items off a stack onto the bench, one per slot, and the rest stays where it was.
+- **No stacks in cooking stations**: moving a stack into a station puts in one item, and the rest stays where it was. A second item takes a second slot, so two eggs take two slots, never one stack of two. With no free slot, nothing moves. This goes for drags, quick moves, the game's fill buttons and moves made by other mods, such as Storage Hub's organize and put-away. Moving a whole bag into a station puts one item from each stack there and sends the rest back to a free spot in the bag it came from.
+- **Crafting works with bigger stacks**: the game counts every item in a stack at the crafting table and takes only what the recipe needs, so a recipe that needs two glass can be made from a stack of eight. A click puts one item on the bench. Shift+click or a drag moves the whole stack.
+- **Using one item uses one item**: putting a robot module in a robot, a game cart in the TV or an item in the compressor takes one from the stack, and you keep the rest.
 - **One item at a time into the shredder, compressor and dye vat**: a quick-move click on a stack in a material rack or a storage tab of these windows puts one item in, and the rest stays where it was.
 - **Splitting by drag**: hold a key while you drop a stack in a bag or a storage to move only part of it. Shift moves half, Ctrl moves one, and Ctrl+Shift asks how many. Drop on a free spot to start a new stack, or on a stack of the same item to top it up as far as its limit allows. The new stack keeps the old one's freshness, uses and quality. This works in the bag, in storages, in vehicle trunks, and in the cooking, crafting table, brewing, compressor, dye, drone hub and shop windows.
 - **Joining stacks**: drop a stack on a stack of the same item with no key held, and as much as fits joins it. The rest stays where it was. Without the mod, the game only swaps the two. This also works in the merchant's trade window, in your bag and on the drone. An offer that gains or loses items is updated to the new amount, and a whole offered stack dropped onto another is taken off the offer first. Dropping a stack on food of a different freshness, on a full stack or on a different item works as it normally does.
@@ -55,7 +56,7 @@ Stacking doesn't add any data of its own to your save and doesn't edit game file
 
 **Lowering a limit** leaves bigger stacks as they are until you load a save. Then the game splits them to the new limit, the same way it does when you remove the mod.
 
-**Stations** are the cooking furniture (benches, pots, juicers and the rest), hot pots, brew barrels, the bar counter, the compressor and shredder trays, and the bench of the crafting table on screen. Compost bins, material racks and robot molds are not stations.
+**Stations** are the cooking furniture (benches, pots, juicers and the rest), hot pots, brew barrels, the bar counter, and the compressor and shredder trays. The crafting table, compost bins, material racks and robot molds are not stations.
 
 **When a part of the mod can't start**, that part works the way the game normally does instead of guessing:
 
@@ -63,7 +64,6 @@ Stacking doesn't add any data of its own to your save and doesn't edit game file
 - If the cooking count can't start, cooking counts a stack as one ingredient until you restart the game.
 - Stack limits wait until the game's cooking recipe table is loaded, so no dish is ever raised by mistake. If a game update changes that table so it can't be read, no limit is raised at all, and the log says the limits are waiting for it.
 - If a split or a station move fails part way, the items are put back, or the rest goes to a free spot in the bag it came from. Nothing ever lands in a station as a whole stack.
-- If the crafting table part can't start, the crafting table counts and fills with whole stacks only, as it does without the mod. If a single item can't be put on the bench, the items already taken go back and the fill works as it does without the mod.
 - If the drag part can't start, drags move whole stacks as they did before.
 - If the item details part can't start, a Ctrl-click opens the item's details as it does without the mod.
 
@@ -89,7 +89,7 @@ Every failure is written to `BepInEx\stacking.log`, including any item that coul
 
 ## Requirements
 
-- Survival Log 1.2.24806. It was built for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.2.25264. It was built for this version, so a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 - Don't use it with BaseButler. Both change stack limits and they will fight, so remove BaseButler before installing this.
@@ -127,7 +127,7 @@ A config file you already have keeps its saved numbers, so an update never chang
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for a line starting `===== Stacking 0.8.14 started`. A line starting `stack limits:` lists the limits in use, for example `Food 20, Drug 10, DailyNecessities 10, Material 99, Seed 99, ...`, and shows up again each time you change one. The lines after it say which parts of the mod started. Any part that couldn't start is named there, along with what works the way the game normally does instead.
+Check `BepInEx\LogOutput.log` for a line starting `===== Stacking 0.8.20 started`. A line starting `stack limits:` lists the limits in use, for example `Food 20, Drug 10, DailyNecessities 10, Material 99, Seed 99, ...`, and shows up again each time you change one. The lines after it say which parts of the mod started. Any part that couldn't start is named there, along with what works the way the game normally does instead.
 
 The same lines, plus every split, every station move and every failure, are in `BepInEx\stacking.log`, which survives restarts. When that file passes 1 MB, it is renamed `stacking.log.1` and a new one starts.
 

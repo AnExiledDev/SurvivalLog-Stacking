@@ -29,8 +29,8 @@ internal static class SplitHooks
     /// <summary>
     /// Each view's drag handler, which ends in the bag's move. The Dobby rule holds for each new one (no relative jump
     /// or call in the first 14 bytes; a register save, pushes and a stack reserve come before the first compare and
-    /// short jump): compressor rva 0x28c8ec0, dyeing 0x295dbf0, drone hub 0x2954ab0, greenhouse 0x299b800, shredder
-    /// 0x2a6d6f0, aid depot 0x2878380, traps 0x2ae2cb0, rat cage 0x2a24350.
+    /// short jump): compressor rva 0x3f183b0, dyeing 0x3fb4fb0, drone hub 0x3f9fc40, greenhouse 0x400d100, shredder
+    /// 0x4172550, aid depot 0x3e9f390, traps 0x420a9f0, rat cage 0x4107c50.
     /// </summary>
     private static readonly (string View, Type Reducer, string Method)[] ViewDrags =
     {
@@ -63,7 +63,7 @@ internal static class SplitHooks
 
         var isCatchingMoves = hooks.Patch(typeof(SplitHooks), typeof(Ac_Item_ChangePos), nameof(Ac_Item_ChangePos.SendAction), prefix: nameof(SplitInsteadOfMove),
             consequence: "moving an item in a bag");
-        var isCatchingDrops = hooks.Patch(typeof(SplitHooks), typeof(ItemManager), nameof(ItemManager.OnSwapItem), prefix: nameof(SplitInsteadOfDrop),
+        var isCatchingDrops = hooks.Patch(typeof(SplitHooks), typeof(ItemManager), nameof(ItemManager.ExecuteSwap), prefix: nameof(SplitInsteadOfDrop),
             consequence: "dropping an item on another");
 
         if (!isCatchingMoves && !isCatchingDrops) return false;
@@ -111,7 +111,7 @@ internal static class SplitHooks
             splitsIn.Add("cooking");
         }
 
-        // Dobby rule: ExecuteSmartDrop (rva 0x26cb360) opens with two register saves and seven pushes, no jump or call.
+        // Dobby rule: ExecuteSmartDrop (rva 0x3664190) opens with two register saves and seven pushes, no jump or call.
         if (hooks.Patch(typeof(SplitHooks), typeof(ItemManager), "ExecuteSmartDrop", prefix: nameof(SplitInsteadOfSmartDrop),
                 consequence: "a smart drop in a station view"))
         {
@@ -198,6 +198,8 @@ internal static class SplitHooks
     /// <summary>Only the smart drop says where the cursor was; elsewhere the split lands where the stack was dropped.</summary>
     private static SplitRequest? ViewDragRequest(long itemId, long fromOwnerId, long toOwnerId, Vector2Int bagPos, Cell? cursor)
     {
+        DropWatch.Moved(itemId);
+
         try
         {
             var kind = SplitKeys.ForDrop();
@@ -218,10 +220,17 @@ internal static class SplitHooks
         }
     }
 
-    private static bool SplitInsteadOfDrop(ItemManager __instance, long dragId) =>
-        !SplitScene.IsLive(__instance)
-        || TakePending(request => request.ItemId == dragId) is not { } request
-        || RunsOriginal(request);
+    /// <summary>A drop on another item in the bag ends in the game's swap. The split takes its place, and the caller is told Merge, which it takes as done.</summary>
+    private static bool SplitInsteadOfDrop(ItemManager __instance, long dragId, bool __runOriginal, ref SmartDropKind __result)
+    {
+        if (!__runOriginal) return false;
+
+        if (!SplitScene.IsLive(__instance) || TakePending(request => request.ItemId == dragId) is not { } request || RunsOriginal(request)) return true;
+
+        __result = SmartDropKind.Merge;
+
+        return false;
+    }
 
     private static void NoteBackpackClosed() => _wasBackpackClosed = true;
 

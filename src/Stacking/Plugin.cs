@@ -19,7 +19,7 @@ namespace Stacking;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.stacking";
-    private const string Version = "0.8.19";
+    private const string Version = "0.8.20";
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
     private const int MaxLoggedFailures = 3;
 
@@ -82,6 +82,8 @@ public sealed class Plugin : BasePlugin
         AddComponent<StackTicker>();
         LoadLimits.Apply(hooks, log.Write);
         SingleUseStacks.Apply(hooks, log.Write);
+        OneUnitUse.Apply(hooks);
+        CutMeat.Apply(hooks);
 
         if (ItemDetailHooks.Apply(hooks)) log.Write("a Ctrl-click on an item opens no item details");
 
@@ -97,7 +99,7 @@ public sealed class Plugin : BasePlugin
     {
         if (!NewStacks.Apply(hooks))
         {
-            log.Write("stacks can go into cooking and crafting stations whole this session: the units kept out could not start a stack of their own");
+            log.Write("stacks can go into cooking stations whole this session: the units kept out could not start a stack of their own");
 
             return;
         }
@@ -108,9 +110,8 @@ public sealed class Plugin : BasePlugin
 
         StackTicker.Mover = mover;
 
-        // Station moves and the crafting fill hold the station screens' redraws to one per run of moves.
+        // Station moves hold the station screens' redraws to one per run of moves.
         ScreenRefresh.Apply(hooks, log.Write);
-        CraftingFill.Apply(hooks, mover, log.Write, log.WriteFileOnly);
     }
 
     private Dictionary<int, ConfigEntry<int>> BindLimits()

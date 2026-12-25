@@ -22,20 +22,20 @@ internal static class ViewClickSplit
     /// </summary>
     private static readonly (string View, Type Click)[] Views =
     {
-        ("the crafting table", typeof(Ac_ToolTable_ItemClick)), // rva 0x2805d70
-        ("brewing", typeof(Ac_Brew_ItemClick)), // rva 0x27acbe0
-        ("cooking", typeof(Ac_Cooking_ItemClick)), // rva 0x27beb10
-        ("the shredder", typeof(Ac_Shredder_ItemClick)), // rva 0x2800440
-        ("the compressor", typeof(Ac_Compressor_ItemClick)), // rva 0x27b0340
-        ("dyeing", typeof(Ac_Dye_ItemClick)), // rva 0x27cad40
-        ("the drone hub", typeof(Ac_DroneHub_ItemClick)), // rva 0x27c9a90
-        ("greenhouse building", typeof(Ac_GreenhouseBuild_ItemClick)), // rva 0x27d12b0
-        ("the aid depot", typeof(Ac_AidDepot_ItemClick)), // rva 0x27a7860
-        ("traps", typeof(Ac_TrapPanel_ItemClick)), // rva 0x28099c0
-        ("the rat cage", typeof(Ac_RatCage_ItemClick)), // rva 0x27f49b0
-        ("the heater", typeof(Ac_Heater_ItemClick)), // rva 0x27e7d40
-        ("the fuel generator", typeof(Ac_FuelGenerator_ItemClick)), // rva 0x27ceb30
-        ("the material rack", typeof(Ac_MaterialRack_ItemClick)), // rva 0x27ec5c0
+        ("the crafting table", typeof(Ac_ToolTable_ItemClick)), // rva 0x3de7d90
+        ("brewing", typeof(Ac_Brew_ItemClick)), // rva 0x3da2040
+        ("cooking", typeof(Ac_Cooking_ItemClick)), // rva 0x3da7ae0
+        ("the shredder", typeof(Ac_Shredder_ItemClick)), // rva 0x3de20e0
+        ("the compressor", typeof(Ac_Compressor_ItemClick)), // rva 0x3da5d20
+        ("dyeing", typeof(Ac_Dye_ItemClick)), // rva 0x3db64e0
+        ("the drone hub", typeof(Ac_DroneHub_ItemClick)), // rva 0x3db4cc0
+        ("greenhouse building", typeof(Ac_GreenhouseBuild_ItemClick)), // rva 0x3dbdea0
+        ("the aid depot", typeof(Ac_AidDepot_ItemClick)), // rva 0x3d830a0
+        ("traps", typeof(Ac_TrapPanel_ItemClick)), // rva 0x3ded310
+        ("the rat cage", typeof(Ac_RatCage_ItemClick)), // rva 0x3dd4ee0
+        ("the heater", typeof(Ac_Heater_ItemClick)), // rva 0x3dc0680
+        ("the fuel generator", typeof(Ac_FuelGenerator_ItemClick)), // rva 0x3dbb720
+        ("the material rack", typeof(Ac_MaterialRack_ItemClick)), // rva 0x3dc8a00
     };
 
     private static PatchKit? _hooks;

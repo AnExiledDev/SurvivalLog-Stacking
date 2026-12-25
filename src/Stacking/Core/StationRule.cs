@@ -1,6 +1,6 @@
 namespace Stacking.Core;
 
-/// <summary>What happens when a stack goes into a cooking or crafting station.</summary>
+/// <summary>What happens when a stack goes into a cooking station.</summary>
 public enum StationEntry
 {
     /// <summary>The game's move, unchanged.</summary>
@@ -30,12 +30,15 @@ public static class StationRule
         isIntoFeeder && !isWithinOneBag && count > 1 && !hasOwnWeight ? StationEntry.OneUnit : StationEntry.Default;
 
     /// <summary>
+    /// The game uses up the whole item when it takes one it never stacks, so a stack of such items gives up one unit
+    /// and keeps the rest. Items the game stacks itself are left to the game.
+    /// </summary>
+    public static bool KeepsRest(bool isGameSingle, int count) => isGameSingle && count > 1;
+
+    /// <summary>
     /// How many units of a stack that arrived whole in a station go back where it came from. Moves that carry a whole
     /// bag at once go around the single-item move, so they are put right after the fact.
     /// </summary>
     public static int UnitsToSendBack(int count, bool isGameSingle, bool hasOwnWeight) =>
         isGameSingle && !hasOwnWeight && count > 1 ? count - 1 : 0;
-
-    /// <summary>Whether the game can split a stack so a recipe gets part of it. Items it never stacks go in one unit at a time instead.</summary>
-    public static bool IsSplittable(int count, bool isGameSingle, bool hasOwnWeight) => !isGameSingle && !hasOwnWeight && count > 1;
 }

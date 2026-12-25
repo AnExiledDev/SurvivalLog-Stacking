@@ -106,9 +106,9 @@
       "text": "La division a échoué et rien n'a bougé. Voir BepInEx/stacking.log"
     },
     "Stacking.about.Description": {
-      "en": "Raise the stack limit for each item category without fresh food merging into old food. Cooking and crafting count every item in a stack, a stack never goes whole into a cooking or crafting station, and you can split stacks with Shift, Ctrl or a panel that asks how many.",
-      "zh": "按物品类别提高堆叠上限，新鲜食物不会和旧食物混在一起。烹饪和制作按堆叠里的每一件计数，整堆物品不会放进烹饪或制作家具，还可以按住 Shift、Ctrl 或用询问数量的面板拆分堆叠。",
-      "text": "Augmente la taille des piles pour chaque catégorie d'objets, sans que la nourriture fraîche se mélange à l'ancienne. La cuisine et la fabrication comptent chaque objet d'une pile, une pile n'entre jamais entière dans un poste de cuisine ou de fabrication, et vous pouvez diviser les piles avec Shift, Ctrl ou un panneau qui demande combien."
+      "en": "Raise the stack limit for each item category without fresh food merging into old food. Cooking counts every item in a stack, a stack never goes whole into a cooking station, and you can split stacks with Shift, Ctrl or a panel that asks how many.",
+      "zh": "按物品类别提高堆叠上限，新鲜食物不会和旧食物混在一起。烹饪按堆叠里的每一件计数，整堆物品不会放进烹饪家具，还可以按住 Shift、Ctrl 或用询问数量的面板拆分堆叠。",
+      "text": "Augmente la taille des piles pour chaque catégorie d'objets, sans que la nourriture fraîche se mélange à l'ancienne. La cuisine compte chaque objet d'une pile, une pile n'entre jamais entière dans un poste de cuisine, et vous pouvez diviser les piles avec Shift, Ctrl ou un panneau qui demande combien."
     },
     "Stacking.config.StackLimits.Global": {
       "en": "One stack size for Food, Meds, Household, Materials, Seeds, Fertilizer, Fuel, Plants, Throwables and Renovation Materials at once. A category you set to a number above 0 uses its own number instead. Tools, books, furniture and other one-off items only change through their own setting. Default 0, which changes nothing, highest 999.",

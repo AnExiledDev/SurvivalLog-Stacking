@@ -56,6 +56,9 @@ internal static class RightClickSplit
     {
         if (!Input.GetMouseButtonDown(1)) return;
 
+        // A click the page sent nothing for must not turn the next, plain click into a split.
+        _click = null;
+
         try
         {
             var kind = SplitKeys.Current();

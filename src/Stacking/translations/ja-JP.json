@@ -106,9 +106,9 @@
       "text": "分割に失敗し、何も移動していません。BepInEx/stacking.logを見てください"
     },
     "Stacking.about.Description": {
-      "en": "Raise the stack limit for each item category without fresh food merging into old food. Cooking and crafting count every item in a stack, a stack never goes whole into a cooking or crafting station, and you can split stacks with Shift, Ctrl or a panel that asks how many.",
-      "zh": "按物品类别提高堆叠上限，新鲜食物不会和旧食物混在一起。烹饪和制作按堆叠里的每一件计数，整堆物品不会放进烹饪或制作家具，还可以按住 Shift、Ctrl 或用询问数量的面板拆分堆叠。",
-      "text": "アイテムの種類ごとにスタック上限を上げ、新鮮な食べ物が古い食べ物と混ざらないようにします。料理とクラフトはスタック内のアイテムを1つずつ数え、スタックが丸ごと料理台や作業台に入ることはありません。Shift、Ctrl、または数を聞くパネルでスタックを分けられます。"
+      "en": "Raise the stack limit for each item category without fresh food merging into old food. Cooking counts every item in a stack, a stack never goes whole into a cooking station, and you can split stacks with Shift, Ctrl or a panel that asks how many.",
+      "zh": "按物品类别提高堆叠上限，新鲜食物不会和旧食物混在一起。烹饪按堆叠里的每一件计数，整堆物品不会放进烹饪家具，还可以按住 Shift、Ctrl 或用询问数量的面板拆分堆叠。",
+      "text": "アイテムの種類ごとにスタック上限を上げ、新鮮な食べ物が古い食べ物と混ざらないようにします。料理はスタック内のアイテムを1つずつ数え、スタックが丸ごと料理台に入ることはありません。Shift、Ctrl、または数を聞くパネルでスタックを分けられます。"
     },
     "Stacking.config.StackLimits.Global": {
       "en": "One stack size for Food, Meds, Household, Materials, Seeds, Fertilizer, Fuel, Plants, Throwables and Renovation Materials at once. A category you set to a number above 0 uses its own number instead. Tools, books, furniture and other one-off items only change through their own setting. Default 0, which changes nothing, highest 999.",

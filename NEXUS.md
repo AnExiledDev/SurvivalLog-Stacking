@@ -1,12 +1,12 @@
 Name: Stacking
-Summary: Bigger stacks without fresh food merging into rotting food. Set a stack limit for any item category, up to 999. Each limit starts at the game's and suggests a number. Split stacks with Shift, Ctrl or a panel that asks how many, offer part of a stack in trades, and cooking and crafting count every item, so three strawberries make three smoothies.
+Summary: Bigger stacks without fresh food merging into rotting food. Set a stack limit for any item category, up to 999. Each limit starts at the game's and suggests a number. Split stacks with Shift, Ctrl or a panel that asks how many, offer part of a stack in trades, and cooking counts every item, so three strawberries make three smoothies.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/2-changes-stay.png[/img][/center]
 
 Most seeds and food take one bag slot each, so storage fills up fast. Stacking raises the stack limit per item category without letting a fresh meal merge into a rotting one, and lets you split stacks with a key held.
 
-When you first install it, every stack limit stays at the game's limit. To raise one, set that category's limit on the Mod Manager's Mods screen or in the config. Each setting suggests a number, such as 99 for materials and seeds. Splitting stacks, and counting every item in a stack when you cook or craft, are on from the start.
+When you first install it, every stack limit stays at the game's limit. To raise one, set that category's limit on the Mod Manager's Mods screen or in the config. Each setting suggests a number, such as 99 for materials and seeds. Splitting stacks, and counting every item in a stack when you cook, are on from the start.
 
 [size=5]Main features[/size]
 [list]
@@ -15,8 +15,9 @@ When you first install it, every stack limit stays at the game's limit. To raise
 [*][b]Fresh food stays apart[/b]: food only stacks with food of the same freshness, so nothing old sneaks into a fresh stack.[/*]
 [*][b]Items that never spoil stack together[/b]: seeds, fuel, materials and anything else without a shelf life join a stack of their own kind no matter when you picked them up, or whether you found them on the map.[/*]
 [*][b]Cooking counts every item[/b]: a stack of three strawberries makes three smoothies, the same as three loose ones.[/*]
-[*][b]No stacks in stations[/b]: moving a stack into a cooking or crafting station or the bar counter puts in one item, and the rest stays where it was.[/*]
-[*][b]The crafting table counts every item[/b]: a recipe that needs two glass can be made from a stack of eight, and the fill button and batch crafting take single items off the stack.[/*]
+[*][b]No stacks in stations[/b]: moving a stack into a cooking station or the bar counter puts in one item, and the rest stays where it was.[/*]
+[*][b]Crafting works with bigger stacks[/b]: a recipe that needs two glass can be made from a stack of eight, and the rest of the stack stays yours.[/*]
+[*][b]Using one item uses one item[/b]: putting a robot module in a robot, a game cart in the TV or an item in the compressor takes one from the stack, and you keep the rest.[/*]
 [*][b]Split by drag[/b]: hold Shift to move half a stack, Ctrl to move one, or Ctrl+Shift to choose how many.[/*]
 [*][b]Split by right-click[/b]: the same keys with a right-click split part of the stack onto the nearest free spot.[/*]
 [*][b]Offer part of a stack[/b]: in the merchant's trade window, hold the same keys while you drag a stack onto the drone or right-click it, and only that part is offered. Doing the same from the drone back to your bag takes only that part back. A split drag inside the drone or inside your bag works too. A right-click or Shift left-click on your side offers one item at a time. Dropping a stack on a stack of the same item joins them, in your bag or on the drone.[/*]
@@ -53,7 +54,7 @@ Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanes
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.20.0 or newer. Stacking does not load without it. It shows the mod's short messages as toasts, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting sizes the panel that asks how many to split. Stacking's UiScale setting can set a size for this mod alone.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -88,7 +89,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Stacking]
 
 大多数种子和食物各占一个背包格子，储物空间很快就满了。Stacking 按物品类别提高堆叠上限，但不会让新鲜的饭菜和快要腐坏的混在一起，还可以按住按键拆分堆叠。
 
-刚安装时，所有堆叠上限都和游戏相同。想提高某个类别的上限，可以在 Mod Manager 的「模组」界面或配置文件里设置。每项设置都有建议值，例如材料和种子 99。拆分堆叠，以及烹饪和制作时按每一件计数，一安装就生效。
+刚安装时，所有堆叠上限都和游戏相同。想提高某个类别的上限，可以在 Mod Manager 的「模组」界面或配置文件里设置。每项设置都有建议值，例如材料和种子 99。拆分堆叠，以及烹饪时按每一件计数，一安装就生效。
 
 [size=5]主要功能[/size]
 [list]
@@ -97,8 +98,9 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Stacking]
 [*][b]新鲜食物单独堆放[/b]：食物只和新鲜程度相同的食物叠在一起，旧食物不会混进新鲜的一堆。[/*]
 [*][b]不会腐坏的物品叠在一起[/b]：种子、燃料、材料等没有保质期的物品，无论何时拾取、是否在地图上找到，都会叠进同类物品的堆里。[/*]
 [*][b]烹饪按每一件计数[/b]：一堆三个草莓能做三杯奶昔，和三个散放的草莓一样。[/*]
-[*][b]家具里不放整堆[/b]：把一堆物品移进烹饪家具、制作家具或调酒台时只放进一件，其余留在原处。[/*]
-[*][b]工作台按每一件计数[/b]：需要两块玻璃的配方可以用一堆八块的玻璃来做，一键填充和批量制作会从堆叠里逐件取用。[/*]
+[*][b]家具里不放整堆[/b]：把一堆物品移进烹饪家具或调酒台时只放进一件，其余留在原处。[/*]
+[*][b]制作也能用大堆叠[/b]：需要两块玻璃的配方可以用一堆八块的玻璃来做，剩下的玻璃还是你的。[/*]
+[*][b]用一件只扣一件[/b]：把机器人模块装进机器人、把游戏卡带插进电视，或把物品放进压缩机时，只从堆叠里取一件，其余留着。[/*]
 [*][b]拖拽拆分[/b]：按住 Shift 移动半堆，按住 Ctrl 移动 1 件，按住 Ctrl+Shift 选择移动数量。[/*]
 [*][b]右键拆分[/b]：按住同样的键右键点击，会把拆出的部分放到最近的空位。[/*]
 [*][b]一键整理时合并堆叠[/b]：在背包或储物空间点击「一键整理」，会先把同种物品合并到堆叠上限，再排序。提高上限后点一次，旧上限留下的小堆就会合并起来。锁定的物品不会变动。关闭 [font=Courier New][Organize][/font] 下的 [font=Courier New]MergeStacks[/font] 后，「一键整理」只排序。如果装了 Storage Hub，它的整理合并按 Storage Hub 的设置进行。[/*]
@@ -134,7 +136,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Stacking]
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.25264。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.20.0 或更新版本。没有它本模组不会加载。它把本模组的简短提示显示为弹出通知，让在 Mod Manager 的「模组」界面改动的设置无需重启即可生效，它的界面大小设置还能调整询问拆分数量的面板的大小。Stacking 自己的 UiScale 设置可以单独调整本模组的大小。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]

@@ -26,8 +26,7 @@ internal sealed class StationMover
     }
 
     /// <summary>
-    /// Once per frame, on the main thread. Each move redraws an open station screen, the crafting table's whole recipe
-    /// list with it, so the redraws are held and one goes out once this frame's moves are done.
+    /// Once per frame, on the main thread. Each move redraws an open station screen, so the redraws are held and one goes out once this frame's moves are done.
     /// </summary>
     public void Run()
     {
@@ -104,19 +103,6 @@ internal sealed class StationMover
 
         // Once the steps have run, the game's move must not run as well, so an item that cannot be read stayed.
         return report.Outcome != StationOutcome.Unreadable && HasLeft(items, move);
-    }
-
-    /// <summary>
-    /// For a recipe's fill, which takes several units off one stack in a row: the report names the stack left behind,
-    /// which the next unit comes off. May throw before anything moved.
-    /// </summary>
-    public StationReport TakeUnitNow(ItemManager items, StationWork.TakeOne move)
-    {
-        var report = TakeOne(items, move);
-
-        if (report.Outcome != StationOutcome.Skipped) _redraws.Enqueue((move.FromOwnerId, move.ToOwnerId));
-
-        return report;
     }
 
     private bool HasLeft(ItemManager items, StationWork.TakeOne move)

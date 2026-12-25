@@ -45,7 +45,7 @@ public sealed record GridItem(long Id, Footprint Cells, int Count, StackMatch Ma
 /// <summary>
 /// The bag a stack is dropped into. When it is the bag the stack came from, the stack itself is one of the items.
 /// HasOwnRules marks a bag the game treats specially (a cooking bench, compost bin, rack or robot mold) on either end of the drag.
-/// IsStation marks a cooking or crafting station. TakesOneUnit marks a station the station rule holds this stack to:
+/// IsStation marks a cooking station. TakesOneUnit marks a station the station rule holds this stack to:
 /// the game's move into it is cut to one unit (see StationRule). Blocked cells hold nothing but take nothing either,
 /// as mold takes no food.
 /// </summary>

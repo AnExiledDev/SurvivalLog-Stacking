@@ -34,7 +34,7 @@ public sealed class SplitTicker : MonoBehaviour
         {
             _failures++;
 
-            if (_failures <= MaxLoggedFailures) Log($"a stack split failed and nothing moved (logged {_failures} of {MaxLoggedFailures}): {ex}");
+            if (_failures <= MaxLoggedFailures) Log($"a stack split stopped part way, so check the counts of the stacks you moved (logged {_failures} of {MaxLoggedFailures}): {ex}");
         }
     }
 }

@@ -7,11 +7,10 @@ namespace Stacking.Adapters;
 
 /// <summary>
 /// The crafting table's and the cooking screen's bag refresh, held while this mod makes a run of moves. The game sends
-/// one per item added or moved while the screen is open, and the crafting table's redraws the whole recipe list; a
-/// fill that took units off stacks redrew it once per move. While held, each refresh is only noted, and one goes out
-/// when the run ends. Both SendAction targets open mov [rsp+8],rbx; push rdi; sub rsp,20h; cmp byte [rip+x],0, 17
+/// one per item added or moved while the screen is open, and the crafting table's redraws the whole recipe list.
+/// While held, each refresh is only noted, and one goes out when the run ends. Both SendAction targets open mov [rsp+8],rbx; push rdi; sub rsp,20h; cmp byte [rip+x],0, 17
 /// bytes before their first jump, so they have no relative jump or call in their first 14 bytes (Dobby rule; rva
-/// 0x29e1ce0 and 0x29b0ad0). Static because Harmony patches are; main thread only.
+/// 0x3de8a00 and 0x3da8410). Static because Harmony patches are; main thread only.
 /// </summary>
 internal static class ScreenRefresh
 {
@@ -39,13 +38,9 @@ internal static class ScreenRefresh
         return new Batch();
     }
 
-    /// <summary>
-    /// Ends a hold made by <see cref="Hold"/>. With <paramref name="isToolTableSentNext"/> the game sends the crafting
-    /// table's refresh itself right after, so a held one is dropped rather than sent twice.
-    /// </summary>
-    public static void Release(bool isToolTableSentNext)
+    private static void Release()
     {
-        var isToolTableDue = ToolTable.Release(isToolTableSentNext);
+        var isToolTableDue = ToolTable.Release();
         var isCookingDue = Cooking.Release();
 
         if (isToolTableDue) Send(Ac_ToolTable_RefreshBag.SendAction);
@@ -73,6 +68,6 @@ internal static class ScreenRefresh
 
     public readonly struct Batch : IDisposable
     {
-        public void Dispose() => Release(isToolTableSentNext: false);
+        public void Dispose() => Release();
     }
 }

@@ -26,8 +26,8 @@ internal static class StackGuard
     internal static IReadOnlySet<int> NewlyStackable = new HashSet<int>();
 
     /// <summary>
-    /// Items the game never stacks. The bench's unit fill and the station rule handle their stacks whatever the limits
-    /// are now; set by the limit writer on each sweep.
+    /// Items the game never stacks. The station rule handles their stacks whatever the limits are now; set by
+    /// the limit writer on each sweep.
     /// </summary>
     internal static IReadOnlySet<int> GameSingles = new HashSet<int>();
 
@@ -36,6 +36,15 @@ internal static class StackGuard
     /// they were found on the map; set by the limit writer on each sweep.
     /// </summary>
     internal static IReadOnlySet<int> NeverSpoils = new HashSet<int>();
+
+    /// <summary>
+    /// Items whose limit is raised only so the stacks there are get used by the unit, and which start no bigger stack;
+    /// set by the limit writer on each sweep.
+    /// </summary>
+    internal static IReadOnlySet<int> NoJoins = new HashSet<int>();
+
+    /// <summary>How high a stack of the item may be built, given the limit in the game's table.</summary>
+    internal static int JoinLimit(int itemConfigId, int tableLimit) => NoJoins.Contains(itemConfigId) ? 1 : tableLimit;
 
     /// <summary>The item being added, for adds that give the game its values instead of an item to copy.</summary>
     [ThreadStatic] private static Freshness? _adding;
@@ -127,6 +136,13 @@ internal static class StackGuard
 
     private static void RefuseOtherFreshness(ItemManager __instance, long ownerId, int itemConfigId, ItemPredicate? extraPredicate, bool polluted, bool isMapPreset, int animalState, bool soaked, ref ItemData? __result)
     {
+        if (NoJoins.Contains(itemConfigId))
+        {
+            __result = null;
+
+            return;
+        }
+
         if (!NewlyStackable.Contains(itemConfigId)) return;
 
         RefuseMismatch(itemConfigId, extraPredicate, ref __result);
@@ -206,13 +222,16 @@ internal static class StackGuard
     }
 
     /// <summary>
-    /// Moving an item hands the game a check that closes over the item itself (moving a whole bag, or one item); any
+    /// Moving an item hands the game a check that closes over the item itself (moving a whole bag, moving one item, asking whether a bag has room, cutting a stack); any
     /// other add was remembered from its arguments.
     /// </summary>
     private static Freshness? Incoming(ItemPredicate? gameCheck)
     {
         var closure = gameCheck?.Target;
-        var moving = closure?.TryCast<ItemManager.__c__DisplayClass104_0>()?.item ?? closure?.TryCast<ItemManager.__c__DisplayClass97_0>()?.item;
+        var moving = closure?.TryCast<ItemManager.__c__DisplayClass104_0>()?.item
+                     ?? closure?.TryCast<ItemManager.__c__DisplayClass97_0>()?.item
+                     ?? closure?.TryCast<ItemManager.__c__DisplayClass151_1>()?.target
+                     ?? closure?.TryCast<ItemManager.__c__DisplayClass462_0>()?.src;
 
         return moving != null ? Read(moving) : _adding;
     }

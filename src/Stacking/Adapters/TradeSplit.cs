@@ -25,7 +25,7 @@ internal static class TradeSplit
 {
     private static PatchKit? _hooks;
     private static Action<string> _log = _ => { };
-    private static PendingOffer? _offer;
+    private static readonly List<PendingOffer> Offers = new();
     private static readonly List<PendingTakeBack> Recounts = new();
     private static (PendingJoin Wait, SplitRequest Request)? _join;
     private static (long StackId, float SentAt)? _recountSent;
@@ -40,9 +40,9 @@ internal static class TradeSplit
 
         // Both save registers and reserve stack (24 and 18 bytes) before their first compare and jump, so neither has
         // a relative jump or call in its first 14 bytes (Dobby rule).
-        var drags = hooks.Patch(typeof(TradeSplit), typeof(Reducer_Web_TradeUI), "DragItemCore", prefix: nameof(SplitInsteadOfDrag), // rva 0x2c5a220
+        var drags = hooks.Patch(typeof(TradeSplit), typeof(Reducer_Web_TradeUI), "DragItemCore", prefix: nameof(SplitInsteadOfDrag), // rva 0x41deef0
             consequence: "dragging an item in the trade window");
-        var clicks = hooks.Patch(typeof(TradeSplit), typeof(Reducer_Web_TradeUI), "ClickItemCore", prefix: nameof(SplitInsteadOfClick), // rva 0x2c562e0
+        var clicks = hooks.Patch(typeof(TradeSplit), typeof(Reducer_Web_TradeUI), "ClickItemCore", prefix: nameof(SplitInsteadOfClick), // rva 0x41d9580
             consequence: "clicking an item in the trade window");
 
         if (drags) log("a drag with Shift or Ctrl splits a stack anywhere in the trade window, and the units land where they are dropped");
@@ -55,11 +55,11 @@ internal static class TradeSplit
     /// </summary>
     public static void Tick(float now)
     {
-        if (_offer is null && Recounts.Count == 0 && _join is null) return;
+        if (Offers.Count == 0 && Recounts.Count == 0 && _join is null) return;
 
         if (OpenTrade() is not { } trade)
         {
-            _offer = null;
+            Offers.Clear();
             Recounts.Clear();
             _join = null;
 
@@ -68,7 +68,7 @@ internal static class TradeSplit
 
         if (_join is { } join) TickJoin(trade, join.Wait, join.Request, now);
         if (Recounts.Count > 0) TickRecount(trade, Recounts[0], now);
-        if (_offer is { } offer) TickOffer(trade, offer, now);
+        if (Offers.Count > 0) TickOffer(trade, Offers[0], now);
     }
 
     /// <summary>
@@ -153,6 +153,7 @@ internal static class TradeSplit
         }
     }
 
+    /// <summary>Split-off stacks are offered one at a time, oldest first, so two quick splits both get offered.</summary>
     private static void TickOffer(State_Web_TradeUI trade, PendingOffer offer, float now)
     {
         switch (TradeOffers.Next(offer, now, IsInBag(trade, offer.StackId), TradeOffers.IsOffered(trade.GiveJson, offer.StackId)))
@@ -160,18 +161,18 @@ internal static class TradeSplit
             case OfferStep.Wait:
                 break;
             case OfferStep.Send:
-                _offer = offer with { SentAt = now };
+                Offers[0] = offer with { SentAt = now };
                 Send(offer);
                 break;
             case OfferStep.Done:
-                _offer = null;
+                Offers.RemoveAt(0);
                 break;
             case OfferStep.Rejoin:
-                _offer = null;
+                Offers.RemoveAt(0);
                 Rejoin(offer, trade.GiveJson);
                 break;
             case OfferStep.GiveUp:
-                _offer = null;
+                Offers.RemoveAt(0);
                 _log("the trade window never showed a split-off stack, so it stays in the bag unoffered");
                 break;
             default:
@@ -235,7 +236,7 @@ internal static class TradeSplit
     /// <summary>The mod's own offer and recount come back through these hooks, perhaps with the keys still held, and must reach the game as they are.</summary>
     private static bool IsOwnMove(long stackId)
     {
-        if (_offer?.StackId == stackId || _join?.Wait.StackId == stackId) return true;
+        if (Offers.Exists(offer => offer.StackId == stackId) || _join?.Wait.StackId == stackId) return true;
 
         if (_recountSent is not { } sent || sent.StackId != stackId) return false;
 
@@ -321,7 +322,7 @@ internal static class TradeSplit
 
     private static Action<long> OfferThen(long sourceId, OfferTarget target, Cell? sourceOfferedAt) => landedId =>
     {
-        _offer = new PendingOffer(landedId, sourceId, target, SplitTicker.Now);
+        Offers.Add(new PendingOffer(landedId, sourceId, target, SplitTicker.Now));
 
         if (sourceOfferedAt is { } at) Recounts.Add(new PendingTakeBack(landedId, sourceId, at, SplitTicker.Now));
     };

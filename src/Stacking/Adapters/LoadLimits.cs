@@ -25,7 +25,7 @@ internal static class LoadLimits
     {
         try
         {
-            StackTicker.Writer?.WriteNow();
+            StackTicker.Writer?.WriteBeforeLoad();
         }
         catch (Exception ex)
         {

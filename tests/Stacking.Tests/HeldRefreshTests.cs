@@ -50,18 +50,6 @@ public class HeldRefreshTests
     }
 
     [Fact]
-    public void a_refresh_the_game_sends_right_after_is_not_sent_twice()
-    {
-        var refresh = new HeldRefresh();
-
-        refresh.Hold();
-        refresh.Pass();
-
-        Assert.False(refresh.Release(isSentNext: true));
-        Assert.False(refresh.IsAsked);
-    }
-
-    [Fact]
     public void a_hold_with_nothing_asked_sends_nothing()
     {
         var refresh = new HeldRefresh();

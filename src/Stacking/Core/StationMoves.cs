@@ -31,7 +31,7 @@ public interface IStationStore
     /// <summary>Where the item is now. Never throws: a read that fails is Unreadable.</summary>
     ItemLookup Find(long itemId);
 
-    /// <summary>Whether a container is a cooking or crafting station that holds this mod's stacks to one unit a slot.</summary>
+    /// <summary>Whether a container is a cooking station that holds this mod's stacks to one unit a slot.</summary>
     bool IsStation(long ownerId);
 
     /// <summary>Every stack in a container, by id, with its count.</summary>
@@ -105,7 +105,7 @@ public sealed record StationReport(StationOutcome Outcome, IReadOnlyList<string>
 }
 
 /// <summary>
-/// The steps that keep a stack of an item this mod made stackable out of a cooking or crafting station, so that a
+/// The steps that keep a stack of an item this mod made stackable out of a cooking station, so that a
 /// station never holds more than one unit of it in a slot and no unit is ever made or lost on the way. Each step is
 /// checked by reading the item again, and a step that did not land is put right before the next one runs. When the
 /// item cannot be read at all the steps stop where they are: guessing its count could only make or lose units.

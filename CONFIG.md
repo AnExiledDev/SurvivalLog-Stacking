@@ -52,7 +52,7 @@ A cook that was started with this on and finishes after you turn it off finishes
 | --- | --- | --- |
 | `Enabled` | `true` | Hold Shift while you drop a stack to move half, Ctrl to move one, or Ctrl+Shift to choose how many. A right-click with the same keys splits the stack onto the nearest free spot in the same bag or storage. `false` makes drags and right-clicks work like they do without the mod. |
 
-Turning splitting off doesn't change the station rule, so a stack moved into a cooking or crafting station still puts in one item. A Ctrl-click still doesn't open item details either, whether splitting is on or off.
+Turning splitting off doesn't change the station rule, so a stack moved into a cooking station still puts in one item. A Ctrl-click still doesn't open item details either, whether splitting is on or off.
 
 ## Organize
 

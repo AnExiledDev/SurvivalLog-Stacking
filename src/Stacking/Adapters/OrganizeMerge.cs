@@ -110,7 +110,7 @@ internal static class OrganizeMerge
         var config = GameSingleton.Existing<ConfigManager>();
         var nowHours = StackGuard.NowHours();
 
-        return OrganizeMerges.Plan(stacks, configId => config?.Get_Config_Item(configId)?.StackLimit ?? 0,
+        return OrganizeMerges.Plan(stacks, configId => StackGuard.JoinLimit(configId, config?.Get_Config_Item(configId)?.StackLimit ?? 0),
             (into, from) => CanJoin(byId[into.Id], byId[from.Id], nowHours));
     }
 

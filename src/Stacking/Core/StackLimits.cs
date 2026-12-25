@@ -6,15 +6,19 @@ namespace Stacking.Core;
 
 /// <summary>
 /// One item as the game's tables define it: its own stack limit, how many uses one item holds, its shelf life,
-/// which is 0 or below for an item that never spoils, and whether a cooking recipe makes it.
+/// which is 0 or below for an item that never spoils, and whether a cooking recipe makes it. RotsInto is what it
+/// turns into once it spoils.
 /// </summary>
-public readonly record struct ItemRow(int Id, int Category, int StackLimit, int Uses, int Life = 1, bool IsCooked = false, bool IsUsable = false);
+public readonly record struct ItemRow(int Id, int Category, int StackLimit, int Uses, int Life = 1, bool IsCooked = false, bool IsUsable = false, IReadOnlyList<int>? RotsInto = null);
 
 /// <summary>The four dishes one cooking recipe can make, by how well the cook went; 0 where a tier makes nothing.</summary>
 public readonly record struct RecipeOutputs(int Perfect, int Good, int Normal, int Fail);
 
-/// <summary>The limit to write per item id, and which of those items the game never stacked before.</summary>
-public sealed record StackPlan(IReadOnlyDictionary<int, int> Limits, IReadOnlySet<int> NewlyStackable);
+/// <summary>
+/// The limit to write per item id, and which of those items the game never stacked before. NoJoins holds items the
+/// player did not ask to stack, whose limit is raised only so the game uses up the stacks there are one unit at a time.
+/// </summary>
+public sealed record StackPlan(IReadOnlyDictionary<int, int> Limits, IReadOnlySet<int> NewlyStackable, IReadOnlySet<int> NoJoins);
 
 public static class StackLimits
 {
@@ -38,8 +42,7 @@ public static class StackLimits
 
     /// <summary>
     /// Items the game never stacks, since its own limit for them is 1. Any stack of them was made by this mod, one left
-    /// over after a limit was lowered included, so the bench's unit fill and the station rule handle all of them,
-    /// whatever the limits are now.
+    /// over after a limit was lowered included, so the station rule handles all of them, whatever the limits are now.
     /// </summary>
     public static IReadOnlySet<int> GameSingles(IEnumerable<ItemRow> gameRows) =>
         gameRows.Where(row => row.StackLimit <= 1).Select(row => row.Id).ToHashSet();
@@ -47,15 +50,21 @@ public static class StackLimits
     /// <summary>
     /// Raises each item to its category's limit. An item the game never stacked is only raised when the freshness
     /// guard is in place, because the game's stack search ignores freshness and would merge old food into new.
+    /// <paramref name="leftovers"/> are the items the loaded game still holds a stack of, whatever their limit is now.
     /// </summary>
-    public static StackPlan Plan(IEnumerable<ItemRow> gameRows, IReadOnlyDictionary<int, int> wantedByCategory, bool canGuardFreshness)
+    public static StackPlan Plan(IReadOnlyCollection<ItemRow> gameRows, IReadOnlyDictionary<int, int> wantedByCategory, bool canGuardFreshness, IReadOnlySet<int>? leftovers = null)
     {
         var limits = new Dictionary<int, int>();
         var newlyStackable = new HashSet<int>();
+        var noJoins = new HashSet<int>();
+        var keepTheirLimit = gameRows.Where(KeepsItsLimit).Select(row => row.Id).ToHashSet();
 
         foreach (var row in gameRows)
         {
-            if (KeepsItsLimit(row) || !wantedByCategory.TryGetValue(row.Category, out var wanted) || wanted <= row.StackLimit) continue;
+            // A stack that spoils becomes a stack of what it rots into, so that has to be able to stack too.
+            if (keepTheirLimit.Contains(row.Id) || RotsInto(row).Any(keepTheirLimit.Contains)) continue;
+
+            if ( !wantedByCategory.TryGetValue(row.Category, out var wanted) || wanted <= row.StackLimit) continue;
 
             var isNew = row.StackLimit <= 1;
 
@@ -66,8 +75,62 @@ public static class StackLimits
             if (isNew) newlyStackable.Add(row.Id);
         }
 
-        return new StackPlan(limits, newlyStackable);
+        if (canGuardFreshness)
+        {
+            KeepLeftoversUsable(gameRows, limits, noJoins, leftovers ?? new HashSet<int>());
+            KeepRottenStacksUsable(gameRows, limits, noJoins);
+        }
+
+        return new StackPlan(limits, newlyStackable, noJoins);
     }
+
+    /// <summary>
+    /// At a limit of 1 the game takes a use from the whole stack instead of one unit, so eating from a stack left over
+    /// from a higher limit costs nothing. A limit of 2 has it take units.
+    /// </summary>
+    private static void KeepLeftoversUsable(IEnumerable<ItemRow> gameRows, Dictionary<int, int> limits, HashSet<int> noJoins, IReadOnlySet<int> leftovers)
+    {
+        foreach (var row in gameRows)
+        {
+            if (row.StackLimit > 1 || KeepsItsLimit(row) || limits.ContainsKey(row.Id) || !leftovers.Contains(row.Id)) continue;
+
+            limits[row.Id] = 2;
+            noJoins.Add(row.Id);
+        }
+    }
+
+    /// <summary>
+    /// A stack that spoils turns into one stack of what it rots into, however many that is. An item that would stay at
+    /// a limit of 1 gets the highest limit of anything that rots into it, so that stack is used by the unit and stays
+    /// whole when the save loads. Runs until nothing changes, since what something rots into can rot again.
+    /// </summary>
+    private static void KeepRottenStacksUsable(IReadOnlyCollection<ItemRow> gameRows, Dictionary<int, int> limits, HashSet<int> noJoins)
+    {
+        var singles = GameSingles(gameRows).Where(id => !limits.ContainsKey(id) || noJoins.Contains(id)).ToHashSet();
+        bool hasChanged;
+
+        do
+        {
+            hasChanged = false;
+
+            foreach (var row in gameRows)
+            {
+                if (!limits.TryGetValue(row.Id, out var limit)) continue;
+
+                foreach (var product in RotsInto(row).Where(singles.Contains))
+                {
+                    if (limits.TryGetValue(product, out var current) && current >= limit) continue;
+
+                    limits[product] = limit;
+                    noJoins.Add(product);
+                    hasChanged = true;
+                }
+            }
+        }
+        while (hasChanged);
+    }
+
+    private static IReadOnlyList<int> RotsInto(ItemRow row) => row.RotsInto ?? Array.Empty<int>();
 
     /// <summary>
     /// The items the freshness guard watches while a new plan's limits are being written, a few at a time: those raised

@@ -106,9 +106,9 @@
       "text": "나누기에 실패해 아무것도 옮기지 않았습니다. BepInEx/stacking.log를 확인하세요"
     },
     "Stacking.about.Description": {
-      "en": "Raise the stack limit for each item category without fresh food merging into old food. Cooking and crafting count every item in a stack, a stack never goes whole into a cooking or crafting station, and you can split stacks with Shift, Ctrl or a panel that asks how many.",
-      "zh": "按物品类别提高堆叠上限，新鲜食物不会和旧食物混在一起。烹饪和制作按堆叠里的每一件计数，整堆物品不会放进烹饪或制作家具，还可以按住 Shift、Ctrl 或用询问数量的面板拆分堆叠。",
-      "text": "아이템 종류마다 묶음 한도를 올리고, 신선한 음식이 오래된 음식과 섞이지 않게 합니다. 요리와 제작은 묶음 안의 아이템을 하나하나 세고, 묶음 전체가 요리나 제작 시설에 들어가지 않으며, Shift, Ctrl이나 개수를 묻는 창으로 묶음을 나눌 수 있습니다."
+      "en": "Raise the stack limit for each item category without fresh food merging into old food. Cooking counts every item in a stack, a stack never goes whole into a cooking station, and you can split stacks with Shift, Ctrl or a panel that asks how many.",
+      "zh": "按物品类别提高堆叠上限，新鲜食物不会和旧食物混在一起。烹饪按堆叠里的每一件计数，整堆物品不会放进烹饪家具，还可以按住 Shift、Ctrl 或用询问数量的面板拆分堆叠。",
+      "text": "아이템 종류마다 묶음 한도를 올리고, 신선한 음식이 오래된 음식과 섞이지 않게 합니다. 요리는 묶음 안의 아이템을 하나하나 세고, 묶음 전체가 요리 시설에 들어가지 않으며, Shift, Ctrl이나 개수를 묻는 창으로 묶음을 나눌 수 있습니다."
     },
     "Stacking.config.StackLimits.Global": {
       "en": "One stack size for Food, Meds, Household, Materials, Seeds, Fertilizer, Fuel, Plants, Throwables and Renovation Materials at once. A category you set to a number above 0 uses its own number instead. Tools, books, furniture and other one-off items only change through their own setting. Default 0, which changes nothing, highest 999.",

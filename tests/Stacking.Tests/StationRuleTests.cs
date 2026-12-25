@@ -87,11 +87,14 @@ public class StationRuleTests
         Assert.Equal(StationEntry.Default, ClickEntry(isWithinOneBag: isWithinOneBag, count: count, hasOwnWeight: hasOwnWeight));
     }
 
+    /// <summary>A stack of robot modules, game carts or items in the compressor was used up by one use.</summary>
     [Theory]
-    [InlineData(5, false, false, true)]
-    [InlineData(1, false, false, false)]
-    [InlineData(5, true, false, false)]
-    [InlineData(5, false, true, false)]
-    public void Only_a_stack_of_an_item_the_game_stacks_can_be_split_for_a_recipe(int count, bool isGameSingle, bool hasOwnWeight, bool expected) =>
-        Assert.Equal(expected, StationRule.IsSplittable(count, isGameSingle, hasOwnWeight));
+    [InlineData(true, 5, true)]
+    [InlineData(true, 2, true)]
+    [InlineData(true, 1, false)]
+    [InlineData(false, 5, false)]
+    public void Using_one_of_a_stack_the_game_never_makes_keeps_the_rest(bool isGameSingle, int count, bool keepsRest)
+    {
+        Assert.Equal(keepsRest, StationRule.KeepsRest(isGameSingle, count));
+    }
 }

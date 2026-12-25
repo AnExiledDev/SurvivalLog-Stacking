@@ -32,6 +32,11 @@ internal sealed class LimitWriter
     /// <summary>Each item's limit as the game first defined it, before this mod wrote over it.</summary>
     private readonly Dictionary<int, int> _gameLimits = new();
 
+    private readonly Dictionary<int, int[]> _singleProducts = new();
+
+    /// <summary>True while the write runs for a save about to load, when the stacks still in memory belong to the old game.</summary>
+    private bool _isLoading;
+
     /// <summary>The tables the last full write went to; null until one is done, and again once the limits change.</summary>
     private TableStamp? _lastStamp;
 
@@ -40,6 +45,9 @@ internal sealed class LimitWriter
     private TableStamp _jobStamp;
     private readonly Stopwatch _slice = new();
     private readonly Func<bool> _isSliceSpent;
+
+    /// <summary>True when the limits written were raised for stacks the loaded game holds, which the next save load must not see.</summary>
+    private bool _hasLeftovers;
 
     private bool _hasApplied;
     private bool _hasReportedWaiting;
@@ -129,9 +137,31 @@ internal sealed class LimitWriter
 
     /// <summary>
     /// Runs the whole write now, in this frame. The game reads the limits while a save loads and splits any stack above
-    /// them, so the write must be done by then, even when the player loads a save the moment the game starts.
+    /// them, so the write must be done by then, even when the player loads a save the moment the game starts. Limits
+    /// raised for stacks left over in the game being closed are taken back first, so the load splits those stacks.
     /// </summary>
-    public void WriteNow()
+    public void WriteBeforeLoad()
+    {
+        if (_hasLeftovers)
+        {
+            _hasLeftovers = false;
+            _lastStamp = null;
+            _job = null;
+        }
+
+        _isLoading = true;
+
+        try
+        {
+            WriteNow();
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+
+    private void WriteNow()
     {
         if (IsWriting) Continue();
         else Sweep();
@@ -198,7 +228,9 @@ internal sealed class LimitWriter
             yield return true;
         }
 
-        var plan = StackLimits.Plan(rows, _wantedByCategory, _canGuardFreshness);
+        var plan = StackLimits.Plan(rows, _wantedByCategory, _canGuardFreshness, _isLoading ? new HashSet<int>() : HeldStacks());
+
+        _hasLeftovers = plan.NoJoins.Count > 0;
 
         yield return true;
 
@@ -207,6 +239,7 @@ internal sealed class LimitWriter
         yield return true;
 
         StackGuard.NewlyStackable = StackLimits.GuardedWhileWriting(StackGuard.NewlyStackable, plan.NewlyStackable);
+        StackGuard.NoJoins = plan.NoJoins;
         StackGuard.NeverSpoils = neverSpoils;
         StackGuard.GameSingles = StackLimits.GameSingles(rows);
 
@@ -236,7 +269,42 @@ internal sealed class LimitWriter
 
         if (!_gameLimits.TryGetValue(id, out var gameLimit)) _gameLimits[id] = gameLimit = item._StackLimit_k__BackingField;
 
-        return new ItemRow(id, item._Category_k__BackingField, gameLimit, item._UseTimes_k__BackingField, item._Life_k__BackingField, cookedItems.Contains(id), !item._CantUse_k__BackingField);
+        return new ItemRow(id, item._Category_k__BackingField, gameLimit, item._UseTimes_k__BackingField, item._Life_k__BackingField, cookedItems.Contains(id), !item._CantUse_k__BackingField,
+            RotsInto: RotProducts(item));
+    }
+
+    /// <summary>Most items share one product, so the common lists are kept instead of made again for each of them.</summary>
+    private IReadOnlyList<int>? RotProducts(Config_Item item)
+    {
+        if (item._It_Rot_Product_Id_k__BackingField is not { Count: > 0 } products) return null;
+
+        if (products.Count == 1)
+        {
+            var id = products[0];
+
+            return _singleProducts.TryGetValue(id, out var single) ? single : _singleProducts[id] = new[] { id };
+        }
+
+        var all = new int[products.Count];
+
+        for (var i = 0; i < all.Length; i++) all[i] = products[i];
+
+        return all;
+    }
+
+    /// <summary>The items the loaded game holds a stack of. None before a save is loaded.</summary>
+    private static IReadOnlySet<int> HeldStacks()
+    {
+        var held = new HashSet<int>();
+
+        if (SplitScene.LiveItems()?.Cache is not { } cache) return held;
+
+        foreach (var item in cache.Values)
+        {
+            if (item != null && item.ItemCount > 1) held.Add(item.ItemConfigId);
+        }
+
+        return held;
     }
 
     private static bool Write(Config_Item item, int limit)

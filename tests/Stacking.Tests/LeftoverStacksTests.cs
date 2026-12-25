@@ -4,32 +4,13 @@ using Xunit;
 namespace Stacking.Tests;
 
 /// <summary>
-/// A stack made while a limit was raised stays a stack when the limit goes back down. The game's fill only takes whole
-/// items that fit what a recipe still needs, so a stack of 19 scrap metal never fills a need of 4. Those stacks still
-/// need the bench's unit fill and the station rule, whatever the limits are now.
+/// Stacks the player's limits no longer allow: made while a limit was higher, or left when a stack of food spoiled into
+/// something with a limit of 1. At a limit of 1 the game takes a use from the whole stack, so it never runs out.
 /// </summary>
 public class LeftoverStacksTests
 {
     private const int ScrapMetal = 20004;
     private const int Material = 9;
-    private const long Rack = 50;
-
-    private static readonly IReadOnlyDictionary<int, int> NoLimits = new Dictionary<int, int>();
-
-    [Fact]
-    public void A_stack_left_from_a_raised_limit_still_fills_a_recipe_one_unit_at_a_time()
-    {
-        var rows = new[] { new ItemRow(ScrapMetal, Material, StackLimit: 1, Uses: 0) };
-        var plan = StackLimits.Plan(rows, NoLimits, canGuardFreshness: true);
-        var singles = StackLimits.GameSingles(rows);
-        var stack = new PickCandidate(7, Rack, ScrapMetal, 19, IsCut: StationRule.UnitsToSendBack(19, singles.Contains(ScrapMetal), hasOwnWeight: false) > 0);
-
-        var fill = CraftingPick.Plan(new Dictionary<int, int> { [ScrapMetal] = 4 }, new[] { stack });
-
-        Assert.Empty(plan.NewlyStackable);
-        var filled = Assert.IsType<PickPlan.Filled>(fill);
-        Assert.Equal(new[] { new UnitTake(7, Rack, 4) }, filled.Units);
-    }
 
     [Fact]
     public void A_stack_left_from_a_raised_limit_goes_into_a_station_one_unit_at_a_time()
@@ -45,5 +26,87 @@ public class LeftoverStacksTests
         var singles = StackLimits.GameSingles(new[] { new ItemRow(1, Material, 1, 0), new ItemRow(2, Material, 0, 0), new ItemRow(3, Material, 10, 0) });
 
         Assert.Equal(new[] { 1, 2 }, singles.OrderBy(id => id));
+    }
+
+    private const int Bread = 2001;
+    private const int Compost = 15501;
+    private const int RottenMeat = 30052;
+    private const int Food = 1;
+    private const int Fertilizer = 11;
+
+    private static StackPlan Plan(ItemRow[] rows, Dictionary<int, int> wanted, params int[] leftovers) =>
+        StackLimits.Plan(rows, wanted, canGuardFreshness: true, leftovers.ToHashSet());
+
+    [Fact]
+    public void A_leftover_stack_is_used_by_the_unit_and_never_grows()
+    {
+        var plan = Plan([new ItemRow(Bread, Food, 1, 1)], [], Bread);
+
+        Assert.Equal(2, plan.Limits[Bread]);
+        Assert.Contains(Bread, plan.NoJoins);
+        Assert.DoesNotContain(Bread, plan.NewlyStackable);
+    }
+
+    [Fact]
+    public void An_item_with_no_stack_left_goes_back_to_the_games_limit()
+    {
+        var plan = Plan([new ItemRow(Bread, Food, 1, 1)], []);
+
+        Assert.Empty(plan.Limits);
+        Assert.Empty(plan.NoJoins);
+    }
+
+    [Fact]
+    public void A_held_stack_still_allowed_by_its_limit_is_no_leftover()
+    {
+        var plan = Plan([new ItemRow(Bread, Food, 1, 1)], new() { [Food] = 50 }, Bread);
+
+        Assert.Equal(50, plan.Limits[Bread]);
+        Assert.Empty(plan.NoJoins);
+    }
+
+    [Fact]
+    public void An_item_with_several_uses_keeps_its_limit_even_when_a_stack_is_held()
+    {
+        var plan = Plan([new ItemRow(Bread, Food, 1, Uses: 5)], [], Bread);
+
+        Assert.Empty(plan.Limits);
+    }
+
+    [Fact]
+    public void What_a_stack_rots_into_can_hold_that_stack_but_joins_nothing()
+    {
+        var plan = Plan([new ItemRow(Bread, Food, 1, 1, RotsInto: [Compost]), new ItemRow(Compost, Fertilizer, 1, 0)], new() { [Food] = 100 });
+
+        Assert.Equal(100, plan.Limits[Compost]);
+        Assert.Contains(Compost, plan.NoJoins);
+    }
+
+    [Fact]
+    public void What_a_stack_rots_into_keeps_the_players_own_limit()
+    {
+        var plan = Plan([new ItemRow(Bread, Food, 1, 1, RotsInto: [Compost]), new ItemRow(Compost, Fertilizer, 1, 0)], new() { [Food] = 100, [Fertilizer] = 20 });
+
+        Assert.Equal(20, plan.Limits[Compost]);
+        Assert.Empty(plan.NoJoins);
+    }
+
+    [Fact]
+    public void Something_that_rots_twice_raises_both_products()
+    {
+        // The compost comes first, so one pass over the rows is not enough.
+        var plan = Plan([new ItemRow(Compost, Fertilizer, 1, 0), new ItemRow(RottenMeat, 3, 1, 1, RotsInto: [Compost]), new ItemRow(Bread, Food, 1, 1, RotsInto: [RottenMeat])],
+            new() { [Food] = 100 });
+
+        Assert.Equal(100, plan.Limits[RottenMeat]);
+        Assert.Equal(100, plan.Limits[Compost]);
+    }
+
+    [Fact]
+    public void Food_that_rots_into_something_with_several_uses_is_not_raised()
+    {
+        var plan = Plan([new ItemRow(Bread, Food, 1, 1, RotsInto: [RottenMeat]), new ItemRow(RottenMeat, Food, 1, Uses: 3)], new() { [Food] = 100 });
+
+        Assert.Empty(plan.Limits);
     }
 }

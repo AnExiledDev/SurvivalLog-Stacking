@@ -10,8 +10,8 @@ namespace Stacking.Adapters;
 /// Gives each item left in a stack of bait or drink ingredients the use the game took when it used one of them
 /// (<see cref="SingleUses"/>). The trap's bait and the bar counter's ingredients are the two places the game uses up
 /// items it never stacks by their uses; a save an earlier version left such stacks in is put right when it loads.
-/// Both new targets were checked in the asm of game build 1.2.24330: ConsumeOneBaitPortion (rva 0x3614dc0) and
-/// ConsumeUseTimesByConfigId (rva 0x33a6140) have no relative jump or call in their first 14 bytes. Static because
+/// Both new targets were checked in the asm of game build 1.2.25264: ConsumeOneBaitPortion (rva 0x3912b50) and
+/// ConsumeUseTimesByConfigId (rva 0x365ce00) have no relative jump or call in their first 14 bytes. Static because
 /// Harmony patches are.
 /// </summary>
 internal static class SingleUseStacks
