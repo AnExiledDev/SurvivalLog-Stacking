@@ -1,3 +1,5 @@
+using System;
+
 namespace Stacking.Core;
 
 /// <summary>What happens when a stack goes into a cooking station.</summary>
@@ -28,6 +30,14 @@ public static class StationRule
     /// </summary>
     public static StationEntry ClickEntry(bool isIntoFeeder, bool isWithinOneBag, int count, bool hasOwnWeight) =>
         isIntoFeeder && !isWithinOneBag && count > 1 && !hasOwnWeight ? StationEntry.OneUnit : StationEntry.Default;
+
+    /// <summary>
+    /// True when an item may not join the stack the game found. A craft ends by using up every stack it started
+    /// with, whole, so whatever joins one of those is lost, items the game stacks itself included. In a station only
+    /// the items this mod made stackable start a slot of their own. The station is looked at last, since it costs most.
+    /// </summary>
+    public static bool StartsOwnSlot(bool isStackBeingCrafted, bool isNewlyStackable, Func<bool> isStation) =>
+        isStackBeingCrafted || (isNewlyStackable && isStation());
 
     /// <summary>
     /// The game uses up the whole item when it takes one it never stacks, so a stack of such items gives up one unit

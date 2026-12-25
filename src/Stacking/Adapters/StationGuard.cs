@@ -296,15 +296,18 @@ internal static class StationGuard
 
     /// <summary>
     /// A unit added to a station starts its own slot, so two eggs put in one at a time take two slots. The compressor
-    /// bin is held to it too: the compressor counts each slot as one item.
+    /// bin is held to it too: the compressor counts each slot as one item. Nothing joins a stack a running craft is
+    /// about to use up.
     /// </summary>
     private static void NoStackInStation(ItemManager __instance, long ownerId, int itemConfigId, ref ItemData? __result)
     {
-        if (__result == null || !StackGuard.NewlyStackable.Contains(itemConfigId)) return;
+        if (__result is not { } stack) return;
 
         try
         {
-            if (Stations.IsStation(__instance, ownerId) || Furniture.IsCompressorBinOwner(ownerId)) __result = null;
+            var isBeingCrafted = GameSingleton.Existing<BattleLogicWorld>()?._ToolTableManager?.IsItemBeingMade(stack.InstanceId) == true;
+
+            if (StationRule.StartsOwnSlot(isBeingCrafted, StackGuard.NewlyStackable.Contains(itemConfigId), () => Stations.IsStation(__instance, ownerId) || Furniture.IsCompressorBinOwner(ownerId))) __result = null;
         }
         catch (Exception ex)
         {

@@ -1,6 +1,7 @@
 // Stacking's drop watcher for the station views and the trade window. Runs in Root.html, the document every game page iframe sits in.
-// The station pages share one bag script, which puts back a stack let go over another item without telling the game,
-// so a drop onto a matching stack never reached the plugin there. This hears each station page's mouse-up before
+// The station pages share one bag script. When it finds no move for a stack let go over another item, it puts the
+// stack back without telling the game, so many drops onto a matching stack never reached the plugin there. This
+// hears each station page's mouse-up before
 // that script does and, when a dragged item is let go over another item in a bag grid, says
 // "slmod|stacking|onto|<dragged id>|<id under it>" through vuplex.postMessage. It changes nothing on the page; the
 // plugin checks the keys held and decides whether anything splits. Every few seconds the plugin checks for

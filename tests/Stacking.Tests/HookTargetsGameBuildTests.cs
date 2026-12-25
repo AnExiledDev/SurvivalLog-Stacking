@@ -20,6 +20,11 @@ public class HookTargetsGameBuildTests
     [InlineData("DropItemManager", "CutGroundItem", "dropInstanceId")]
     [InlineData("Reducer_Web_ToolTable", "VerifyWorkbenchExactlyHolds", "filledItemIds")]
     [InlineData("ItemManager", "LoadItemsFromSave", null)]
+    [InlineData("ItemManager", "FindStackableItem", "ownerId")]
+    [InlineData("ItemManager", "OnQuickMoveItem", null)]
+    [InlineData("ItemManager", "ExecuteSwap", "dragId")]
+    [InlineData("Reducer_Web_TradeUI", "DragItemCore", null)]
+    [InlineData("Reducer_Web_TradeUI", "ClickItemCore", null)]
     public void The_game_still_has_the_method_with_the_parameter_the_hook_reads(string type, string method, string? parameter)
     {
         using var file = File.OpenRead(Path.Combine(Above("game-ref"), "BepInEx", "interop", "HotUpdate.dll"));

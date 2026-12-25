@@ -67,6 +67,9 @@ internal sealed class LimitWriter
     /// <summary>True once a full write of the current limits is done; the ticker then stops sweeping until the limits change.</summary>
     public bool IsWritten => _job == null && _lastStamp != null;
 
+    /// <summary>True when the next sweep should not wait its turn: a loaded stack could be used for free until then.</summary>
+    public bool IsDue { get; private set; }
+
     /// <summary>
     /// Set on the main thread, where the sweep runs. The next sweep writes them and reports them in full; a write in
     /// progress stops, since it was planned for the old limits.
@@ -82,6 +85,8 @@ internal sealed class LimitWriter
     /// <summary>Starts a full write once the tables are loaded, unless the current limits are already written, and runs its first slice.</summary>
     public void Sweep()
     {
+        IsDue = false;
+
         if (IsWritten || !TryTables(out var config, out var table)) return;
 
         var stamp = Stamp(config, table);
@@ -164,7 +169,7 @@ internal sealed class LimitWriter
 
     /// <summary>
     /// A stack the load left above a limit of 1 needs the same help as one left over when a limit is lowered, so the
-    /// next sweep writes the limits again with the loaded stacks in view.
+    /// next frame writes the limits again with the loaded stacks in view.
     /// </summary>
     public void CheckAfterLoad(ItemManager items)
     {
@@ -173,6 +178,7 @@ internal sealed class LimitWriter
         if (!StackLimits.HasLeftovers(HeldStacks(items), StackGuard.GameSingles, id => config.Get_Config_Item(id)?._StackLimit_k__BackingField ?? 0)) return;
 
         _lastStamp = null;
+        IsDue = true;
     }
 
     private void WriteNow()

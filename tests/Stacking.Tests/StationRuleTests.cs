@@ -48,6 +48,28 @@ public class StationRuleTests
         Assert.Equal(StationEntry.Default, Entry(isIntoStation: false));
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Nothing_joins_a_stack_a_running_craft_will_use_up(bool isNewlyStackable)
+    {
+        Assert.True(StationRule.StartsOwnSlot(isStackBeingCrafted: true, isNewlyStackable, isStation: () => false));
+    }
+
+    [Fact]
+    public void An_item_only_the_mod_stacks_starts_its_own_slot_in_a_station()
+    {
+        Assert.True(StationRule.StartsOwnSlot(isStackBeingCrafted: false, isNewlyStackable: true, isStation: () => true));
+    }
+
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public void Any_other_item_may_join_the_stack_the_game_picked(bool isNewlyStackable, bool isStation)
+    {
+        Assert.False(StationRule.StartsOwnSlot(isStackBeingCrafted: false, isNewlyStackable, () => isStation));
+    }
+
     [Fact]
     public void A_stack_a_whole_bag_move_left_in_a_station_sends_all_but_one_back()
     {

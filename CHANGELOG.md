@@ -5,6 +5,7 @@
 - Made for Survival Log 1.2.25264.
 - Changed: crafting now leaves the materials to the game, which counts every item in a stack and takes only what the recipe needs. Before, the mod put them on the bench one per slot, and a big recipe could run out of room.
 - Changed: at the crafting table, a right-click, a Shift+click or a drag puts one item on the bench.
+- Changed: the recipe list counts locked stacks again, because the game does. Crafting still never takes from them.
 - Changed: animals that leave a carcass with several uses no longer stack.
 - Fixed: putting a robot module in a robot, a game cart in the TV or an item in the compressor used up the whole stack. Now it takes one.
 - Fixed: a Shift or Ctrl drop onto a matching stack in a station window could split twice.
@@ -14,6 +15,8 @@
 - Fixed: putting the same item in the compressor twice made one stack, and the compressor counted it as one item.
 - Fixed: a Ctrl+Shift drop onto an offered stack in the trade window didn't update the offer.
 - Fixed: when one item from a locked stack goes into a station, the rest stays locked.
+- Fixed: an item added to the crafting table during a craft could join a stack there and get used up with it.
+- Fixed: after you loaded a save, a stack above its limit could be used for free for up to 5 seconds.
 - Fixed: two quick splits in the trade window could lose track of the first one.
 
 ## 0.8.19

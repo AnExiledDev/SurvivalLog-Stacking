@@ -44,7 +44,7 @@ public sealed class StackTicker : MonoBehaviour
 
         if (!isWriting)
         {
-            if (_clock.ElapsedMilliseconds < _nextSweepAtMs) return;
+            if (!Writer.IsDue && _clock.ElapsedMilliseconds < _nextSweepAtMs) return;
 
             _nextSweepAtMs = _clock.ElapsedMilliseconds + SweepMilliseconds;
         }

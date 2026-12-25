@@ -38,7 +38,7 @@ internal static class TradeSplit
         _hooks = hooks;
         _log = log;
 
-        // Both save registers and reserve stack (24 and 18 bytes) before their first compare and jump, so neither has
+        // Both save registers and reserve stack (21 and 18 bytes) before their first compare and jump, so neither has
         // a relative jump or call in its first 14 bytes (Dobby rule).
         var drags = hooks.Patch(typeof(TradeSplit), typeof(Reducer_Web_TradeUI), "DragItemCore", prefix: nameof(SplitInsteadOfDrag), // rva 0x41deef0
             consequence: "dragging an item in the trade window");
@@ -55,13 +55,14 @@ internal static class TradeSplit
     /// </summary>
     public static void Tick(float now)
     {
-        if (Offers.Count == 0 && Recounts.Count == 0 && _join is null) return;
+        if (Offers.Count == 0 && Recounts.Count == 0 && _join is null && _recountSent is null) return;
 
         if (OpenTrade() is not { } trade)
         {
             Offers.Clear();
             Recounts.Clear();
             _join = null;
+            _recountSent = null;
 
             return;
         }
