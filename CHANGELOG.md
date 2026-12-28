@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.21
+
+- Made for Survival Log 1.2.25264.
+- Fixed: if the mod hit an error while the "Split stack" panel was open, the game could stop taking your keys and clicks until you quit. Now Esc still closes the panel, and the panel still closes on its own after 2 minutes.
+
 ## 0.8.20
 
 - Made for Survival Log 1.2.25264.

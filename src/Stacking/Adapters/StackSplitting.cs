@@ -21,6 +21,22 @@ internal static class StackSplitting
     private static DropWatch? _drops;
     private static int _unknownAnswers;
 
+    /// <summary>
+    /// The picker's own step gives the game back its keys and clicks (on Esc, on the backpack closing, or when the
+    /// picker gives up), so it gets a step of its own and runs even when a step before it fails.
+    /// </summary>
+    private static readonly Action<float>[] Steps = new Action<float>[]
+    {
+        CloseWithBackpack,
+        ExpireRightClick,
+        WatchRightClick,
+        HearPage,
+        TickPicker,
+        TickDrops,
+        TickTrade,
+        RunRequests,
+    };
+
     /// <summary>True when drops can be split; the ticker only needs adding then.</summary>
     public static bool Apply(PatchKit hooks, Action<string> log, Action<string> logFileOnly)
     {
@@ -53,24 +69,37 @@ internal static class StackSplitting
     {
         if (_picker == null || _executor == null) return;
 
-        if (SplitHooks.TakeBackpackClosed())
-        {
-            _picker.Close();
-            RightClickSplit.Closed();
-        }
+        FrameSteps.RunAll(now, Steps);
+    }
 
-        RightClickSplit.Expire();
-        RightClickSplit.Watch();
+    private static void CloseWithBackpack(float now)
+    {
+        if (!SplitHooks.TakeBackpackClosed()) return;
 
+        _picker?.Close();
+        RightClickSplit.Closed();
+    }
+
+    private static void ExpireRightClick(float now) => RightClickSplit.Expire();
+
+    private static void WatchRightClick(float now) => RightClickSplit.Watch();
+
+    private static void HearPage(float now)
+    {
         while (PickerHooks.TryTakeAnswer(out var answer)) Answer(answer, now);
+    }
 
-        _picker.Tick(now);
-        _drops?.Tick(now);
-        TradeSplit.Tick(now);
+    private static void TickPicker(float now) => _picker?.Tick(now);
 
+    private static void TickDrops(float now) => _drops?.Tick(now);
+
+    private static void TickTrade(float now) => TradeSplit.Tick(now);
+
+    private static void RunRequests(float now)
+    {
         while (SplitHooks.TryTakeRequest(out var request))
         {
-            if (request != null) _executor.Run(request, chosenUnits: null, now);
+            if (request != null) _executor?.Run(request, chosenUnits: null, now);
         }
     }
 
