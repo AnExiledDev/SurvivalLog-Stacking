@@ -62,6 +62,20 @@ public class PickerStackTests
         Assert.True(page.Bool("one('sls-ic').hidden"));
     }
 
+    [Fact]
+    public void A_picture_that_will_not_load_shows_no_empty_frame_the_next_time_either()
+    {
+        const string Stack = "{name:'Carrot',icon:'Res/Food/gone.png',count:20}";
+        var page = new Page();
+        page.Run("broken.push('Res/Food/gone.png')");
+
+        page.Run($"__slstacking.open(7, 19, 10, {Words}, {Stack})");
+        Assert.True(page.Bool("one('sls-ic').hidden"));
+
+        page.Run($"press('cancel'); __slstacking.open(8, 19, 10, {Words}, {Stack})");
+        Assert.True(page.Bool("one('sls-ic').hidden"));
+    }
+
     private static Page Open(int max, int suggested, string stack = "{name:'Carrot',icon:'Res/Food/carrot.png',count:20}")
     {
         var page = new Page();

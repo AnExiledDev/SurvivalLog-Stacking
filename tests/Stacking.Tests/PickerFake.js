@@ -2,6 +2,9 @@
 // records the panels handed to it.
 var window = this;
 
+// Pictures that will not load.
+var broken = [];
+
 function setTimeout() { return 1; }
 function clearTimeout() {}
 
@@ -45,6 +48,19 @@ class FakeEl {
   setAttribute(name, value) { this.attributes[name] = String(value); }
 
   getAttribute(name) { return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null; }
+
+  removeAttribute(name) { delete this.attributes[name]; }
+
+  get src() { return this.getAttribute('src') || ''; }
+
+  // A picture that failed says so once: giving it the same address again tells nobody.
+  set src(address) {
+    if (this.src === address) return;
+
+    this.setAttribute('src', address);
+
+    if (broken.indexOf(address) >= 0) (this.listeners.error || []).forEach(function (fn) { fn(); });
+  }
 
   addEventListener(type, fn) { (this.listeners[type] = this.listeners[type] || []).push(fn); }
 
