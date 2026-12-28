@@ -12,8 +12,11 @@ namespace Stacking.Tests;
 public class StackSearchGameBuildTests
 {
     [Theory]
+    [InlineData("__c__DisplayClass104_0", "ExecuteMoveBag", "item")]
+    [InlineData("__c__DisplayClass97_0", "TryQuickMoveItem", "item")]
     [InlineData("__c__DisplayClass151_1", "CanBagAcceptStacks", "target")]
-    [InlineData("__c__DisplayClass462_0", "TrySplitStackTo", "src")]
+    [InlineData("__c__DisplayClass161_0", "HasPlaceFor", "item")]
+    [InlineData("__c__DisplayClass472_0", "TrySplitStackTo", "src")]
     public void The_check_the_game_makes_there_still_holds_the_item_the_mod_reads(string closure, string method, string item)
     {
         using var file = File.OpenRead(HotUpdate());

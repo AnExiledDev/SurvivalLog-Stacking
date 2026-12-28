@@ -223,7 +223,7 @@ internal static class StackGuard
     }
 
     /// <summary>
-    /// Moving an item hands the game a check that closes over the item itself (moving a whole bag, moving one item, asking whether a bag has room, cutting a stack); any
+    /// Moving an item hands the game a check that closes over the item itself (moving a whole bag, moving one item, asking whether a bag has room for one item or several, cutting a stack); any
     /// other add was remembered from its arguments.
     /// </summary>
     private static Freshness? Incoming(ItemPredicate? gameCheck)
@@ -232,7 +232,8 @@ internal static class StackGuard
         var moving = closure?.TryCast<ItemManager.__c__DisplayClass104_0>()?.item
                      ?? closure?.TryCast<ItemManager.__c__DisplayClass97_0>()?.item
                      ?? closure?.TryCast<ItemManager.__c__DisplayClass151_1>()?.target
-                     ?? closure?.TryCast<ItemManager.__c__DisplayClass462_0>()?.src;
+                     ?? closure?.TryCast<ItemManager.__c__DisplayClass161_0>()?.item
+                     ?? closure?.TryCast<ItemManager.__c__DisplayClass472_0>()?.src;
 
         return moving != null ? Read(moving) : _adding;
     }

@@ -89,7 +89,7 @@ Every failure is written to `BepInEx\stacking.log`, including any item that coul
 
 ## Requirements
 
-- Survival Log 1.2.25264. It was built for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.3.25706. It was built for this version, so a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 - Don't use it with BaseButler. Both change stack limits and they will fight, so remove BaseButler before installing this.
@@ -127,7 +127,7 @@ A config file you already have keeps its saved numbers, so an update never chang
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for a line starting `===== Stacking 0.8.22 started`. A line starting `stack limits:` lists the limits in use, for example `Food 20, Drug 10, DailyNecessities 10, Material 99, Seed 99, ...`, and shows up again each time you change one. The lines after it say which parts of the mod started. Any part that couldn't start is named there, along with what works the way the game normally does instead.
+Check `BepInEx\LogOutput.log` for a line starting `===== Stacking 0.8.23 started`. A line starting `stack limits:` lists the limits in use, for example `Food 20, Drug 10, DailyNecessities 10, Material 99, Seed 99, ...`, and shows up again each time you change one. The lines after it say which parts of the mod started. Any part that couldn't start is named there, along with what works the way the game normally does instead.
 
 The same lines, plus every split, every station move and every failure, are in `BepInEx\stacking.log`, which survives restarts. When that file passes 1 MB, it is renamed `stacking.log.1` and a new one starts.
 

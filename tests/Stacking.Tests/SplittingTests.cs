@@ -476,6 +476,14 @@ public class StackMatchTests
         Assert.Equal(StackMatch.OtherCondition, Match(Facts(mapPreset: true)));
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void An_item_that_never_spoils_tops_up_a_stack_found_on_the_map(bool isNewlyStackable)
+    {
+        Assert.Equal(StackMatch.Same, Match(Facts(mapPreset: true), isNewlyStackable: isNewlyStackable, neverSpoils: true));
+    }
+
     [Fact]
     public void Soaked_and_dry_units_stay_apart_as_the_game_keeps_them()
     {

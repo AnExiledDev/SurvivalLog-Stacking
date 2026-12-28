@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.23
+
+- Made for Survival Log 1.3.25706.
+- Fixed: the last game update broke part of how the mod checks for room in a storage.
+- Changed: items that never spoil now merge with ones you found on the map when you organize a bag or split a stack. The game does this now too.
+
 ## 0.8.22
 
 - Made for Survival Log 1.2.25264.
