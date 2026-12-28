@@ -146,14 +146,15 @@
   }
 
   // Each loaded station page gets one listener, in the capture phase, so it runs before the bag script's own.
-  function watch(doc) {
+  function watch(doc, frame) {
     var win = doc.defaultView;
 
     if (!win) return false;
 
     if (win.__slstackingDropsWatched) return;
 
-    var url = doc.URL;
+    // The Toolkit (0.50.2 and newer) knows the trade window when another mod has renamed its file.
+    var url = toolkit.pageAddress ? toolkit.pageAddress(frame, doc) : doc.URL;
     var handler = TRADE_PAGE.test(url) ? onTradeMouseUp : STATION_PAGES.test(url) ? onMouseUp : null;
 
     if (!handler) return;

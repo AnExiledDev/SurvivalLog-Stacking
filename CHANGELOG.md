@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.22
+
+- Made for Survival Log 1.2.25264.
+- Fixed: with AetherStorage installed, dragging a stack onto another one in the trade window could fail to merge them.
+- AetherStorage swaps the game's bag and trade screens for its own copies and changes their file names. It shouldn't do that. Mods often find a screen by its file name, so renaming it can break any mod that works with that screen. The rename wasn't needed either, because AetherStorage's copy of the shop screen keeps its name. Stacking now finds these screens even when they have been renamed, as long as you have Exiled's Toolkit 0.50.2 or later.
+
 ## 0.8.21
 
 - Made for Survival Log 1.2.25264.

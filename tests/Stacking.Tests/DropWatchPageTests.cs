@@ -34,6 +34,17 @@ public class DropWatchPageTests
         Assert.Equal(1, page.Number("mouseUps(trade)"));
     }
 
+    /// <summary>AetherStorage loads its own copy of the trade window as Trade.html, into the game's frame.</summary>
+    [Fact]
+    public void A_trade_window_whose_file_another_mod_renamed_is_watched_too()
+    {
+        var page = new Page();
+
+        page.Run("var trade = addFrame('https://game/mods/cache/Trade.html'); trade.id = 'Trade'; tick(); tick()");
+
+        Assert.Equal(1, page.Number("mouseUps(trade)"));
+    }
+
     /// <summary>The game loads a new document into a frame it reuses; the new page needs its own listener.</summary>
     [Fact]
     public void A_page_loaded_into_the_same_frame_is_watched_again()
