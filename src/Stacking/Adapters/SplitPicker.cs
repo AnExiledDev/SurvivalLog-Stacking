@@ -33,13 +33,13 @@ internal sealed class SplitPicker
         _log = log;
     }
 
-    public void Ask(SplitRequest request, int max, int suggested, float now)
+    public void Ask(SplitRequest request, int max, int suggested, PickedStack stack, float now)
     {
         Close();
 
         var token = _session.Ask(request, now);
 
-        if (Run(PickerCalls.Open(token, max, suggested, GameLanguage.IsChinese()))) return;
+        if (Run(PickerCalls.Open(token, max, suggested, GameLanguage.IsChinese(), stack))) return;
 
         _session.Close();
         _log("could not open the split picker, so nothing moved");

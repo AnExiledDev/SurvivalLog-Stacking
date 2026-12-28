@@ -1,5 +1,5 @@
 // Stacking's split picker. Runs in Root.html, the document every game page iframe sits in, and draws over all of
-// them in the game's colours and fonts, as Storage Hub's panel does. Asks how many units of a dropped stack to
+// them in the same colours as the other mods' windows. Shows which stack is being split, asks how many units of a dropped stack to
 // move and answers through vuplex.postMessage("slmod|stacking|split|<token>|<units>" or "slmod|stacking|cancel|<token>").
 // Says "slmod|stacking|shown|<token>" once the picker is on screen and again whenever the plugin checks on it, or
 // "slmod|stacking|gone|<token>" when it is not; the plugin gives the game its keys and clicks back on gone or silence.
@@ -12,7 +12,7 @@
 
   var ui = null;
   // The plugin sends the picker's words in the game's language with every open (Texts.cs); English stands in until then.
-  var words = { title: 'Split stack', hint: 'How many to move: 1 to {0}', half: 'Half', max: 'Max', cancel: 'Cancel', split: 'Split' };
+  var words = { title: 'Split stack', hint: 'How many to move: 1 to {0}', half: 'Half', max: 'Max', cancel: 'Cancel', split: 'Split', left: 'Left in this stack: {0}' };
   var asked = null;
 
   function send(message) {
@@ -37,23 +37,34 @@
     return node;
   }
 
+  // Flat on purpose: shadows, filters and gradients are slow in the game's web view.
   var CSS = [
-    '#sls-root{position:fixed;inset:0;z-index:2147483002;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.25);font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#eee;user-select:none}',
+    '#sls-root{position:fixed;inset:0;z-index:2147483002;display:none;align-items:center;justify-content:center;background:#0000008c;font:13px/1.35 "Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;color:#ece6da;user-select:none}',
     '#sls-root *{box-sizing:border-box}',
-    '.sls-plate{width:340px;display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(30,30,33,.92),rgba(18,18,20,.94));box-shadow:0 10px 40px rgba(0,0,0,.6)}',
-    '.sls-title{font-size:16px;font-weight:600;letter-spacing:1px;text-shadow:0 2px 6px rgba(0,0,0,.6)}',
-    '.sls-hint{font-size:13px;color:rgba(238,238,238,.6)}',
-    '.sls-row{display:flex;align-items:center;gap:10px}',
-    '.sls-num{width:76px;height:34px;padding:0 10px;font:inherit;font-size:15px;font-weight:600;text-align:center;color:#EBA308;background:rgba(10,10,12,.72);border:1px solid rgba(255,255,255,.14);border-radius:8px;outline:none;user-select:text}',
-    '.sls-num:focus{border-color:rgba(255,193,7,.75)}',
+    '#sls-root [hidden]{display:none}',
+    '.sls-plate{width:380px;overflow:hidden;border-radius:14px;border:1px solid #ffffff1c;background:#17130f}',
+    '.sls-head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#211b16;border-bottom:1px solid #ffffff1c}',
+    '.sls-ic{flex:none;width:48px;height:48px;padding:4px;border-radius:9px;border:1px solid #ffffff1c;background:#2c251e}',
+    '.sls-ic img{display:block;width:100%;height:100%;object-fit:contain}',
+    '.sls-names{min-width:0;flex:1}',
+    '.sls-title{font-size:17px;font-weight:700;color:#f4efe6}',
+    '.sls-item{color:#a9a196;overflow-wrap:anywhere}',
+    '.sls-body{display:flex;flex-direction:column;gap:12px;padding:14px 16px}',
+    '.sls-hint,.sls-left{color:#a9a196}',
+    '.sls-row{display:flex;align-items:center;gap:8px}',
+    '.sls-num{flex:none;width:72px;height:34px;padding:0 6px;font:inherit;font-size:16px;font-weight:700;text-align:center;color:#ffc933;background:#0e0b09;border:1px solid #ffffff1c;border-radius:8px;outline:none;user-select:text}',
+    '.sls-num:focus{border-color:#c9a46a}',
     '.sls-num::-webkit-inner-spin-button,.sls-num::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}',
-    '.sls-range{flex:1;accent-color:#EBA308;cursor:pointer}',
+    '.sls-range{flex:1;min-width:0;margin-left:6px;accent-color:#ffc933;cursor:pointer}',
     '.sls-quick,.sls-foot{display:flex;gap:8px}',
     '.sls-quick .sls-btn{flex:1}',
-    '.sls-foot{justify-content:flex-end}',
-    '.sls-btn{font:inherit;font-size:13px;color:#dde2f0;padding:7px 14px;border-radius:7px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(58,58,60,.9),rgba(38,38,40,.92));cursor:pointer;white-space:nowrap}',
-    '.sls-btn:hover{background:linear-gradient(180deg,rgba(72,66,48,.92),rgba(50,46,32,.95));border-color:rgba(255,193,7,.75)}',
-    '.sls-btn.sls-go{color:#EBA308;border-color:rgba(255,193,7,.75)}'
+    '.sls-foot{align-items:center;justify-content:flex-end;padding:12px 16px;background:#211b16;border-top:1px solid #ffffff1c}',
+    '.sls-left{flex:1;min-width:0}',
+    '.sls-btn{font:inherit;color:#ece6da;min-height:34px;padding:6px 14px;border-radius:8px;border:1px solid #ffffff1c;background:#40372d;cursor:pointer}',
+    '.sls-btn:hover{background:#5a4d3e}',
+    '.sls-btn.sls-step{flex:none;width:34px;padding:0;font-size:18px;line-height:1}',
+    '.sls-btn.sls-go{font-weight:700;color:#17130f;background:#ffc933;border-color:#ffc933}',
+    '.sls-btn.sls-go:hover{background:#ffd75e}'
   ].join('\n');
 
   function build() {
@@ -64,8 +75,22 @@
     var root = el('div');
     root.id = 'sls-root';
     var plate = el('div', 'sls-plate');
-    var hint = el('div', 'sls-hint');
 
+    var head = el('div', 'sls-head');
+    var tile = el('div', 'sls-ic');
+    var picture = el('img');
+    var names = el('div', 'sls-names');
+    var title = el('div', 'sls-title', words.title);
+    var item = el('div', 'sls-item');
+    // A picture that will not load leaves no empty frame behind.
+    picture.addEventListener('error', function () { tile.hidden = true; });
+    tile.appendChild(picture);
+    names.appendChild(title);
+    names.appendChild(item);
+    head.appendChild(tile);
+    head.appendChild(names);
+
+    var hint = el('div', 'sls-hint');
     var row = el('div', 'sls-row');
     var number = el('input', 'sls-num');
     number.type = 'number';
@@ -73,7 +98,9 @@
     var slider = el('input', 'sls-range');
     slider.type = 'range';
     slider.min = '1';
+    row.appendChild(button('-', 'less', 'sls-step'));
     row.appendChild(number);
+    row.appendChild(button('+', 'more', 'sls-step'));
     row.appendChild(slider);
 
     var quick = el('div', 'sls-quick');
@@ -81,15 +108,19 @@
     quick.appendChild(button(words.half, 'half'));
     quick.appendChild(button(words.max, 'max'));
 
+    var body = el('div', 'sls-body');
+    body.appendChild(hint);
+    body.appendChild(row);
+    body.appendChild(quick);
+
     var foot = el('div', 'sls-foot');
+    var left = el('div', 'sls-left');
+    foot.appendChild(left);
     foot.appendChild(button(words.cancel, 'cancel'));
     foot.appendChild(button(words.split, 'split', 'sls-go'));
 
-    var title = el('div', 'sls-title', words.title);
-    plate.appendChild(title);
-    plate.appendChild(hint);
-    plate.appendChild(row);
-    plate.appendChild(quick);
+    plate.appendChild(head);
+    plate.appendChild(body);
     plate.appendChild(foot);
     root.appendChild(plate);
 
@@ -112,11 +143,17 @@
     number.addEventListener('input', function () {
       var units = parseInt(number.value, 10);
 
-      if (!isNaN(units)) slider.value = String(clamp(units));
-    });
-    slider.addEventListener('input', function () { number.value = slider.value; });
+      if (isNaN(units)) return;
 
-    ui = { root: root, title: title, hint: hint, number: number, slider: slider };
+      slider.value = String(clamp(units));
+      showLeft(clamp(units));
+    });
+    slider.addEventListener('input', function () {
+      number.value = slider.value;
+      showLeft(clamp(parseInt(slider.value, 10)));
+    });
+
+    ui = { root: root, title: title, tile: tile, picture: picture, item: item, hint: hint, number: number, slider: slider, left: left };
   }
 
   // The style outlives a lost root, so a rebuild must not stack another copy of it.
@@ -137,7 +174,9 @@
     e.stopPropagation();
     var act = target.getAttribute('data-act');
 
-    if (act === 'one') setUnits(1);
+    if (act === 'less') setUnits(typedUnits() - 1);
+    else if (act === 'more') setUnits(typedUnits() + 1);
+    else if (act === 'one') setUnits(1);
     else if (act === 'half') setUnits(asked.suggested);
     else if (act === 'max') setUnits(asked.max);
     else if (act === 'cancel') cancel();
@@ -164,10 +203,22 @@
     return Math.min(asked.max, Math.max(1, units));
   }
 
+  // What the number box holds; the slider still has the last good number while the box is empty.
+  function typedUnits() {
+    var units = parseInt(ui.number.value, 10);
+
+    return isNaN(units) ? parseInt(ui.slider.value, 10) : units;
+  }
+
+  function showLeft(units) {
+    ui.left.textContent = asked.count > 0 ? words.left.replace('{0}', asked.count - units) : '';
+  }
+
   function setUnits(units) {
     var value = String(clamp(units));
     ui.number.value = value;
     ui.slider.value = value;
+    showLeft(clamp(units));
     ui.number.focus();
     ui.number.select();
   }
@@ -203,18 +254,27 @@
     if (ui) ui.root.style.display = 'none';
   }
 
-  function open(token, max, suggested, said) {
+  // stack is the one being split: {name, icon, count}. The picker still works without its name or picture.
+  function open(token, max, suggested, said, stack) {
     if (said) words = said;
 
     build();
     relabel();
-    asked = { token: token, max: max, suggested: suggested };
+    asked = { token: token, max: max, suggested: suggested, count: stack ? stack.count : 0 };
+    showStack(stack || {});
     ui.hint.textContent = words.hint.replace('{0}', max);
     ui.number.max = String(max);
     ui.slider.max = String(max);
     ui.root.style.display = 'flex';
     setUnits(suggested);
     send('shown|' + token);
+  }
+
+  function showStack(stack) {
+    ui.item.textContent = stack.name ? stack.name + ' x' + stack.count : '';
+    ui.tile.hidden = !stack.icon;
+
+    if (stack.icon) ui.picture.src = stack.icon;
   }
 
   // A picker built in one language keeps its nodes when the game switches to the other, so its words are set at every open.

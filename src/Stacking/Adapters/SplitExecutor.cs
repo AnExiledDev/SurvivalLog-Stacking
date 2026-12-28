@@ -69,7 +69,7 @@ internal sealed class SplitExecutor
                 _picker.Toast(Texts.NoNewStacks);
                 break;
             case SplitPlan.Choose choose:
-                if (IsAllowed(request, source.ItemConfigId)) _picker.Ask(request, choose.Max, choose.Suggested, now);
+                if (IsAllowed(request, source.ItemConfigId)) _picker.Ask(request, choose.Max, choose.Suggested, StackPicture.Of(source), now);
                 break;
             case SplitPlan.NewStack newStack:
                 if (IsAllowed(request, source.ItemConfigId)) StartStack(items, source, request, newStack);

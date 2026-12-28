@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0
+
+- Made for Survival Log 1.2.25264.
+- Changed: the panel that asks how many to split has a new look.
+- Added: the panel shows the item's picture and name, how many you have, and how many stay in the stack.
+- Added: - and + buttons to change the number one at a time.
+
 ## 0.8.23
 
 - Made for Survival Log 1.3.25706.

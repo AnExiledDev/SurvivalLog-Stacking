@@ -57,6 +57,7 @@ internal static class StackSplitting
         ViewClickSplit.Apply(hooks, log);
         TradeSplit.Apply(hooks, log);
         WatchStationDrops(canAsk, log);
+        StackPicture.Prepare();
         _picker = new SplitPicker(log);
         _executor = new SplitExecutor(log, logFileOnly, _picker, SplitHooks.CanStartStacks, canAsk);
         log("stacks split when dropped or right-clicked with Shift (half), Ctrl (one) or Ctrl+Shift (choose)");

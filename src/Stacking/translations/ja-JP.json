@@ -105,6 +105,11 @@
       "zh": "拆分失败，没有移动任何物品。详见 BepInEx/stacking.log",
       "text": "分割に失敗し、何も移動していません。BepInEx/stacking.logを見てください"
     },
+    "Stacking.Texts.PickerLeft": {
+      "en": "Left in this stack: {0}",
+      "zh": "这一堆剩余：{0}",
+      "text": "このスタックの残り：{0}"
+    },
     "Stacking.about.Description": {
       "en": "Raise the stack limit for each item category without fresh food merging into old food. Cooking counts every item in a stack, a stack never goes whole into a cooking station, and you can split stacks with Shift, Ctrl or a panel that asks how many.",
       "zh": "按物品类别提高堆叠上限，新鲜食物不会和旧食物混在一起。烹饪按堆叠里的每一件计数，整堆物品不会放进烹饪家具，还可以按住 Shift、Ctrl 或用询问数量的面板拆分堆叠。",

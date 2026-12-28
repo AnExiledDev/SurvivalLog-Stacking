@@ -22,6 +22,9 @@ public static class Texts
 
     public static readonly Phrase PickerSplit = new("Split", "拆分");
 
+    /// <summary>{0} is how many stay behind after the split.</summary>
+    public static readonly Phrase PickerLeft = new("Left in this stack: {0}", "这一堆剩余：{0}");
+
     public static readonly Phrase NoRoom = new("No room to split the stack there", "那里没有空位拆分堆叠");
 
     public static readonly Phrase StackFull = new("That stack is already full", "那一堆已经满了");
@@ -50,7 +53,7 @@ public static class Texts
 
     public static IReadOnlyList<Phrase> All { get; } = new[]
     {
-        PickerTitle, PickerHint, PickerHalf, PickerMax, PickerCancel, PickerSplit, NoRoom, StackFull, TooHeavy, OtherCondition,
+        PickerTitle, PickerHint, PickerHalf, PickerMax, PickerCancel, PickerSplit, PickerLeft, NoRoom, StackFull, TooHeavy, OtherCondition,
         OwnRules, Unreadable, ElsewhereInBag, OnTheGround, TakeOutOnly, NotForThisBasket, NoNewStacks, NoPicker, Failed,
     };
 }
