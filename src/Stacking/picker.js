@@ -274,6 +274,9 @@
     ui.item.textContent = stack.name ? stack.name + ' x' + stack.count : '';
     ui.tile.hidden = !stack.icon;
 
+    // Without this, a picture that failed to load last time fails without a word and leaves an empty frame.
+    ui.picture.removeAttribute('src');
+
     if (stack.icon) ui.picture.src = stack.icon;
   }
 
