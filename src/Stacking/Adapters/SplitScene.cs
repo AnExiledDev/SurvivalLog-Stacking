@@ -67,6 +67,7 @@ internal static class SplitScene
         var isGameSingle = StackGuard.GameSingles.Contains(source.ItemConfigId);
         var neverSpoils = StackGuard.NeverSpoils.Contains(source.ItemConfigId);
         var nowHours = StackGuard.NowHours();
+        var mix = MixedMerges.Setting();
         var stacks = new List<GridItem>();
 
         for (var i = 0; inBag != null && i < inBag.Count; i++)
@@ -76,7 +77,7 @@ internal static class SplitScene
             if (item == null) continue;
 
             var isSameQuality = item.ItemConfigId == source.ItemConfigId && IsSameQuality(source, item);
-            var match = Splitting.MatchOf(dragged, Facts(item), isSameQuality, isNewlyStackable, neverSpoils, nowHours);
+            var match = Splitting.MatchOf(dragged, Facts(item), isSameQuality, isNewlyStackable, neverSpoils, nowHours, mix);
             var cells = new Footprint(item.BagPos.x, item.BagPos.y, item.ItemSize.x, item.ItemSize.y);
 
             stacks.Add(new GridItem(item.InstanceId, cells, item.ItemCount, match));

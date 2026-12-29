@@ -19,7 +19,7 @@ namespace Stacking;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.stacking";
-    private const string Version = "0.9.0";
+    private const string Version = "0.10.0";
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
     private const int MaxLoggedFailures = 3;
 
@@ -49,6 +49,9 @@ public sealed class Plugin : BasePlugin
             "On: Auto Organize in your bag or a storage first joins stacks of the same item up to the stack limit, then sorts. Off: Auto Organize only sorts, as it does without the mod.\n"
             + "开启：在背包或储物空间点击「一键整理」时，先把同种物品的堆叠合并到堆叠上限，再排序。关闭：「一键整理」只排序，和没装模组时一样。");
 
+        var mixedStacks = Config.Bind(MixedStacks.Section, MixedStacks.Key, nameof(FreshnessMix.Off), new ConfigDescription(MixedStacks.Description,
+            new AcceptableValueList<string>(MixedStacks.Choices), MixedStacks.ChoiceTags.Cast<object>().ToArray()));
+
         var log = new ModLog(Log, "stacking.log") { MaxFileBytes = MaxLogFileBytes };
         var hooks = new PatchKit(new Harmony(Guid), log.Write, MaxLoggedFailures);
 
@@ -59,6 +62,13 @@ public sealed class Plugin : BasePlugin
         BagAddFreshness.Apply(hooks, log.Write, log.WriteFileOnly);
         OrganizeMerge.Apply(hooks, () => isMergingOnOrganize.Value, log.Write, log.WriteFileOnly);
         LiveSettings.Watch(isMergingOnOrganize, isOn => log.Write(isOn ? "Organize merges stacks before it sorts" : "Organize only sorts: Organize/MergeStacks is off"));
+
+        if (canGuardFreshness)
+        {
+            MixedMerges.Apply(hooks, () => MixedStacks.Parse(mixedStacks.Value), log.Write, log.WriteFileOnly);
+            LiveSettings.Watch(mixedStacks, value => log.Write($"food of different freshness: {MixedStacks.Parse(value)} (Freshness/MixedStacks)"));
+        }
+        else log.Write("food of different freshness never shares a stack, because the stack search could not be guarded");
 
         if (isCountingWholeStacks) Cooking.Apply(hooks, log.Write);
         else log.Write("cooking counts a stack as one ingredient: Cooking/CountWholeStacks is off");

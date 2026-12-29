@@ -115,7 +115,7 @@ internal static class OrganizeMerge
     }
 
     /// <summary>The same test a drag onto another stack uses: the game's stacking rules, and for items this mod made
-    /// stackable, freshness and uses too. A stack in a running craft stays as it is.</summary>
+    /// stackable, freshness and uses too, with Freshness/MixedStacks. A stack in a running craft stays as it is.</summary>
     private static bool CanJoin(ItemData into, ItemData from, float? nowHours)
     {
         if (Stations.IsBeingCrafted(into.InstanceId) || Stations.IsBeingCrafted(from.InstanceId)) return false;
@@ -124,7 +124,7 @@ internal static class OrganizeMerge
         var isSameQuality = SplitScene.IsSameQuality(from, into);
 
         return Splitting.MatchOf(SplitScene.Facts(from), SplitScene.Facts(into), isSameQuality, StackGuard.NewlyStackable.Contains(configId),
-            StackGuard.NeverSpoils.Contains(configId), nowHours) == StackMatch.Same;
+            StackGuard.NeverSpoils.Contains(configId), nowHours, MixedMerges.Setting()) == StackMatch.Same;
     }
 
     /// <summary>Planned again from the live bag, since a frame has passed. A merge that fails is undone, and the merges after it are left out.</summary>
@@ -149,12 +149,20 @@ internal static class OrganizeMerge
 
         if (from == null || into == null || from.OwnerId != ownerId || into.OwnerId != ownerId || from.ItemCount < merge.Units) return false;
 
+        var (canJoin, mixed) = MixedMerges.Join(from, into, merge.Units);
+
+        if (!canJoin) return false;
+
         var (fromBefore, intoBefore) = (from.ItemCount, into.ItemCount);
+        var intoFreshness = StackGuard.Read(into);
 
         try
         {
             items.IncreaseItemCount(into, merge.Units);
             StackCounts.Expect(into, intoBefore + merge.Units);
+
+            // Written before the other stack can be removed: once its units are in, they share this stack's freshness.
+            if (mixed is { } freshness) MixedMerges.Write(into, freshness);
 
             // Removing a whole stack pools its object, so `from` must not be read after this.
             if (merge.Units == fromBefore) items.ForceRemoveItem(merge.FromId);
@@ -168,14 +176,15 @@ internal static class OrganizeMerge
         }
         catch (Exception ex)
         {
-            Undo(items, merge, from, into, fromBefore, intoBefore, ex);
+            Undo(items, merge, from, into, fromBefore, intoBefore, mixed == null ? null : intoFreshness, ex);
 
             return false;
         }
     }
 
     /// <summary>Once the emptied stack is gone its units are in the other one, which is where they were going.</summary>
-    private static void Undo(ItemManager items, StackMerge merge, ItemData from, ItemData into, int fromBefore, int intoBefore, Exception cause)
+    private static void Undo(ItemManager items, StackMerge merge, ItemData from, ItemData into, int fromBefore, int intoBefore, Freshness? intoFreshness,
+        Exception cause)
     {
         try
         {
@@ -183,6 +192,9 @@ internal static class OrganizeMerge
 
             StackCounts.Restore(items, into, intoBefore);
             StackCounts.Restore(items, from, fromBefore);
+
+            if (intoFreshness is { } freshness) MixedMerges.Write(into, freshness);
+
             _log($"merging stacks for Organize failed and was undone, nothing moved: {cause}");
         }
         catch (Exception ex)

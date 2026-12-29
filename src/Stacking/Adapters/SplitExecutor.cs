@@ -308,7 +308,17 @@ internal sealed class SplitExecutor
             return;
         }
 
+        var (canJoin, mixed) = MixedMerges.Join(source, target, plan.Units);
+
+        if (!canJoin)
+        {
+            _log("the stack to top up no longer matches, so nothing moved");
+
+            return;
+        }
+
         var (sourceBefore, targetBefore) = (source.ItemCount, target.ItemCount);
+        var targetFreshness = StackGuard.Read(target);
         var configId = source.ItemConfigId;
         var isWholeStack = plan.Units >= sourceBefore;
 
@@ -316,6 +326,9 @@ internal sealed class SplitExecutor
         {
             items.IncreaseItemCount(target, plan.Units);
             StackCounts.Expect(target, targetBefore + plan.Units);
+
+            // Written before the dragged stack can be removed: once its units are in, they share the stack's freshness.
+            if (mixed is { } freshness) MixedMerges.Write(target, freshness);
 
             // The game's removal of a whole stack: it leaves the bag and the caches, and only then is reported
             // destroyed, the bag told it is gone, and the object pooled, so `source` must not be read after this.
@@ -335,6 +348,8 @@ internal sealed class SplitExecutor
 
                 StackCounts.Restore(items, target, targetBefore);
                 StackCounts.Restore(items, source, sourceBefore);
+
+                if (mixed != null) MixedMerges.Write(target, targetFreshness);
             });
             items.SyncBothBags(request.SrcOwnerId, request.DstOwnerId);
 

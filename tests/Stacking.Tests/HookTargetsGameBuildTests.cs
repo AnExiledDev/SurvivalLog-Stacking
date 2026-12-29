@@ -22,6 +22,10 @@ public class HookTargetsGameBuildTests
     [InlineData("ItemManager", "LoadItemsFromSave", null)]
     [InlineData("ItemManager", "FindStackableItem", "ownerId")]
     [InlineData("ItemManager", "OnQuickMoveItem", null)]
+    [InlineData("ItemManager", "TryAddItemToBag", "timeScale")]
+    [InlineData("ItemManager", "TryQuickMoveItem", null)]
+    [InlineData("ItemManager", "ExecuteMoveBag", null)]
+    [InlineData("ItemManager", "AddItem", "useTimes")]
     [InlineData("ItemManager", "ExecuteSwap", "dragId")]
     [InlineData("Reducer_Web_TradeUI", "DragItemCore", null)]
     [InlineData("Reducer_Web_TradeUI", "ClickItemCore", null)]
@@ -47,6 +51,7 @@ public class HookTargetsGameBuildTests
     [InlineData("CutMeat")]
     [InlineData("BatchCrafting")]
     [InlineData("LoadLimits")]
+    [InlineData("MixedMerges")]
     public void The_mod_puts_the_hooks_in_at_start(string hooks)
     {
         var plugin = File.ReadAllText(Path.Combine(Above("src"), "Stacking", "Plugin.cs"));

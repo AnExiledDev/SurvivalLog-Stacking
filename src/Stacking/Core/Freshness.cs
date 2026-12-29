@@ -39,17 +39,20 @@ public static class StackIdentity
     /// <summary>
     /// Whether an item the game never stacked may join a stack. An item whose kind never spoils has no freshness to
     /// lose, so only its uses must match, and an add whose values are unknown still joins. Anything else needs its
-    /// freshness and the game clock to be known, and unknown starts a new stack.
+    /// freshness and the game clock to be known, and unknown starts a new stack. With mixing on, any freshness may
+    /// join as long as <see cref="MixedStacks.CanMix"/> allows it.
     /// </summary>
-    public static bool CanJoin(Freshness? incoming, Freshness stack, float? nowHours, bool neverSpoils)
+    public static bool CanJoin(Freshness? incoming, Freshness stack, float? nowHours, bool neverSpoils, FreshnessMix mix = FreshnessMix.Off)
     {
         if (neverSpoils) return incoming is not { } item || HaveSameUses(item, stack);
 
-        return incoming is { } known && nowHours is { } hours && CanShareStack(known, stack, hours);
+        if (incoming is not { } known || nowHours is not { } hours) return false;
+
+        return CanShareStack(known, stack, hours) || (mix != FreshnessMix.Off && MixedStacks.CanMix(known, stack, hours));
     }
 
     /// <summary>A single-use item reads 0 or 1 depending on which game path made it; only items with several uses carry information here.</summary>
-    private static bool HaveSameUses(Freshness a, Freshness b)
+    internal static bool HaveSameUses(Freshness a, Freshness b)
     {
         if (!a.HoldsSeveralUses && !b.HoldsSeveralUses) return true;
 

@@ -86,9 +86,10 @@ internal static class BagAddFreshness
         }
     }
 
+    /// <summary>A stack MixedMerges will write is left to it, so only one of the two sets its freshness.</summary>
     private static void Rescale(ItemManager items, ItemData stack, float stackScale, int startTime, int timeLeft, float timeScale)
     {
-        if (stack.TimeScale != stackScale
+        if (MixedMerges.IsPending(stack.InstanceId) || stack.TimeScale != stackScale
             || !TopUpFreshness.NeedsRescale(stack.StartTime, stack.TimeLeft, stackScale, startTime, timeLeft, timeScale)) return;
 
         // The stack now holds the add's values, which were given at the add's speed with no fraction of an hour.

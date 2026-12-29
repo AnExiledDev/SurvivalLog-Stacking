@@ -449,8 +449,9 @@ public class StackMatchTests
     private static StackFacts Facts(int configId = 42, bool polluted = false, bool mapPreset = false, bool ownWeight = false, int startTime = 100, bool soaked = false, int animalState = 0) =>
         new(configId, polluted, mapPreset, ownWeight, new Freshness(startTime, 48, 0f, 1f, 1, 1), soaked, animalState);
 
-    private static StackMatch Match(StackFacts other, bool isSameQuality = true, bool isNewlyStackable = false, bool neverSpoils = false, float? now = Now) =>
-        Splitting.MatchOf(Facts(), other, isSameQuality, isNewlyStackable, neverSpoils, now);
+    private static StackMatch Match(StackFacts other, bool isSameQuality = true, bool isNewlyStackable = false, bool neverSpoils = false, float? now = Now,
+        FreshnessMix mix = FreshnessMix.Off) =>
+        Splitting.MatchOf(Facts(), other, isSameQuality, isNewlyStackable, neverSpoils, now, mix);
 
     [Fact]
     public void Another_item_is_never_a_stack_to_top_up()
@@ -548,6 +549,24 @@ public class StackMatchTests
     public void A_seed_that_never_spoils_still_keeps_apart_from_a_polluted_stack()
     {
         Assert.Equal(StackMatch.OtherCondition, Match(Facts(polluted: true, startTime: 10), isNewlyStackable: true, neverSpoils: true));
+    }
+
+    [Fact]
+    public void With_mixing_on_a_drag_tops_up_a_stack_of_other_freshness()
+    {
+        Assert.Equal(StackMatch.Same, Match(Facts(startTime: 110), isNewlyStackable: true, mix: FreshnessMix.Longest));
+    }
+
+    [Fact]
+    public void With_mixing_on_a_drag_still_keeps_apart_from_a_polluted_stack()
+    {
+        Assert.Equal(StackMatch.OtherCondition, Match(Facts(polluted: true, startTime: 110), isNewlyStackable: true, mix: FreshnessMix.Average));
+    }
+
+    [Fact]
+    public void With_mixing_on_a_drag_still_needs_the_game_clock()
+    {
+        Assert.Equal(StackMatch.OtherCondition, Match(Facts(startTime: 110), isNewlyStackable: true, now: null, mix: FreshnessMix.Longest));
     }
 }
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0
+
+- Made for Survival Log 1.3.25706.
+- Added: a MixedStacks setting under Freshness that lets food with different freshness share a stack. Pick Longest, Average or Shortest to choose how much time the whole stack has left after they join. It's off by default, because with Longest or Average a stack you keep adding fresh food to never spoils. Meds and Rotten Meat Strips that spoil work the same way. You still need to raise the Food, Drug, Throwable or Global stack limit.
+
 ## 0.9.0
 
 - Made for Survival Log 1.3.25706.

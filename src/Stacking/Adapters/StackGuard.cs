@@ -15,7 +15,9 @@ namespace Stacking.Adapters;
 /// Keeps items the game never stacked from joining a stack of different freshness or uses. The game's stack search
 /// only compares quality values, so without this a fresh meal would merge into a rotting one and take its age.
 /// The search is narrowed to matching stacks; if that cannot be done, a mismatched find is refused and the item
-/// starts a new stack, which is what the game did before the limit was raised. Static because Harmony patches are.
+/// starts a new stack, which is what the game did before the limit was raised. While a hooked add runs with
+/// Freshness/MixedStacks on, any freshness may match, and MixedMerges sets the stack's freshness after. Static because
+/// Harmony patches are.
 /// </summary>
 internal static class StackGuard
 {
@@ -115,18 +117,26 @@ internal static class StackGuard
     /// <summary>A finalizer, so an add that throws doesn't leave its freshness behind for the next one.</summary>
     private static void ForgetAdd(Freshness? __state) => _adding = __state;
 
-    private static void OnlyMatchingFreshness(int itemConfigId, ref ItemPredicate? extraPredicate)
+    /// <summary>What one search looks for: the item being added, the clock, and whether it may mix freshness.</summary>
+    internal sealed record Search(Freshness? Incoming, float? Now, FreshnessMix Mix);
+
+    private static void OnlyMatchingFreshness(int itemConfigId, ref ItemPredicate? extraPredicate, out Search? __state)
     {
-        if (_isSearchingOtherMapFlag || !_canNarrowSearch || !NewlyStackable.Contains(itemConfigId)) return;
+        __state = null;
+
+        if (_isSearchingOtherMapFlag || !NewlyStackable.Contains(itemConfigId)) return;
 
         try
         {
             var gameCheck = extraPredicate;
-            var incoming = Incoming(gameCheck);
-            var now = NowHours();
+            var search = new Search(Incoming(gameCheck), NowHours(), NeverSpoils.Contains(itemConfigId) ? FreshnessMix.Off : MixedMerges.ForSearch());
+
+            __state = search;
+
+            if (!_canNarrowSearch) return;
 
             extraPredicate = DelegateSupport.ConvertDelegate<ItemPredicate>(
-                new Func<ItemData, bool>(stack => CanJoin(itemConfigId, gameCheck, incoming, now, stack)));
+                new Func<ItemData, bool>(stack => CanJoin(itemConfigId, gameCheck, search, stack)));
         }
         catch (Exception ex)
         {
@@ -135,7 +145,8 @@ internal static class StackGuard
         }
     }
 
-    private static void RefuseOtherFreshness(ItemManager __instance, long ownerId, int itemConfigId, ItemPredicate? extraPredicate, bool polluted, bool isMapPreset, int animalState, bool soaked, ref ItemData? __result)
+    private static void RefuseOtherFreshness(ItemManager __instance, long ownerId, int itemConfigId, ItemPredicate? extraPredicate, bool polluted, bool isMapPreset, int animalState, bool soaked, ref ItemData? __result,
+        Search? __state)
     {
         if (NoJoins.Contains(itemConfigId))
         {
@@ -146,24 +157,43 @@ internal static class StackGuard
 
         if (!NewlyStackable.Contains(itemConfigId)) return;
 
-        RefuseMismatch(itemConfigId, extraPredicate, ref __result);
+        RefuseMismatch(itemConfigId, __state ?? new Search(Incoming(extraPredicate), NowHours(), FreshnessMix.Off), ref __result);
 
         if (__result == null) __result = SearchOtherMapFlag(__instance, ownerId, itemConfigId, extraPredicate, polluted, isMapPreset, animalState, soaked);
+        else if (__state is { Mix: not FreshnessMix.Off, Incoming: { } incoming, Now: { } now }) NoteMixing(incoming, now, __state.Mix, ref __result);
     }
 
     /// <summary>Only does anything once narrowing the search has failed; until then every find already matches.</summary>
-    private static void RefuseMismatch(int itemConfigId, ItemPredicate? extraPredicate, ref ItemData? found)
+    private static void RefuseMismatch(int itemConfigId, Search search, ref ItemData? found)
     {
         if (_canNarrowSearch || found == null) return;
 
         try
         {
-            if (!Matches(itemConfigId, Incoming(extraPredicate), NowHours(), found)) found = null;
+            if (!Matches(itemConfigId, search, found)) found = null;
         }
         catch (Exception ex)
         {
             Fail("refusing a stack", ex);
             found = null;
+        }
+    }
+
+    /// <summary>A stack found for an add that may mix is noted, so its freshness can be combined once the add ends.</summary>
+    private static void NoteMixing(Freshness incoming, float now, FreshnessMix mix, ref ItemData? found)
+    {
+        if (found is not { } stack) return;
+
+        try
+        {
+            if (!MixedMerges.Note(stack, incoming, now, mix)) found = null;
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("noting a stack of different freshness, so it does not mix", ex);
+
+            // Unnoted, a stack only food of the same freshness may join is safe; any other would take the add's age.
+            if (!StackIdentity.CanShareStack(incoming, Read(stack), now)) found = null;
         }
     }
 
@@ -195,11 +225,11 @@ internal static class StackGuard
     }
 
     /// <summary>Called by the game for each candidate stack; an escaping exception would reach native code.</summary>
-    private static bool CanJoin(int itemConfigId, ItemPredicate? gameCheck, Freshness? incoming, float? now, ItemData stack)
+    private static bool CanJoin(int itemConfigId, ItemPredicate? gameCheck, Search search, ItemData stack)
     {
         try
         {
-            return (gameCheck == null || gameCheck.Invoke(stack)) && Matches(itemConfigId, incoming, now, stack);
+            return (gameCheck == null || gameCheck.Invoke(stack)) && Matches(itemConfigId, search, stack);
         }
         catch (Exception ex)
         {
@@ -209,14 +239,14 @@ internal static class StackGuard
         }
     }
 
-    private static bool Matches(int itemConfigId, Freshness? incoming, float? now, ItemData stack)
+    private static bool Matches(int itemConfigId, Search search, ItemData stack)
     {
-        var isMatch = StackIdentity.CanJoin(incoming, Read(stack), now, NeverSpoils.Contains(itemConfigId));
+        var isMatch = StackIdentity.CanJoin(search.Incoming, Read(stack), search.Now, NeverSpoils.Contains(itemConfigId), search.Mix);
 
         if (_decisionsLogged < MaxLoggedDecisions)
         {
             _decisionsLogged++;
-            _logFileOnly($"item {itemConfigId}: {(isMatch ? "joins" : "does not join")} a stack (incoming {Describe(incoming)}, stack {Describe(Read(stack))}, now {now?.ToString("0.0") ?? "unknown"}h)");
+            _logFileOnly($"item {itemConfigId}: {(isMatch ? "joins" : "does not join")} a stack (incoming {Describe(search.Incoming)}, stack {Describe(Read(stack))}, now {search.Now?.ToString("0.0") ?? "unknown"}h, mixing {search.Mix})");
         }
 
         return isMatch;

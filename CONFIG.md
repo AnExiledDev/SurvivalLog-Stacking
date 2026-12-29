@@ -11,7 +11,7 @@ Each other setting is the most items of one item category that fit in one stack.
 | Setting | Shown in game as | Game limit | Default | Suggested | For example |
 | --- | --- | --- | --- | --- | --- |
 | `Food` | Food | 1 | `0` | `20` | Cookies, Bread, Canned Luncheon Meat |
-| `Drug` | Meds | 1 | `0` | `10` | Vitamins, Bandage, Adhesive Bandage. Vitamins and some other meds spoil like food, so only meds with the same freshness share a stack. |
+| `Drug` | Meds | 1 | `0` | `10` | Vitamins, Bandage, Adhesive Bandage. Vitamins and some other meds spoil like food, so only meds with the same freshness share a stack, unless Freshness MixedStacks is on. |
 | `Books` | Books | 1 | `0` |  | Woodworking Basics, Gardening Manual |
 | `ElectricalAppliances` | Electronics | 1 | `0` |  | Game Console |
 | `DailyNecessities` | Household | 1 | `0` | `10` | Cigarettes, Paper Crane, Paper Airplane |
@@ -25,7 +25,7 @@ Each other setting is the most items of one item category that fit in one stack.
 | `Fuel` | Fuel | 1 | `0` | `20` | Gas Canister, Diesel, Common Alcohol |
 | `BagFurniture` | Furniture Packages | 1 | `0` |  | Old Guitar Package, Shredder Package |
 | `Flower` | Plants | 1 | `0` | `10` | Daisy, Pansy, Rose |
-| `Throwable` | Throwables | 1 | `0` | `10` | Molotov Cocktail, Rotten Meat Strip. Rotten meat spoils like food, so only pieces with the same freshness share a stack. |
+| `Throwable` | Throwables | 1 | `0` | `10` | Molotov Cocktail, Rotten Meat Strip. Rotten meat spoils like food, so only pieces with the same freshness share a stack, unless Freshness MixedStacks is on. |
 | `RobotModule` | Robot Modules | 1 | `0` |  | Compact Battery Pack, Harvest Module |
 | `StoryItem` | Story Items | 1 | `0` |  | Mysterious Envelope, Note |
 | `Collectible` | Collectibles | 1 | `0` |  | Gold Bar, Diamond Ring, Artistic Sculpture |
@@ -36,7 +36,19 @@ Each other setting is the most items of one item category that fit in one stack.
 
 Each takes a whole number from 0 to 999. A bigger number counts as 999 and a negative one as 0. `0` keeps the game's limit, unless Global is set and covers that category. Any number at or below the game's limit keeps the game's limit too, because a setting can only raise a limit. Dishes a cooking recipe can make, and items with more than one use that runs out, always keep the game's limit. Reusable items you use directly, such as dyes, a comb or dumbbells, keep the game's limit too, because the game would take one from the stack each time you use one. Reusable materials such as wire and iron rods stack like any other.
 
-For items the game never stacked (most food, for example), only items with the same freshness left (within an hour) and the same uses share a stack. Items that never spoil, such as seeds, fuel and materials, share a stack whenever their uses match, no matter when they were picked up, and items found on the map share a stack with ones you made or bought.
+For items the game never stacked (most food, for example), only items with the same freshness left (within an hour) and the same uses share a stack. Freshness MixedStacks below can change that for food. Items that never spoil, such as seeds, fuel and materials, share a stack whenever their uses match, no matter when they were picked up, and items found on the map share a stack with ones you made or bought.
+
+## Freshness
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `MixedStacks` | `Off` | Lets food with different freshness share a stack. `Off` keeps the rule above: only food within an hour of the same freshness shares a stack. `Longest` gives the whole stack the longer time left of the two. `Average` gives the whole stack the average time left, counting every item. `Shortest` gives the whole stack the shorter time left. |
+
+With `Longest` or `Average`, a stack never spoils if you keep adding fresh food to it. That's why it's off by default.
+
+It works for every item the mod made stackable that spoils: food, and also meds and Rotten Meat Strips. It doesn't raise any stack limit, so set `Food`, `Drug`, `Throwable` or `Global` too. Uses still have to match, and the game still keeps polluted, soaked and other items apart as it always does. Food that spoils never shares a stack with food that doesn't, and dishes from cooking recipes keep the game's limit.
+
+A stack in a fridge and an item in your bag are compared by how long each has before it spoils where it is. Food in a spot where it doesn't spoil at all doesn't mix. Turning it back to `Off` leaves stacks that already mixed as they are.
 
 ## Cooking
 

@@ -13,6 +13,9 @@ internal static class NewStacks
 {
     [ThreadStatic] private static bool _isStarting;
 
+    /// <summary>True while an add on this thread is starting a stack of its own, so no stack it finds is topped up.</summary>
+    internal static bool IsStarting => _isStarting && _isInstalled == true;
+
     private static bool? _isInstalled;
 
     /// <summary>True when every add made through Start starts its own stack.</summary>
