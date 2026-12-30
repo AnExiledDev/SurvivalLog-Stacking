@@ -159,8 +159,14 @@ internal static class StackGuard
 
         RefuseMismatch(itemConfigId, __state ?? new Search(Incoming(extraPredicate), NowHours(), FreshnessMix.Off), ref __result);
 
-        if (__result == null) __result = SearchOtherMapFlag(__instance, ownerId, itemConfigId, extraPredicate, polluted, isMapPreset, animalState, soaked);
-        else if (__state is { Mix: not FreshnessMix.Off, Incoming: { } incoming, Now: { } now }) NoteMixing(incoming, now, __state.Mix, ref __result);
+        var mix = __state?.Mix ?? FreshnessMix.Off;
+
+        if (__result == null && MixedStacks.IgnoresMapFlag(isNewlyStackable: true, NeverSpoils.Contains(itemConfigId), mix))
+        {
+            __result = SearchOtherMapFlag(__instance, ownerId, itemConfigId, extraPredicate, polluted, isMapPreset, animalState, soaked);
+        }
+
+        if (__state is { Mix: not FreshnessMix.Off, Incoming: { } incoming, Now: { } now }) NoteMixing(incoming, now, __state.Mix, ref __result);
     }
 
     /// <summary>Only does anything once narrowing the search has failed; until then every find already matches.</summary>
@@ -198,13 +204,14 @@ internal static class StackGuard
     }
 
     /// <summary>
-    /// The game keeps items found on the map apart from the rest only because a found item spoils at its own rate. An
-    /// item that never spoils loses nothing by joining either, so when no stack matched, the search runs again for
-    /// stacks with the other flag. Same check as the first search, already narrowed to matching uses.
+    /// The game keeps items the map came with apart from the rest only because they can spoil at their own rate. An
+    /// item that never spoils loses nothing by joining either, and food that may mix gets its freshness worked out
+    /// again, so when no stack matched, the search runs again for stacks with the other flag. Same check as the first
+    /// search, already narrowed to the stacks the item may join.
     /// </summary>
     private static ItemData? SearchOtherMapFlag(ItemManager items, long ownerId, int itemConfigId, ItemPredicate? extraPredicate, bool polluted, bool isMapPreset, int animalState, bool soaked)
     {
-        if (_isSearchingOtherMapFlag || !NeverSpoils.Contains(itemConfigId)) return null;
+        if (_isSearchingOtherMapFlag) return null;
 
         _isSearchingOtherMapFlag = true;
 

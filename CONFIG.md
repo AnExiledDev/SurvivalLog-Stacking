@@ -42,7 +42,7 @@ For items the game never stacked (most food, for example), only items with the s
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `MixedStacks` | `Off` | Lets food with different freshness share a stack. `Off` keeps the rule above: only food within an hour of the same freshness shares a stack. `Longest` gives the whole stack the longer time left of the two. `Average` gives the whole stack the average time left, counting every item. `Shortest` gives the whole stack the shorter time left. |
+| `MixedStacks` | `Off` | Lets food with different freshness share a stack. `Off` keeps the rule above: only food within an hour of the same freshness shares a stack. `Longest` gives the whole stack the longer time left of the two. `Average` gives the whole stack the average time left, counting every item. `Shortest` gives the whole stack the shorter time left. Stacks already in your bag or a storage don't join by themselves: press Auto Organize there, or drag one onto the other. |
 
 With `Longest` or `Average`, a stack never spoils if you keep adding fresh food to it. That's why it's off by default.
 

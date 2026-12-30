@@ -224,15 +224,16 @@ public static class Splitting
     /// <summary>
     /// The game stacks one item only with the same pollution, soaked and map-preset flags, animal state and quality
     /// values, and never stacks an item that carries its own weight. Since 1.3.25706 it ignores the map-preset flag on
-    /// items that never spoil. Items this mod made stackable must also match in freshness and uses, as the
-    /// stack guard demands of every other add, unless the item never spoils or the Freshness/MixedStacks setting lets it mix.
+    /// items that never spoil, and <see cref="MixedStacks.IgnoresMapFlag"/> does on food that may mix.
+    /// Items this mod made stackable must also match in freshness and uses, as the stack guard demands of every other
+    /// add, unless the item never spoils or the Freshness/MixedStacks setting lets it mix.
     /// </summary>
     public static StackMatch MatchOf(StackFacts dragged, StackFacts other, bool isSameQuality, bool isNewlyStackable, bool neverSpoils, float? nowHours, FreshnessMix mix = FreshnessMix.Off)
     {
         if (dragged.ConfigId != other.ConfigId) return StackMatch.OtherItem;
 
         var isSameCondition = !dragged.HasOwnWeight && !other.HasOwnWeight && isSameQuality
-            && dragged.IsPolluted == other.IsPolluted && (neverSpoils || dragged.IsMapPreset == other.IsMapPreset)
+            && dragged.IsPolluted == other.IsPolluted && (dragged.IsMapPreset == other.IsMapPreset || MixedStacks.IgnoresMapFlag(isNewlyStackable, neverSpoils, mix))
             && dragged.IsSoaked == other.IsSoaked && dragged.AnimalState == other.AnimalState;
 
         if (!isSameCondition) return StackMatch.OtherCondition;

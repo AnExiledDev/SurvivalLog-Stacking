@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.1
+
+- Made for Survival Log 1.3.25706.
+- Fixed: with MixedStacks on, the food your home starts with never stacked with the same food you bought later.
+- Fixed: with MixedStacks on, food that lasts months, like cans and chocolate, could refuse to stack in places where it hardly spoils, like a closed cold storage.
+- Changed: the MixedStacks setting now says that stacks already in your bag or a storage join when you press Auto Organize there or drag one onto the other.
+
 ## 0.10.0
 
 - Made for Survival Log 1.3.25706.

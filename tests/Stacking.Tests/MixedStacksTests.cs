@@ -54,6 +54,22 @@ public class MixedStacksTests
         Assert.Equal(60.0, MixedStacks.ShelfHours(written, Now), 3);
     }
 
+    [Theory]
+    [InlineData(90)]
+    [InlineData(360)]
+    [InlineData(3650)]
+    public void Long_lasting_food_still_mixes_at_the_slowest_speed_the_game_allows(int lifeDays)
+    {
+        // The game never sets a speed of decay below 0.002, so its longest food lasts 43.8 million clock hours there.
+        const float Slowest = 0.002f;
+        var fresh = Food((int)(lifeDays * 24 / 0.002), Slowest);
+        var old = Food((int)(lifeDays * 12 / 0.002), Slowest);
+
+        var written = MixedStacks.Combined(FreshnessMix.Average, old, 1, fresh, 1, old, Now);
+
+        Assert.Equal(lifeDays * 18, ShelfOf(written), 0);
+    }
+
     [Fact]
     public void The_fraction_of_an_hour_is_written_too()
     {

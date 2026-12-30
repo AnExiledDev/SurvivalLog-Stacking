@@ -34,6 +34,12 @@ public static class MixedStacks
     /// <summary>More shelf hours than this is a broken value, not food, and never mixes.</summary>
     public const double MostShelfHours = 1_000_000;
 
+    /// <summary>
+    /// The longest time left a mixed stack may have on the game's clock, which runs slower than shelf hours where food
+    /// keeps well. The game's longest food (3650 days) at its slowest speed of decay (0.002) is 43.8 million hours.
+    /// </summary>
+    public const double MostClockHours = 100_000_000;
+
     public static readonly string[] Choices = { nameof(FreshnessMix.Off), nameof(FreshnessMix.Longest), nameof(FreshnessMix.Average), nameof(FreshnessMix.Shortest) };
 
     /// <summary>The Chinese names Mod Manager shows for the choices.</summary>
@@ -46,8 +52,8 @@ public static class MixedStacks
     };
 
     public const string Description =
-        "Lets food with different freshness share a stack. Off: only food within an hour of the same freshness shares a stack. Longest: when food joins a stack, the whole stack gets the longer time left of the two. Average: the whole stack gets the average time left, counting every item. Shortest: the whole stack gets the shorter time left. With Longest or Average, a stack never spoils if you keep adding fresh food to it. Meds and Rotten Meat Strips that spoil work the same way. This doesn't raise any stack limit, so set Food, Drug, Throwable or Global too. Turning it back to Off leaves stacks that already mixed as they are. Default Off.\n"
-        + "让剩余保质期不同的食物堆叠在一起。「关闭」：只有剩余保质期相差不到 1 小时的食物才会堆叠在一起。「最长」：食物加入堆叠时，整堆取两者中较长的剩余保质期。「平均」：整堆取平均剩余保质期，每一件都算在内。「最短」：整堆取两者中较短的剩余保质期。选「最长」或「平均」时，只要一直往堆里加新鲜食物，这堆食物就永远不会变质。会变质的药物和腐肉条也一样。这个设置不会提高堆叠上限，还需要设置 Food、Drug、Throwable 或 Global。改回「关闭」后，已经合在一起的堆叠保持原样。默认「关闭」。";
+        "Lets food with different freshness share a stack. Off: only food within an hour of the same freshness shares a stack. Longest: when food joins a stack, the whole stack gets the longer time left of the two. Average: the whole stack gets the average time left, counting every item. Shortest: the whole stack gets the shorter time left. With Longest or Average, a stack never spoils if you keep adding fresh food to it. Meds and Rotten Meat Strips that spoil work the same way. This doesn't raise any stack limit, so set Food, Drug, Throwable or Global too. Turning it back to Off leaves stacks that already mixed as they are. Stacks already in your bag or a storage don't join by themselves: press Auto Organize there, or drag one onto the other. Default Off.\n"
+        + "让剩余保质期不同的食物堆叠在一起。「关闭」：只有剩余保质期相差不到 1 小时的食物才会堆叠在一起。「最长」：食物加入堆叠时，整堆取两者中较长的剩余保质期。「平均」：整堆取平均剩余保质期，每一件都算在内。「最短」：整堆取两者中较短的剩余保质期。选「最长」或「平均」时，只要一直往堆里加新鲜食物，这堆食物就永远不会变质。会变质的药物和腐肉条也一样。这个设置不会提高堆叠上限，还需要设置 Food、Drug、Throwable 或 Global。改回「关闭」后，已经合在一起的堆叠保持原样。背包或储物空间里原有的堆叠不会自动合并：请在那里点击「一键整理」，或把一堆拖到另一堆上。默认「关闭」。";
 
     /// <summary>The setting's value; anything it does not know reads as Off.</summary>
     public static FreshnessMix Parse(string? value)
@@ -67,7 +73,15 @@ public static class MixedStacks
     /// </summary>
     public static bool CanMix(Freshness incoming, Freshness stack, float nowHours) =>
         StackIdentity.HaveSameUses(incoming, stack) && HasShelfHours(incoming, nowHours) && HasShelfHours(stack, nowHours)
-        && Math.Max(ShelfHours(incoming, nowHours), ShelfHours(stack, nowHours)) / stack.TimeScale <= MostShelfHours;
+        && Math.Max(ShelfHours(incoming, nowHours), ShelfHours(stack, nowHours)) / stack.TimeScale <= MostClockHours;
+
+    /// <summary>
+    /// Whether an item the map came with may share a stack with one that was bought, found or made. The game keeps the
+    /// two apart when they spoil, which leaves the food a home starts with out of every later stack. Food that may mix
+    /// joins anyway, since the stack's freshness is worked out again.
+    /// </summary>
+    public static bool IgnoresMapFlag(bool isNewlyStackable, bool neverSpoils, FreshnessMix mix) =>
+        neverSpoils || (isNewlyStackable && mix != FreshnessMix.Off);
 
     /// <summary>
     /// For a join the mod makes itself: whether <paramref name="units"/> of <paramref name="incoming"/> may join the

@@ -557,6 +557,33 @@ public class StackMatchTests
         Assert.Equal(StackMatch.Same, Match(Facts(startTime: 110), isNewlyStackable: true, mix: FreshnessMix.Longest));
     }
 
+    [Theory]
+    [InlineData(FreshnessMix.Longest)]
+    [InlineData(FreshnessMix.Average)]
+    [InlineData(FreshnessMix.Shortest)]
+    public void With_mixing_on_food_found_on_the_map_joins_food_that_was_bought(FreshnessMix mix)
+    {
+        Assert.Equal(StackMatch.Same, Match(Facts(mapPreset: true, startTime: 110), isNewlyStackable: true, mix: mix));
+    }
+
+    [Fact]
+    public void With_mixing_off_food_found_on_the_map_stays_apart_from_food_that_was_bought()
+    {
+        Assert.Equal(StackMatch.OtherCondition, Match(Facts(mapPreset: true), isNewlyStackable: true));
+    }
+
+    [Fact]
+    public void With_mixing_on_food_the_game_already_stacks_keeps_the_game_s_rule_for_map_finds()
+    {
+        Assert.Equal(StackMatch.OtherCondition, Match(Facts(mapPreset: true), mix: FreshnessMix.Longest));
+    }
+
+    [Fact]
+    public void With_mixing_on_a_map_find_that_already_spoiled_never_joins_fresh_food()
+    {
+        Assert.Equal(StackMatch.OtherCondition, Match(Facts(mapPreset: true, startTime: 60), isNewlyStackable: true, mix: FreshnessMix.Longest));
+    }
+
     [Fact]
     public void With_mixing_on_a_drag_still_keeps_apart_from_a_polluted_stack()
     {
