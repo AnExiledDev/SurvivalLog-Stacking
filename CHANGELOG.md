@@ -4,14 +4,10 @@
 
 - Made for Survival Log 1.3.26018.
 - Fixed: after the 1.3.26018 game update, items you put in a bag or storage didn't join the stacks already there until you pressed Organize.
-- Changed: Stacking now finds the item you're moving without using the numbers the game gives its code. Those numbers changed in three game updates and broke stacking each time.
-
-## 0.10.1
-
-- Made for Survival Log 1.3.25706.
 - Fixed: with MixedStacks on, the food your home starts with never stacked with the same food you bought later.
 - Fixed: with MixedStacks on, food that lasts months, like cans and chocolate, could refuse to stack in places where it hardly spoils, like a closed cold storage.
 - Changed: the MixedStacks setting now says that stacks already in your bag or a storage join when you press Auto Organize there or drag one onto the other.
+- Changed: Stacking now finds the item you're moving without using the numbers the game gives its code. Those numbers changed in three game updates and broke stacking each time.
 
 ## 0.10.0
 
