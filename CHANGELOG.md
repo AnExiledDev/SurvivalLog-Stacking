@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.2
+
+- Made for Survival Log 1.3.26018.
+- Fixed: after the 1.3.26018 game update, items you put in a bag or storage didn't join the stacks already there until you pressed Organize.
+- Changed: Stacking now finds the item you're moving without using the numbers the game gives its code. Those numbers changed in three game updates and broke stacking each time.
+
 ## 0.10.1
 
 - Made for Survival Log 1.3.25706.

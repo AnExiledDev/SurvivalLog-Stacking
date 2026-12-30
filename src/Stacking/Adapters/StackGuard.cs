@@ -260,19 +260,22 @@ internal static class StackGuard
     }
 
     /// <summary>
-    /// Moving an item hands the game a check that closes over the item itself (moving a whole bag, moving one item, asking whether a bag has room for one item or several, cutting a stack); any
-    /// other add was remembered from its arguments.
+    /// The freshness of the item being placed. When an item is moved or a stack is split, the item is inside the check
+    /// the game passes in. Any other add was remembered from its arguments. If reading the check fails, only that
+    /// search goes without it.
     /// </summary>
     private static Freshness? Incoming(ItemPredicate? gameCheck)
     {
-        var closure = gameCheck?.Target;
-        var moving = closure?.TryCast<ItemManager.__c__DisplayClass104_0>()?.item
-                     ?? closure?.TryCast<ItemManager.__c__DisplayClass97_0>()?.item
-                     ?? closure?.TryCast<ItemManager.__c__DisplayClass151_1>()?.target
-                     ?? closure?.TryCast<ItemManager.__c__DisplayClass161_0>()?.item
-                     ?? closure?.TryCast<ItemManager.__c__DisplayClass472_0>()?.src;
+        try
+        {
+            if (MovedItem.In(gameCheck?.Target) is { } moving) return Read(moving);
+        }
+        catch (Exception ex)
+        {
+            Fail("reading the item being moved", ex);
+        }
 
-        return moving != null ? Read(moving) : _adding;
+        return _adding;
     }
 
     internal static float? NowHours()
