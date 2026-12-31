@@ -1,0 +1,289 @@
+{
+  "format": 1,
+  "language": "es-ES",
+  "name": "Español",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "Stacking.Texts.Source": {
+      "en": "Stacking",
+      "zh": "堆叠增强",
+      "text": "Stacking"
+    },
+    "Stacking.Texts.PickerTitle": {
+      "en": "Split stack",
+      "zh": "拆分堆叠",
+      "text": "Dividir pila"
+    },
+    "Stacking.Texts.PickerHint": {
+      "en": "How many to move: 1 to {0}",
+      "zh": "移动数量：1 至 {0}",
+      "text": "Cuántos mover: de 1 a {0}"
+    },
+    "Stacking.Texts.PickerHalf": {
+      "en": "Half",
+      "zh": "一半",
+      "text": "Mitad"
+    },
+    "Stacking.Texts.PickerMax": {
+      "en": "Max",
+      "zh": "最多",
+      "text": "Máx."
+    },
+    "Stacking.Texts.PickerCancel": {
+      "en": "Cancel",
+      "zh": "取消",
+      "text": "Cancelar"
+    },
+    "Stacking.Texts.PickerSplit": {
+      "en": "Split",
+      "zh": "拆分",
+      "text": "Dividir"
+    },
+    "Stacking.Texts.NoRoom": {
+      "en": "No room to split the stack there",
+      "zh": "那里没有空位拆分堆叠",
+      "text": "Ahí no hay sitio para dividir la pila"
+    },
+    "Stacking.Texts.StackFull": {
+      "en": "That stack is already full",
+      "zh": "那一堆已经满了",
+      "text": "Esa pila ya está llena"
+    },
+    "Stacking.Texts.TooHeavy": {
+      "en": "That would be too heavy for the container",
+      "zh": "放进去会超出这个容器的负重",
+      "text": "Eso pesaría demasiado para el contenedor"
+    },
+    "Stacking.Texts.OtherCondition": {
+      "en": "Those don't stack because their freshness or condition is different",
+      "zh": "新鲜程度或状态不同，这两堆不能叠在一起",
+      "text": "No se apilan porque su frescura o su estado son distintos"
+    },
+    "Stacking.Texts.OwnRules": {
+      "en": "Stacks can't be split into or out of this container. Split them in your bag first",
+      "zh": "这个容器不能拆入或拆出堆叠，请先在背包里拆分",
+      "text": "No se pueden dividir pilas hacia este contenedor ni desde él. Divídelas antes en tu mochila"
+    },
+    "Stacking.Texts.Unreadable": {
+      "en": "Couldn't read this container's slots, so nothing was split. See BepInEx/stacking.log",
+      "zh": "无法读取这个容器的格子，没有拆分任何物品。详见 BepInEx/stacking.log",
+      "text": "No se pudieron leer los espacios de este contenedor, así que no se ha dividido nada. Consulta BepInEx/stacking.log"
+    },
+    "Stacking.Texts.ElsewhereInBag": {
+      "en": "That spot was taken, so the new stack went somewhere else in the container",
+      "zh": "那个位置已被占用，拆出的新一堆放到了容器里的其他位置",
+      "text": "Ese espacio estaba ocupado, así que la pila nueva ha ido a otra parte del contenedor"
+    },
+    "Stacking.Texts.OnTheGround": {
+      "en": "No room in the container, so the new stack was dropped on the ground",
+      "zh": "容器里没有空位，拆出的新一堆掉在了地上",
+      "text": "No hay sitio en el contenedor, así que la pila nueva ha caído al suelo"
+    },
+    "Stacking.Texts.TakeOutOnly": {
+      "en": "Items can only be taken out of this box",
+      "zh": "这个箱子里的物品只能取出",
+      "text": "De esta caja solo se pueden sacar objetos"
+    },
+    "Stacking.Texts.NotForThisBasket": {
+      "en": "That can't go in this basket",
+      "zh": "这件物品不能放进这个篮子",
+      "text": "Eso no puede ir en esta cesta"
+    },
+    "Stacking.Texts.NoNewStacks": {
+      "en": "Splitting onto a free spot doesn't work until you restart the game. See BepInEx/stacking.log",
+      "zh": "重启游戏之前无法拆分到空位。详见 BepInEx/stacking.log",
+      "text": "Dividir en un espacio libre no funciona hasta que reinicies el juego. Consulta BepInEx/stacking.log"
+    },
+    "Stacking.Texts.NoPicker": {
+      "en": "The panel that asks how many couldn't open, so Ctrl+Shift can't split. See BepInEx/stacking.log",
+      "zh": "询问数量的面板没能打开，所以 Ctrl+Shift 无法拆分。详见 BepInEx/stacking.log",
+      "text": "No se pudo abrir el panel que pregunta cuántos, así que Ctrl+Shift no puede dividir. Consulta BepInEx/stacking.log"
+    },
+    "Stacking.Texts.Failed": {
+      "en": "The split failed and nothing moved. See BepInEx/stacking.log",
+      "zh": "拆分失败，没有移动任何物品。详见 BepInEx/stacking.log",
+      "text": "No se pudo dividir y no se ha movido nada. Consulta BepInEx/stacking.log"
+    },
+    "Stacking.Texts.PickerLeft": {
+      "en": "Left in this stack: {0}",
+      "zh": "这一堆剩余：{0}",
+      "text": "Quedan en esta pila: {0}"
+    },
+    "Stacking.about.Description": {
+      "en": "Raise the stack limit for each item category without fresh food merging into old food. Cooking counts every item in a stack, a stack never goes whole into a cooking station, and you can split stacks with Shift, Ctrl or a panel that asks how many.",
+      "zh": "按物品类别提高堆叠上限，新鲜食物不会和旧食物混在一起。烹饪按堆叠里的每一件计数，整堆物品不会放进烹饪家具，还可以按住 Shift、Ctrl 或用询问数量的面板拆分堆叠。",
+      "text": "Aumenta el límite de pila de cada categoría de objetos sin que la comida fresca se mezcle con la vieja. Al cocinar se cuentan todos los objetos de una pila, una pila nunca entra entera en un puesto de cocina, y puedes dividir pilas con Shift, Ctrl o un panel que pregunta cuántos."
+    },
+    "Stacking.config.StackLimits.Global": {
+      "en": "One stack size for Food, Meds, Household, Materials, Seeds, Fertilizer, Fuel, Plants, Throwables and Renovation Materials at once. A category you set to a number above 0 uses its own number instead. Tools, books, furniture and other one-off items only change through their own setting. Default 0, which changes nothing, highest 999.",
+      "zh": "一次设置食物、药物、日用品、材料、种子、肥料、燃料、花卉、投掷物和装修材料的堆叠数量。单独设为大于 0 的类别使用它自己的数值。工具、书籍、家具等一次性物品只按它们自己的设置。默认 0，不做任何改变，最高 999。",
+      "text": "Un solo tamaño de pila para Alimentos, Medicamentos, Artículos de uso diario, Materiales, Semillas, Abonos, Combustible, Plantas, Objetos arrojadizos y Materiales de reforma a la vez. Si pones una categoría en un número mayor que 0, usa su propio número. Las herramientas, los libros, los muebles y otros objetos únicos solo cambian con su propio ajuste. Predeterminado 0, que no cambia nada; máximo 999."
+    },
+    "Stacking.config.StackLimits.Food": {
+      "en": "Stack size for Food, such as Cookies, Bread and Canned Luncheon Meat. Only food with the same freshness shares a stack, unless Freshness MixedStacks is on. Game limit 1, default 0, suggested 20, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "食物的堆叠数量，如饼干、面包、午餐肉罐头。只有剩余保质期相同的食物才会堆叠在一起，除非打开了 Freshness MixedStacks。游戏上限 1，默认 0，建议 20，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de Alimentos, como Galletas, Pan y Carne enlatada. Solo la comida con la misma frescura comparte pila, salvo que Freshness MixedStacks esté activado. Límite del juego 1, predeterminado 0, recomendado 20, máximo 999. 0 usa el ajuste Global, o el límite del juego si Global es 0. Los platos de recetas de cocina y los objetos con más de un uso siempre mantienen el límite del juego."
+    },
+    "Stacking.config.StackLimits.Drug": {
+      "en": "Stack size for Meds, such as Vitamins, Bandage and Adhesive Bandage. Vitamins and some other meds spoil like food, so only meds with the same freshness share a stack, unless Freshness MixedStacks is on. Game limit 1, default 0, suggested 10, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "药物的堆叠数量，如维生素、急救绷带、创可贴。维生素、治疗药等药物和食物一样有保质期，只有剩余保质期相同的才会堆叠在一起，除非打开了 Freshness MixedStacks。游戏上限 1，默认 0，建议 10，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de Medicamentos, como Vitaminas, Venda de primeros auxilios y Apósito adhesivo. Las vitaminas y algunos otros medicamentos se pudren como la comida, así que solo los que tienen la misma frescura comparten pila, salvo que Freshness MixedStacks esté activado. Límite del juego 1, predeterminado 0, recomendado 10, máximo 999. 0 usa el ajuste Global, o el límite del juego si Global es 0. Los platos de recetas de cocina y los objetos con más de un uso siempre mantienen el límite del juego."
+    },
+    "Stacking.config.StackLimits.Books": {
+      "en": "Stack size for Books, such as Woodworking Basics and Gardening Manual. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "书籍的堆叠数量，如木工入门、园艺手册。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de Libros, como Carpintería para principiantes y Manual de jardinería. Límite del juego 1, predeterminado 0, máximo 999. 0 mantiene el límite del juego. Los platos de recetas de cocina y los objetos con más de un uso siempre mantienen el límite del juego."
+    },
+    "Stacking.config.StackLimits.ElectricalAppliances": {
+      "en": "Stack size for Electronics, such as the Game Console. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "电器的堆叠数量，如游戏机。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de Aparatos eléctricos, como la Videoconsola. Límite del juego 1, predeterminado 0, máximo 999. 0 mantiene el límite del juego. Los platos de recetas de cocina y los objetos con más de un uso siempre mantienen el límite del juego."
+    },
+    "Stacking.config.StackLimits.DailyNecessities": {
+      "en": "Stack size for Household items, such as Cigarettes, Paper Crane and Paper Airplane. Game limit 1, default 0, suggested 10, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "日用品的堆叠数量，如卷烟、千纸鹤、纸飞机。游戏上限 1，默认 0，建议 10，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de Artículos de uso diario, como Cigarrillos, Grulla de papel para pedir un deseo y Avión de papel. Límite del juego 1, predeterminado 0, recomendado 10, máximo 999. 0 usa el ajuste Global, o el límite del juego si Global es 0. Los platos de recetas de cocina y los objetos con más de un uso siempre mantienen el límite del juego."
+    },
+    "Stacking.config.StackLimits.Tool": {
+      "en": "Stack size for Tools, such as Lockpick, Crowbar and Pliers. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "工具的堆叠数量，如开锁器、撬棍、工具钳。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de Herramientas, como Ganzúa, Palanca y Alicates. Límite del juego 1, predeterminado 0, máximo 999. 0 mantiene el límite del juego. Los platos de recetas de cocina y los objetos con más de un uso siempre mantienen el límite del juego."
+    },
+    "Stacking.config.StackLimits.Pet": {
+      "en": "Stack size for Pets, such as Pet Food, Dog Food and Cat Litter. Game limit 1 to 10, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "宠物的堆叠数量，如宠物粮、狗粮、猫砂。游戏上限 1 至 10，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de Mascotas, como Alimento para mascotas, Comida para perros y Arena para gatos. Límite del juego de 1 a 10, predeterminado 0, máximo 999. 0 mantiene el límite del juego. Los platos de recetas de cocina y los objetos con más de un uso siempre mantienen el límite del juego."
+    },
+    "Stacking.config.StackLimits.Pack": {
+      "en": "Stack size for Packaging, such as the Random Materials Pack (x8). Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "包裹的堆叠数量，如随机材料包X8。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de Paquetes, como el Paquete de materiales aleatorios (x8). Límite del juego 1, predeterminado 0, máximo 999. 0 mantiene el límite del juego. Los platos de recetas de cocina y los objetos con más de un uso siempre mantienen el límite del juego."
+    },
+    "Stacking.config.StackLimits.Material": {
+      "en": "Stack size for Materials, such as Wood Chips, Scrap Metal and Wire. Game limit 1, default 0, suggested 99, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "材料的堆叠数量，如木片、铁皮、铁丝。游戏上限 1，默认 0，建议 99，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de Materiales, como Trozo de madera, Chapa de hierro y Alambre. Límite del juego 1, predeterminado 0, recomendado 99, máximo 999. 0 usa el ajuste Global, o el límite del juego si Global es 0. Los platos de recetas de cocina y los objetos con más de un uso siempre mantienen el límite del juego."
+    },
+    "Stacking.config.StackLimits.Seed": {
+      "en": "Stack size for Seeds, such as Carrot Seeds, Potato Seeds and Tomato Seeds. Seeds of one kind usually share a stack. Game limit 1, default 0, suggested 99, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "种子的堆叠数量，如胡萝卜种子、土豆种子、西红柿种子。同一种种子通常会堆叠在一起。游戏上限 1，默认 0，建议 99，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de las semillas, como las semillas de zanahoria, de patata y de tomate. Las semillas del mismo tipo suelen compartir pila. Límite del juego 1, predeterminado 0, recomendado 99, máximo 999. 0 usa el ajuste Global, o el límite del juego si Global es 0. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.StackLimits.Fertilizer": {
+      "en": "Stack size for Fertilizer, such as Basic Fertilizer and Compound Fertilizer. Game limit 1, default 0, suggested 20, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "肥料的堆叠数量，如基础肥料、复合肥料。游戏上限 1，默认 0，建议 20，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila del abono, como el abono básico y el abono compuesto. Límite del juego 1, predeterminado 0, recomendado 20, máximo 999. 0 usa el ajuste Global, o el límite del juego si Global es 0. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.StackLimits.Trap": {
+      "en": "Stack size for Traps, such as Simple Mousetrap and Iron Animal Trap. Traps can be used again and again, so they keep the game's limit. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "陷阱的堆叠数量，如简易捕鼠夹、铁制捕兽夹。陷阱可以反复使用，所以保持游戏上限。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de las trampas, como la ratonera sencilla y la trampa de hierro para animales. Las trampas se pueden usar una y otra vez, así que conservan el límite del juego. Límite del juego 1, predeterminado 0, máximo 999. 0 conserva el límite del juego. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.StackLimits.Fuel": {
+      "en": "Stack size for Fuel, such as Gas Canister, Diesel and Common Alcohol. Game limit 1, default 0, suggested 20, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "燃料的堆叠数量，如卡式气瓶、柴油、普通酒精。游戏上限 1，默认 0，建议 20，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila del combustible, como la bombona de gas, el diésel y el alcohol común. Límite del juego 1, predeterminado 0, recomendado 20, máximo 999. 0 usa el ajuste Global, o el límite del juego si Global es 0. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.StackLimits.BagFurniture": {
+      "en": "Stack size for Furniture Packages, such as Old Guitar Package and Shredder Package. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "家具包裹的堆叠数量，如老吉他包裹、粉碎机包裹。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de los muebles embalados, como el paquete de guitarra vieja y el paquete de trituradora. Límite del juego 1, predeterminado 0, máximo 999. 0 conserva el límite del juego. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.StackLimits.Flower": {
+      "en": "Stack size for Plants, such as Daisy, Pansy and Rose. Game limit 1, default 0, suggested 10, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "花卉的堆叠数量，如雏菊、三色堇、蔷薇。游戏上限 1，默认 0，建议 10，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de las plantas, como la margarita, el pensamiento y el rosal silvestre. Límite del juego 1, predeterminado 0, recomendado 10, máximo 999. 0 usa el ajuste Global, o el límite del juego si Global es 0. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.StackLimits.Throwable": {
+      "en": "Stack size for Throwables, such as Molotov Cocktail and Rotten Meat Strip. Rotten meat spoils like food, so only pieces with the same freshness share a stack, unless Freshness MixedStacks is on. Game limit 1, default 0, suggested 10, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "投掷物的堆叠数量，如燃烧瓶、腐肉条。腐肉和食物一样有保质期，只有剩余保质期相同的才会堆叠在一起，除非打开了 Freshness MixedStacks。游戏上限 1，默认 0，建议 10，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de los objetos arrojadizos, como el cóctel molotov y las tiras de carne podrida. La carne podrida se estropea como la comida, así que solo comparten pila las piezas con la misma frescura, salvo que Freshness MixedStacks esté activado. Límite del juego 1, predeterminado 0, recomendado 10, máximo 999. 0 usa el ajuste Global, o el límite del juego si Global es 0. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.StackLimits.RobotModule": {
+      "en": "Stack size for Robot Modules, such as Compact Battery Pack and Harvest Module. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "机器人模块的堆叠数量，如轻便电池组、收获模块。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de los módulos de robot, como la batería ligera y el módulo de cosecha. Límite del juego 1, predeterminado 0, máximo 999. 0 conserva el límite del juego. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.StackLimits.StoryItem": {
+      "en": "Stack size for Story Items, such as Mysterious Envelope and Note. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "剧情道具的堆叠数量，如神秘信封、纸条。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de los objetos de historia, como el sobre misterioso y la nota. Límite del juego 1, predeterminado 0, máximo 999. 0 conserva el límite del juego. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.StackLimits.Collectible": {
+      "en": "Stack size for Collectibles, such as Gold Bar, Diamond Ring and Artistic Sculpture. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "收藏品的堆叠数量，如金条、钻石戒指、艺术雕塑。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de los coleccionables, como el lingote de oro, el anillo de diamantes y la escultura artística. Límite del juego 1, predeterminado 0, máximo 999. 0 conserva el límite del juego. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.StackLimits.Record": {
+      "en": "Stack size for Records, such as \"The Long Night\" and \"The Way Home\". Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "唱片的堆叠数量，如唱片《长夜》、唱片《归途》。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de los discos, como «La larga noche» y «El camino de vuelta». Límite del juego 1, predeterminado 0, máximo 999. 0 conserva el límite del juego. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.StackLimits.Renovation": {
+      "en": "Stack size for Renovation Materials, such as wallpaper and flooring. Dyes can be used again and again, so they keep the game's limit. Game limit 1 to 10, default 0, suggested 30, highest 999. 0 uses the Global setting, or the game's limit while Global is 0. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "装修材料的堆叠数量，如墙纸、地板。染料可以反复使用，所以保持游戏上限。游戏上限 1 至 10，默认 0，建议 30，最高 999。设为 0 时使用 Global 设置，Global 也为 0 时保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de los materiales de reforma, como el papel de pared y el suelo. Los tintes se pueden usar una y otra vez, así que conservan el límite del juego. Límite del juego de 1 a 10, predeterminado 0, recomendado 30, máximo 999. 0 usa el ajuste Global, o el límite del juego si Global es 0. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.StackLimits.TaskItem": {
+      "en": "Stack size for Quest Items, such as Garage Key and Cold Storage Key. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "任务道具的堆叠数量，如车库钥匙、冷库钥匙。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila de los objetos de misión, como la llave del garaje y la llave de la cámara frigorífica. Límite del juego 1, predeterminado 0, máximo 999. 0 conserva el límite del juego. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.StackLimits.Feed": {
+      "en": "Stack size for Feed, such as Poultry Feed, Rabbit Grass Cake and Fish Feed. Game limit 1, default 0, highest 999. 0 keeps the game's limit. Dishes from cooking recipes and items with more than one use always keep the game's limit.",
+      "zh": "饲料的堆叠数量，如禽粮、兔草饼、鱼饲料。游戏上限 1，默认 0，最高 999。设为 0 保持游戏上限。烹饪配方做出的菜品和可多次使用的物品始终保持游戏上限。",
+      "text": "Tamaño de pila del pienso, como el alimento para aves de corral, la galleta de heno para conejos y el alimento para peces. Límite del juego 1, predeterminado 0, máximo 999. 0 conserva el límite del juego. Los platos de recetas de cocina y los objetos con más de un uso siempre conservan el límite del juego."
+    },
+    "Stacking.config.Uninstall.UninstallPrep": {
+      "en": "On: every stack limit goes back to the game's limit while this is on, whatever the settings above say. Use it before you remove the mod: turn it on, save, then load that save. The game splits every stack over its limit into new stacks where there is room and drops the rest on the ground. Put those away, save, quit, then delete Stacking.dll. Default off.",
+      "zh": "开启：开启期间所有堆叠上限恢复为游戏上限，不管上面的设置是多少。移除模组前使用：开启后存档，再读取这个存档。游戏会把超过上限的堆叠拆成新的堆叠放到空位里，放不下的掉在地上。把这些收好后存档，退出游戏，再删除 Stacking.dll。默认关闭。",
+      "text": "Activado: todos los límites de pila vuelven al límite del juego mientras esté activado, digan lo que digan los ajustes de arriba. Úsalo antes de quitar el mod: actívalo, guarda y carga esa partida. El juego divide cada pila que supere su límite en pilas nuevas donde haya sitio y deja el resto en el suelo. Guarda esos objetos en su sitio, guarda la partida, sal y borra Stacking.dll. Desactivado de forma predeterminada."
+    },
+    "Stacking.config.Interface.UiScale": {
+      "en": "How big Stacking's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Stacking 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Tamaño de las ventanas, los paneles y los mensajes de Stacking, en porcentaje, de 75 a 200. Ponlo en 0 para usar el ajuste UiScale de Exiled's Toolkit."
+    },
+    "Stacking.config.Cooking.CountWholeStacks": {
+      "en": "On: a cooking bench counts every item in a stack as an ingredient, the same as loose items, and uses up every item the dishes needed when the cooking finishes. Off: a whole stack counts as one ingredient, as it does without the mod. Takes effect at the next game start, so a cook already started finishes the same way it began.",
+      "zh": "开启：烹饪家具把堆叠里的每一件都算作食材，和散放的物品一样，烹饪完成时扣除菜品用掉的数量。关闭：一整堆只算一份食材，和没装模组时一样。下次启动游戏时生效，这样已经开始的烹饪会按开始时的方式完成。",
+      "text": "Activado: el puesto de cocina cuenta cada objeto de una pila como un ingrediente, igual que los objetos sueltos, y gasta todos los que necesitaban los platos al terminar de cocinar. Desactivado: una pila entera cuenta como un ingrediente, igual que sin el mod. Se aplica la próxima vez que inicies el juego, para que lo que ya se está cocinando termine igual que empezó."
+    },
+    "Stacking.config.Splitting.Enabled": {
+      "en": "Hold Shift while you drop a stack to move half, Ctrl to move one, or Ctrl+Shift to choose how many. A right-click with the same keys splits the stack onto the nearest free spot in the same bag or storage. Off: drags and right-clicks work as they do without the mod. Takes effect at the next game start, because drags and right-clicks only work exactly as they do without the mod when the game starts with splitting off.",
+      "zh": "拖拽放下堆叠时按住 Shift 移动一半，按住 Ctrl 移动 1 件，按住 Ctrl+Shift 选择移动数量。按住同样的键右键点击，会把堆叠拆分到同一背包或储物空间里最近的空位。关闭：拖拽和右键和没装模组时一样。下次启动游戏时生效，因为只有在拆分关闭的状态下启动游戏，拖拽和右键才会和没装模组时完全一样。",
+      "text": "Mantén pulsado Shift al soltar una pila para mover la mitad, Ctrl para mover una unidad o Ctrl+Shift para elegir cuántas. Un clic derecho con las mismas teclas separa la pila en el hueco libre más cercano de la misma mochila o almacenamiento. Desactivado: arrastrar y hacer clic derecho funcionan igual que sin el mod. Se aplica la próxima vez que inicies el juego, porque arrastrar y hacer clic derecho solo funcionan exactamente igual que sin el mod si el juego se inicia con esta opción desactivada."
+    },
+    "Stacking.config.Organize.MergeStacks": {
+      "en": "On: Auto Organize in your bag or a storage first joins stacks of the same item up to the stack limit, then sorts. Off: Auto Organize only sorts, as it does without the mod.",
+      "zh": "开启：在背包或储物空间点击「一键整理」时，先把同种物品的堆叠合并到堆叠上限，再排序。关闭：「一键整理」只排序，和没装模组时一样。",
+      "text": "Activado: Organizar todo, en tu mochila o en un almacenamiento, primero junta las pilas del mismo objeto hasta el límite de pila y luego ordena. Desactivado: Organizar todo solo ordena, igual que sin el mod."
+    },
+    "Stacking.config.Freshness.MixedStacks": {
+      "en": "Lets food with different freshness share a stack. Off: only food within an hour of the same freshness shares a stack. Longest: when food joins a stack, the whole stack gets the longer time left of the two. Average: the whole stack gets the average time left, counting every item. Shortest: the whole stack gets the shorter time left. With Longest or Average, a stack never spoils if you keep adding fresh food to it. Meds and Rotten Meat Strips that spoil work the same way. This doesn't raise any stack limit, so set Food, Drug, Throwable or Global too. Turning it back to Off leaves stacks that already mixed as they are. Stacks already in your bag or a storage don't join by themselves: press Auto Organize there, or drag one onto the other. Default Off.",
+      "zh": "让剩余保质期不同的食物堆叠在一起。「关闭」：只有剩余保质期相差不到 1 小时的食物才会堆叠在一起。「最长」：食物加入堆叠时，整堆取两者中较长的剩余保质期。「平均」：整堆取平均剩余保质期，每一件都算在内。「最短」：整堆取两者中较短的剩余保质期。选「最长」或「平均」时，只要一直往堆里加新鲜食物，这堆食物就永远不会变质。会变质的药物和腐肉条也一样。这个设置不会提高堆叠上限，还需要设置 Food、Drug、Throwable 或 Global。改回「关闭」后，已经合在一起的堆叠保持原样。背包或储物空间里原有的堆叠不会自动合并：请在那里点击「一键整理」，或把一堆拖到另一堆上。默认「关闭」。",
+      "text": "Permite que la comida con distinta frescura comparta pila. Desactivado: solo comparte pila la comida con menos de una hora de diferencia de frescura. Más larga: cuando se añade comida a una pila, toda la pila toma el mayor de los dos tiempos restantes. Media: toda la pila toma el tiempo restante medio, contando cada objeto. Más corta: toda la pila toma el menor de los dos tiempos restantes. Con Más larga o Media, una pila nunca se pudre si le sigues añadiendo comida fresca. Los medicamentos y las tiras de carne podrida que se estropean funcionan igual. Esto no sube ningún límite de pila, así que ajusta también Food, Drug, Throwable o Global. Si lo vuelves a poner en Desactivado, las pilas ya mezcladas se quedan como están. Las pilas que ya están en tu mochila o en un almacenamiento no se juntan solas: pulsa Organizar todo allí o arrastra una sobre otra. Desactivado de forma predeterminada."
+    },
+    "Stacking.config.Freshness.MixedStacks.Off": {
+      "en": "Off",
+      "zh": "关闭",
+      "text": "Desactivado"
+    },
+    "Stacking.config.Freshness.MixedStacks.Longest": {
+      "en": "Longest",
+      "zh": "最长",
+      "text": "Más larga"
+    },
+    "Stacking.config.Freshness.MixedStacks.Average": {
+      "en": "Average",
+      "zh": "平均",
+      "text": "Media"
+    },
+    "Stacking.config.Freshness.MixedStacks.Shortest": {
+      "en": "Shortest",
+      "zh": "最短",
+      "text": "Más corta"
+    }
+  }
+}

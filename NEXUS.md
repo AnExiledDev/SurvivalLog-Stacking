@@ -39,7 +39,7 @@ When you first install it, every stack limit stays at the game's limit. To raise
 
 The mod doesn't add any data of its own to your save and doesn't edit game files, but the stacks and moves it makes are real items in your bags and storages. You can remove it at any time. The next time you load a save without it, the game splits every stack over the normal limit and drops what doesn't fit on the ground.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
+Works in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -124,7 +124,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Stacking]
 
 模组不会往存档里写入它自己的数据，也不会修改游戏文件，但它做出的堆叠和移动都是你背包和储物空间里的真实物品。你可以随时移除它。移除后下次读档时，游戏会拆分超过游戏上限的堆叠，放不下的物品会掉在地上。
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
+支持英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本（西班牙文需要 0.53.1）。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]
