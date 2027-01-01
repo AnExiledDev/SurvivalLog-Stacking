@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.4
+
+- Stacking does a little less work each time the game looks for a stack to put an item on. The game does that a lot, for example while your robots plan what to carry.
+
 ## 0.10.3
 
 - Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.

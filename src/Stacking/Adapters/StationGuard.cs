@@ -305,13 +305,20 @@ internal static class StationGuard
 
         try
         {
-            if (StationRule.StartsOwnSlot(Stations.IsBeingCrafted(stack.InstanceId), StackGuard.NewlyStackable.Contains(itemConfigId), () => Stations.IsStation(__instance, ownerId) || Furniture.IsCompressorBinOwner(ownerId))) __result = null;
+            if (StartsOwnSlot(__instance, ownerId, itemConfigId, stack)) __result = null;
         }
         catch (Exception ex)
         {
             Fail("keeping a station from topping up a stack", ex);
         }
     }
+
+    /// <summary>
+    /// Its own method, so the station check's closure is made only when a stack was found. Inside the hook it was made
+    /// on every stack search the game runs, and the game searches all the time.
+    /// </summary>
+    private static bool StartsOwnSlot(ItemManager items, long ownerId, int itemConfigId, ItemData stack) =>
+        StationRule.StartsOwnSlot(Stations.IsBeingCrafted(stack.InstanceId), StackGuard.NewlyStackable.Contains(itemConfigId), () => Stations.IsStation(items, ownerId) || Furniture.IsCompressorBinOwner(ownerId));
 
     /// <summary>True when the move was stopped and one unit will be sent the same way next frame.</summary>
     private static bool TookOneUnit(ItemManager items, StationWork.TakeOne move)

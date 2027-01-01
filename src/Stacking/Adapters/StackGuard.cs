@@ -128,15 +128,17 @@ internal static class StackGuard
 
         try
         {
+            // The check captures this copy, not the parameter, so its closure is made only for newly stackable items.
+            var configId = itemConfigId;
             var gameCheck = extraPredicate;
-            var search = new Search(Incoming(gameCheck), NowHours(), NeverSpoils.Contains(itemConfigId) ? FreshnessMix.Off : MixedMerges.ForSearch());
+            var search = new Search(Incoming(gameCheck), NowHours(), NeverSpoils.Contains(configId) ? FreshnessMix.Off : MixedMerges.ForSearch());
 
             __state = search;
 
             if (!_canNarrowSearch) return;
 
             extraPredicate = DelegateSupport.ConvertDelegate<ItemPredicate>(
-                new Func<ItemData, bool>(stack => CanJoin(itemConfigId, gameCheck, search, stack)));
+                new Func<ItemData, bool>(stack => CanJoin(configId, gameCheck, search, stack)));
         }
         catch (Exception ex)
         {
